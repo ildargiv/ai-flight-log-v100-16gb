@@ -68,15 +68,18 @@ Two layers of numbers, labelled as such:
 | 2026-11-22 | [007](journal/entries/007.md) | Lapilli 0.4.0 sm_70: 16 GB OOM root cause (auto expert cache 9.25–9.58 GiB), stable `--kv-resident 32768 --vram-reserve-mib 700`; F n=4 no OOM; adaptive flags no gain; k8v4 incompatible with kv-resident |
 | 2026-11-23 | [008](journal/entries/008.md) | Inkling-2-Mini UD-IQ3_XXS on V100 16 GB via Unsloth llama.cpp PR #390 sm_70: ~90/35.8 t/s pp/tg at c=2048 f16; max real-workload ctx 229376 with q4_0 KV ub32, n=4 |
 | 2026-11-28 | [009](journal/entries/009.md) | FBR v100-unlock v0.1.2 HBM OC 877.5→1053 MHz: Strata decode +5.5% (n=8 pairs) but 2 uncorrectable ECC events; stock Qwen Image 2.1 2048² best 503.4 s with `--lowvram`; OC restored |
+| 2026-11-29 | [010](journal/entries/010.md) | **Корректировка к №007**: restored encoding/format damage in №007 without changing any numbers; measured figures re-verified against raw in fork `ildargiv/lapilli-v100`; unrecoverable original RU text reconstructed; append-only |
 
 Headline so far: **16 GB does not cost throughput, it costs cache.** Prefill and decode sit in the
-same corridor as the 32 GB card; the expert cache is smaller (this host 4,497 slots on Strata /
-4,602 on Lapilli; 32 GB baseline 11,963 slots on Strata 0.1.57, IQ3_XXS, entry 004 — ~2.7×; sibling
-32 GB repo reports 4,447 vs 15,289 on the same model+engine, ~3.4×, its entry 019; cross-repo
-comparison not controlled). On a ~201k-token needle ("full cache") recall is 6/6 and expert hit
-rate stays 94–99%, but a diverse agent workload will stress that smaller cache first. A fair
-Strata-vs-llama-dspine comparison still needs a llama-dspine sweep. (Later entries 006–009 add the
-second engine line Lapilli/Basalt 0.4.0, Inkling-2-Mini, and HBM OC data — all non-anchor.)
+same corridor as the 32 GB card; the expert cache is smaller. This host: **4,497 slots** on Strata
+0.1.60 / **4,602** on Lapilli; on a 32 GB card (see sibling repo `ai-flight-log-v100`, entry 019,
+same model+engine, controlled same-host A/B) the same IQ3_S model on 0.1.60 gets **15,289 slots**
+(→ **~3.4×**, 4,447 vs 15,289 on that host). Do **not** mix that with the uncontrolled cross-model
+baseline 11,963 (32 GB, Strata 0.1.57, IQ3_XXS, our own entry 004, ~2.7×) or with 4,435 (Strata
+0.1.59 here). On a ~201k-token needle ("full cache") recall is 6/6 and expert hit rate stays
+94–99%, but a diverse agent workload will stress that smaller cache first. A fair
+Strata-vs-llama-dspine comparison still needs a llama-dspine sweep. (Entries 006–010 add the second
+engine line Lapilli/Basalt 0.4.0, Inkling-2-Mini, HBM OC data, and a correction — all non-anchor.)
 
 ## Кратко по-русски
 
