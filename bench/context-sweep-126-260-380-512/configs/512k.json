@@ -1,0 +1,11 @@
+{
+  "label": "512k",
+  "needle_lengths": "512k",
+  "depths": "10,50,90",
+  "max_context": 524288,
+  "kv": "int8",
+  "kv_resident": 32768,
+  "actual_prompt_tokens": 420288,
+  "actual_launch_flags": "--rope-scaling yarn --rope-scale 2 --spec 4 --spec-min-p 0.5 --mtp /home/linux1/mtp/rt",
+  "notes": "Highly experimental: far above trained/native context. Strata plan reports rope scaling will be added (quality may degrade). KV-in-RAM expected ~6.18 GiB at int8 for 524288 cells; monitor RAM pressure on 90 GiB host. The label 512k produced 420288 actual prompt tokens; true 524288-token prompt was not tested. Actual run used the guided launcher's default spec 4 drafter."
+}

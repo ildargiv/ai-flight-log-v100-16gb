@@ -1,0 +1,158 @@
+{
+ "date": "2026-11-27",
+ "engine": "0.1.69-linux-x86_64-cuda-cuda12",
+ "control": "0.1.70",
+ "hardware": "Tesla V100-SXM2-16GB, driver 580.178.04",
+ "harness": "tools/needle_bench.py (terminal 0.1.56), depths 10/50/90, temperature 0, thinking off, max_tokens 40",
+ "note": "Labels are nominal. Actual prompt tokens are ~78-80% of the label because the haystack tokenizes at ~3.86 chars/token while the bench assumes 3.2. 380k/512k used yarn rope scaling and the launcher's default spec 4 drafter (not spec 6), so their decode speed is not directly comparable to 126k/260k.",
+ "points": [
+  {
+   "label": "126k",
+   "server_max_context": 262144,
+   "actual_prompt_tokens": 104634,
+   "found": 3,
+   "total": 3,
+   "source": "bench/context-sweep-126-260-380-512/results/needle-126k-2026-11-27T192507Z.json",
+   "rows": [
+    {
+     "length": "126k",
+     "depth": 10,
+     "prompt_tokens": 104634,
+     "seconds": 66.7,
+     "found": true,
+     "word": "meadow-copper-504",
+     "answer": "meadow-copper-504"
+    },
+    {
+     "length": "126k",
+     "depth": 50,
+     "prompt_tokens": 104634,
+     "seconds": 66.4,
+     "found": true,
+     "word": "falcon-quartz-940",
+     "answer": "falcon-quartz-940"
+    },
+    {
+     "length": "126k",
+     "depth": 90,
+     "prompt_tokens": 104635,
+     "seconds": 43.1,
+     "found": true,
+     "word": "willow-cobalt-696",
+     "answer": "willow-cobalt-696"
+    }
+   ]
+  },
+  {
+   "label": "260k",
+   "server_max_context": 262144,
+   "actual_prompt_tokens": 207458,
+   "found": 3,
+   "total": 3,
+   "source": "bench/context-sweep-126-260-380-512/results/needle-260k-2026-11-27T192807Z.json",
+   "rows": [
+    {
+     "length": "260k",
+     "depth": 10,
+     "prompt_tokens": 207458,
+     "seconds": 149.5,
+     "found": true,
+     "word": "meadow-copper-504",
+     "answer": "meadow-copper-504"
+    },
+    {
+     "length": "260k",
+     "depth": 50,
+     "prompt_tokens": 207458,
+     "seconds": 100.0,
+     "found": true,
+     "word": "falcon-quartz-940",
+     "answer": "falcon-quartz-940"
+    },
+    {
+     "length": "260k",
+     "depth": 90,
+     "prompt_tokens": 207459,
+     "seconds": 100.3,
+     "found": true,
+     "word": "willow-cobalt-696",
+     "answer": "willow-cobalt-696"
+    }
+   ]
+  },
+  {
+   "label": "380k",
+   "server_max_context": 393216,
+   "actual_prompt_tokens": 308185,
+   "found": 3,
+   "total": 3,
+   "source": "bench/context-sweep-126-260-380-512/results/needle-380k-2026-11-27T193602Z.json",
+   "rows": [
+    {
+     "length": "380k",
+     "depth": 10,
+     "prompt_tokens": 308185,
+     "seconds": 224.1,
+     "found": true,
+     "word": "meadow-copper-504",
+     "answer": "meadow-copper-504"
+    },
+    {
+     "length": "380k",
+     "depth": 50,
+     "prompt_tokens": 308185,
+     "seconds": 224.3,
+     "found": true,
+     "word": "falcon-quartz-940",
+     "answer": "falcon-quartz-940"
+    },
+    {
+     "length": "380k",
+     "depth": 90,
+     "prompt_tokens": 308186,
+     "seconds": 226.4,
+     "found": true,
+     "word": "willow-cobalt-696",
+     "answer": "willow-cobalt-696"
+    }
+   ]
+  },
+  {
+   "label": "512k",
+   "server_max_context": 524288,
+   "actual_prompt_tokens": 420288,
+   "found": 3,
+   "total": 3,
+   "source": "bench/context-sweep-126-260-380-512/results/needle-512k-2026-11-27T194833Z.json",
+   "rows": [
+    {
+     "length": "512k",
+     "depth": 10,
+     "prompt_tokens": 420288,
+     "seconds": 330.3,
+     "found": true,
+     "word": "meadow-copper-504",
+     "answer": "meadow-copper-504"
+    },
+    {
+     "length": "512k",
+     "depth": 50,
+     "prompt_tokens": 420288,
+     "seconds": 327.6,
+     "found": true,
+     "word": "falcon-quartz-940",
+     "answer": "falcon-quartz-940"
+    },
+    {
+     "length": "512k",
+     "depth": 90,
+     "prompt_tokens": 420289,
+     "seconds": 337.0,
+     "found": true,
+     "word": "willow-cobalt-696",
+     "answer": "willow-cobalt-696"
+    }
+   ]
+  }
+ ]
+}

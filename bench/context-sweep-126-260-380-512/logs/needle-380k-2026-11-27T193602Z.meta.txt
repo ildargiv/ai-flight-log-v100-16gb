@@ -1,0 +1,10 @@
+[meta] label=380k url=http://127.0.0.1:8080 timeout=7200 ts=2026-11-27T193602Z
+[meta] bench=/home/linux1/.local/share/strata/terminal/0.1.56/tools/needle_bench.py
+[meta] models:
+{"object": "list", "data": [{"id": "qwen3.8-flash-next-iq3_s", "object": "model", "created": 1795808161, "owned_by": "strata", "status": {"value": "loaded"}, "max_model_len": 393216, "context_length": 393216, "max_context_length": 393216, "limit": {"context": 393216, "output": 393208}, "meta": {"n_ctx": 393216, "llamaswap": {"max_output_tokens": 393208}}, "architecture": {"input_modalities": ["text", "image"], "output_modalities": ["text"]}}]}
+[meta] metrics (engine):
+{"max_context": 393216, "model": "qwen3.8-flash-next-iq3_s"}
+[meta] nvidia-smi:
+Tesla V100-SXM2-16GB, 16384 MiB, 15462 MiB, 683 MiB, 0 %
+[run] python3 /home/linux1/.local/share/strata/terminal/0.1.56/tools/needle_bench.py --url http://127.0.0.1:8080 --lengths 380k --depths 10,50,90 --timeout 7200 --out /home/linux1/Документы/Проект по умолчанию/ai-flight-log-v100-16gb/bench/context-sweep-126-260-380-512/results/needle-380k-2026-11-27T193602Z.json
+[done] rc=0 json=/home/linux1/Документы/Проект по умолчанию/ai-flight-log-v100-16gb/bench/context-sweep-126-260-380-512/results/needle-380k-2026-11-27T193602Z.json log=/home/linux1/Документы/Проект по умолчанию/ai-flight-log-v100-16gb/bench/context-sweep-126-260-380-512/logs/needle-380k-2026-11-27T193602Z.log meta=/home/linux1/Документы/Проект по умолчанию/ai-flight-log-v100-16gb/bench/context-sweep-126-260-380-512/logs/needle-380k-2026-11-27T193602Z.meta.txt

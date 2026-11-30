@@ -27,9 +27,9 @@ Anchor line (comparable over time): one V100 SXM2-16GB, Qwen3.8-Flash-Next IQ3_S
   102 GiB free at the time of writing.
 - OS: Ubuntu 22.04.5, kernel 6.8.0-149-generic. Driver `580.178.04` (R580 is the last branch with
   Volta; `-open` is Turing+ only).
-- Strata: terminal/app 0.2.15, control **0.1.61**, engine **0.1.60 linux-x86_64-cuda-cuda12**
-  (build `09b603886925+cuda12.9`, sm_60/61/70/75/80/86/89, min driver 575.51) from the signed feed
-  (sequence 127, stable). Previous engine 0.1.59 kept for rollback.
+- Strata: terminal/app 0.2.15, control **0.1.70**, engine **0.1.69 linux-x86_64-cuda-cuda12**
+  (sm_60/61/70/75/80/86/89) from the signed feed. Entries 001–005 were measured on 0.1.59/0.1.60;
+  0.1.69 is the current engine used by entry 006.
 
 ## Model and configuration
 
@@ -62,12 +62,18 @@ Two layers of numbers, labelled as such:
 | 2026-11-18 | [003](journal/entries/003.md) | Engine 0.1.59 → 0.1.60 + control 0.1.61: test-start, +1.4% expert slots, old engines removed |
 | 2026-11-18 | [004](journal/entries/004.md) | Needle 250k/260k × 10/50/90: 6/6 found, anchor 1,086 tok/s @ 200,852 t, hit rate 94–99% |
 | 2026-11-18 | [005](journal/entries/005.md) | A/B Strata vs llama-dspine (untuned): Strata ~5–9× faster on identical prompts |
+| 2026-11-27 | [006](journal/entries/006.md) | Context sweep 126k/260k/380k/512k needle: 12/12; 393,216 and 524,288 load with yarn rope, 420k actual tokens on 16 GB |
 
 Headline so far: **16 GB does not cost throughput, it costs cache.** Prefill and decode sit in the
 same corridor as the 32 GB card; the expert cache is 2.7× smaller (4,497 vs 11,963 slots). On a
 ~201k-token needle ("full cache") recall is 6/6 and expert hit rate stays 94–99%, but a diverse
 agent workload will stress that smaller cache first. A fair Strata-vs-llama-dspine comparison still
 needs a llama-dspine sweep.
+
+Context ceiling (entry 006): the 16 GB card will serve **393,216 and 524,288** with yarn rope scaling,
+and needle recall stays 6/6 at 308k and 420k actual prompt tokens. This is experimental — above the
+256K training range, ~681 MiB VRAM free, ~330 s per 420k request — so **262,144 remains the daily
+default**.
 
 ## Кратко по-русски
 
@@ -77,4 +83,9 @@ needs a llama-dspine sweep.
 8,46 ГиБ). Автотюнинг Strata сказал «текущие настройки уже самые быстрые», пресет
 `iq3_s-262k-v100` сохранён. По скорости 16-гигабайтная карта практически не уступает 32-гигабайтной
 (полоса HBM2 одинаковая), но кэш экспертов в 2,7 раза меньше (11 963 слота у 32 ГБ) — именно это
-первым почувствует длинная агентская нагрузка. Подробности — в записях журнала.
+первым почувствует длинная агентская нагрузка.
+
+Контекст выше 260k на 16 ГБ поднимается: сервер стартует на 393 216 и 524 288 с yarn rope scaling,
+needle-recall остаётся 6/6 на 308k и 420k фактических токенов. Но это экспериментальный режим:
+выше обученных 256K, свободной VRAM ~681 МиБ, ~330 с на запрос в 420k. Рабочий дефолт — 262 144.
+Подробности — в записях журнала.

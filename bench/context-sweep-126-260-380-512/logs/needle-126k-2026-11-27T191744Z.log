@@ -1,0 +1,4 @@
+ 126k depth  10%: FOUND  (104,634 prompt tokens, 83 s)
+ 126k depth  50%: FOUND  (104,634 prompt tokens, 82 s)
+ 126k depth  90%: missed  (104,635 prompt tokens, 61 s)  answer: ''
+2 of 3 found

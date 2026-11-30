@@ -1,0 +1,29 @@
+[
+ {
+  "length": "126k",
+  "depth": 10,
+  "prompt_tokens": 104634,
+  "seconds": 66.7,
+  "found": true,
+  "word": "meadow-copper-504",
+  "answer": "meadow-copper-504"
+ },
+ {
+  "length": "126k",
+  "depth": 50,
+  "prompt_tokens": 104634,
+  "seconds": 66.4,
+  "found": true,
+  "word": "falcon-quartz-940",
+  "answer": "falcon-quartz-940"
+ },
+ {
+  "length": "126k",
+  "depth": 90,
+  "prompt_tokens": 104635,
+  "seconds": 43.1,
+  "found": true,
+  "word": "willow-cobalt-696",
+  "answer": "willow-cobalt-696"
+ }
+]

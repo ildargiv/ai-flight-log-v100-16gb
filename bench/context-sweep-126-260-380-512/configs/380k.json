@@ -1,0 +1,11 @@
+{
+  "label": "380k",
+  "needle_lengths": "380k",
+  "depths": "10,50,90",
+  "max_context": 393216,
+  "kv": "int8",
+  "kv_resident": 32768,
+  "actual_prompt_tokens": 308185,
+  "actual_launch_flags": "--rope-scaling yarn --rope-scale 1.5 --spec 4 --spec-min-p 0.5 --mtp /home/linux1/mtp/rt",
+  "notes": "Experimental: above trained 256k / native 262144 context. Strata plan reports rope scaling will be added (quality may degrade). KV-in-RAM expected ~4.64 GiB at int8 for 393216 cells. Actual run used the guided launcher's default spec 4 drafter, not the spec 6 setup of the 262k server."
+}

@@ -1,0 +1,11 @@
+{
+  "label": "260k",
+  "needle_lengths": "260k",
+  "depths": "10,50,90",
+  "max_context": 262144,
+  "kv": "int8",
+  "kv_resident": 32768,
+  "actual_server_max_context": 262144,
+  "actual_prompt_tokens": 207458,
+  "notes": "Matches current native/max context of the Qwen3.8-Flash-Next IQ3_S setup (262144). Baseline reference point; comparable to 2026-11-18 250k/260k needle run with caveats documented in journal entry 004."
+}

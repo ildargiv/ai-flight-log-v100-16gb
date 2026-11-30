@@ -1,0 +1,11 @@
+{
+  "label": "126k",
+  "needle_lengths": "126k",
+  "depths": "10,50,90",
+  "max_context": 131072,
+  "kv": "int8",
+  "kv_resident": 32768,
+  "actual_server_max_context": 262144,
+  "actual_prompt_tokens": 104634,
+  "notes": "Nominal sweep point requested as 126k. In the actual run it was measured on the already-running 262144 server, not a dedicated 131072 one. needle_bench's 0.98 factor gives ~126443 target tokens, but the haystack tokenizes at ~3.86 chars/token (bench assumes 3.2), so the real prompt was 104634 tokens."
+}
