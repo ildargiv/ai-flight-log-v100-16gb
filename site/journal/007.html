@@ -1,0 +1,158 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>No. 007 · 2026-11-22 · engine Lapilli 0.4.0 sm_70 (Basalt fork, ildargiv/lapilli-v100@ca6a56b8) · Lapilli on V100 16GB: OOM root cause, stable kv-resident config</title>
+<meta name="description" content="No. 007 · 2026-11-22 · engine Lapilli 0.4.0 sm70 Basalt fork, ildargiv/lapilli-v100@ca6a56b8 · Lapilli on V100 16GB: OOM root cause, stable kv-resident con…">
+<meta name="keywords" content="Tesla V100 SXM2 16GB, NVIDIA V100 16GB, Volta sm_70, LLM inference, Qwen3.8-Flash-Next, IQ3_S, MoE expert cache, Strata engine, Lapilli, Basalt, llama.cpp sm_70, V100 16GB benchmark, KV cache int8, kv-resident, DFlash2, 262144 context, needle-in-a-haystack, long context, append-only flight log, GPU benchmark, V100 driver 580.178.04, CUDA 12.9, HBM2, sm_70">
+<meta name="author" content="Ildar Gaisin">
+<meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1">
+<meta name="theme-color" content="#0b3d91">
+<meta name="color-scheme" content="light dark">
+<meta name="generator" content="build_site.py">
+<link rel="canonical" href="https://ildargiv.github.io/ai-flight-log-v100-16gb/journal/007.html">
+<link rel="stylesheet" href="../assets/style.css">
+<link rel="alternate" type="application/feed+json" title="Flight-log JSONL feed" href="../data/feed.jsonl">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="AI Flight Log V100 16GB">
+<meta property="og:title" content="No. 007 · 2026-11-22 · engine Lapilli 0.4.0 sm_70 (Basalt fork, ildargiv/lapilli-v100@ca6a56b8) · Lapilli on V100 16GB: OOM root cause, stable kv-resident config">
+<meta property="og:description" content="No. 007 · 2026-11-22 · engine Lapilli 0.4.0 sm70 Basalt fork, ildargiv/lapilli-v100@ca6a56b8 · Lapilli on V100 16GB: OOM root cause, stable kv-resident con…">
+<meta property="og:url" content="https://ildargiv.github.io/ai-flight-log-v100-16gb/journal/007.html">
+<meta property="og:locale" content="en_US">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="No. 007 · 2026-11-22 · engine Lapilli 0.4.0 sm_70 (Basalt fork, ildargiv/lapilli-v100@ca6a56b8) · Lapilli on V100 16GB: OOM root cause, stable kv-resident config">
+<meta name="twitter:description" content="No. 007 · 2026-11-22 · engine Lapilli 0.4.0 sm70 Basalt fork, ildargiv/lapilli-v100@ca6a56b8 · Lapilli on V100 16GB: OOM root cause, stable kv-resident con…">
+
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "Article", "headline": "No. 007 · 2026-11-22 · engine Lapilli 0.4.0 sm_70 (Basalt fork, ildargiv/lapilli-v100@ca6a56b8) · Lapilli on V100 16GB: OOM root cause, stable kv-resident config", "name": "No. 007 · 2026-11-22 · engine Lapilli 0.4.0 sm_70 (Basalt fork, ildargiv/lapilli-v100@ca6a56b8) · Lapilli on V100 16GB: OOM root cause, stable kv-resident config", "datePublished": "2026-11-22", "dateModified": "2026-11-22", "inLanguage": "en", "author": {"@id": "https://ildargiv.github.io/ai-flight-log-v100-16gb/#org"}, "publisher": {"@id": "https://ildargiv.github.io/ai-flight-log-v100-16gb/#org"}, "isPartOf": {"@id": "https://ildargiv.github.io/ai-flight-log-v100-16gb/#dataset"}, "license": "https://github.com/ildargiv/ai-flight-log-v100-16gb/blob/main/LICENSE", "url": "https://ildargiv.github.io/ai-flight-log-v100-16gb/journal/007.html", "isBasedOn": "https://github.com/ildargiv/ai-flight-log-v100-16gb/blob/main/journal/entries/007.md", "keywords": ["Tesla V100 SXM2 16GB", "NVIDIA V100 16GB", "Volta sm_70", "LLM inference", "Qwen3.8-Flash-Next", "IQ3_S", "MoE expert cache", "Strata engine", "Lapilli", "Basalt", "llama.cpp sm_70", "V100 16GB benchmark", "KV cache int8", "kv-resident", "DFlash2", "262144 context", "needle-in-a-haystack", "long context", "append-only flight log", "GPU benchmark", "V100 driver 580.178.04", "CUDA 12.9", "HBM2", "sm_70"], "articleSection": "Flight log"}</script><script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Home", "item": "https://ildargiv.github.io/ai-flight-log-v100-16gb/"}, {"@type": "ListItem", "position": 2, "name": "Journal", "item": "https://ildargiv.github.io/ai-flight-log-v100-16gb/journal/index.html"}, {"@type": "ListItem", "position": 3, "name": "No. 007", "item": "https://ildargiv.github.io/ai-flight-log-v100-16gb/journal/007.html"}]}</script>
+</head>
+<body class="">
+<a class="skip" href="#main">Skip to content</a>
+<header class="site-header">
+  <a class="brand" href="../index.html">AI Flight Log V100 16GB</a>
+  <nav aria-label="Primary">
+    <a href="../index.html" >Home</a>
+    <a href="../journal/index.html" aria-current="page">Journal</a>
+    <a href="../rules.html" >Rules</a>
+    <a href="../glossary.html" >Glossary</a>
+    <a href="../faq.html" >FAQ</a>
+    <a href="https://github.com/ildargiv/ai-flight-log-v100-16gb">GitHub</a>
+    <a href="../data/feed.jsonl">JSONL feed</a>
+  </nav>
+</header>
+<main id="main">
+<h2 id="no-007-2026-11-22-engine-lapilli-040-sm_70-basalt-fork-ildargivlapilli-v100ca6a56b8-lapilli-on-v100-16gb-oom-root-cause-stable-kv-resident-config">No. 007 · 2026-11-22 · engine Lapilli 0.4.0 sm_70 (Basalt fork, ildargiv/lapilli-v100@ca6a56b8) · Lapilli on V100 16GB: OOM root cause, stable kv-resident config</h2>
+<blockquote>
+<p><strong>Note (append-only history).</strong> The original record of No. 007 was saved with broken encoding (UTF-8 → <code>?</code>, control characters) and broken code blocks in its non-English sections. Structural damage (encoding, code blocks, <code>apt-get</code>, <code>Raw</code>, header) was restored <strong>without changing any numbers</strong>; reconstruction of the unrecoverable original text is recorded in <strong><a href="010.html">Correction to No. 007 — entry No. 010</a></strong> (append-only, RULES #1). This English rendering is faithful; measured figures unchanged.</p>
+</blockquote>
+<p><strong>Conditions:</strong> same as 006 (V100-SXM2-16GB, Ryzen 5 5600G, 96 GiB RAM, Ubuntu 22.04, NVMe).
+<strong>Config:</strong> non-anchor (client TTFT/tok/s, n=4, <code>temperature 0</code>, <code>max_tokens 256</code>), deterministic quality-smoke (20 prompts); <code>--kv int8 --kv-resident 32768 --max-context 262144 --mmap-experts --resident-experts --ram-reserve-mib 10240 --vram-reserve-mib 700</code>.</p>
+<ul>
+<li><strong>Kind:</strong> mixed (bench / engine / config / ops)</li>
+<li><strong>Hardware:</strong> same as 006 (V100-SXM2-16GB, Ryzen 5 5600G, 96GB RAM, Ubuntu 22.04, NVMe)</li>
+<li><strong>Engine:</strong> Lapilli 0.4.0 sm_70 (Basalt fork, ildargiv/lapilli-v100@ca6a56b8)</li>
+<li><strong>Class:</strong> non-anchor (client TTFT/tok/s, n=4), deterministic quality smoke (20 prompts)</li>
+<li><strong>Number class:</strong> <code>client</code>, n=4 median.</li>
+</ul>
+<h2 id="summary">Summary</h2>
+<p>Found 16GB OOM root cause (auto expert cache 9.25–9.58 GiB leaving no prompt-chunk VRAM); stabilized with <code>--kv-resident 32768 --vram-reserve-mib 700</code>; F n=4 matched baseline speed without restarts; adaptive flags gave no gain; k8v4 incompatible with kv-resident; fork/docs updated, model removed after tests.</p>
+<h2 id="what-changed-since-006">What changed since 006</h2>
+<p>(Original prose in this section was damaged; reconstruction in <a href="010.html">No. 010</a>. Confirmed facts: stable-config stabilization + systemd <code>lapilli.service</code>, <code>Restart=on-failure</code>, <code>/home/linux1/lapilli/run-serve.sh</code>.)</p>
+<h2 id="stable-config-f">Stable config (F)</h2>
+<pre><code class="language-bash">bin/basalt serve /path/to/Qwen3.8-FN-UD-IQ3_XXS.basalt \
+  --alias qwen3.8-flash-next-iq3_s \
+  --gpu 0 --kv int8 --kv-resident 32768 --max-context 262144 \
+  --mmap-experts --resident-experts \
+  --ram-reserve-mib 10240 --vram-reserve-mib 700 \
+  --port 8080
+</code></pre>
+<p>Load observations: kv 1.0 GiB cuda0 solo=262144, kv-resident=32768, expert cache 4602 slots / 8.82 GiB, hit ~59–74%, pcie 0.0%.</p>
+<h2 id="results-client-n4-medians">Results (client, n=4, medians)</h2>
+<table>
+<thead>
+<tr>
+<th>Exp</th>
+<th style="text-align: right;">short prefill/dec/TTFT</th>
+<th style="text-align: right;">medium prefill/dec/TTFT</th>
+<th style="text-align: right;">long prefill/dec/TTFT</th>
+<th>Notes</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>F stable (int8, kv-resident 32768, res700)</td>
+<td style="text-align: right;">497.3 / 67.75 / 1.78 s</td>
+<td style="text-align: right;">1032.5 / 75.95 / 6.02 s</td>
+<td style="text-align: right;">1174.0 / 70.35 / 20.75 s</td>
+<td>no OOM, stable</td>
+</tr>
+<tr>
+<td>G stable + adapt-every1/swaps96</td>
+<td style="text-align: right;">496.7 / 67.7 / 1.79 s</td>
+<td style="text-align: right;">1031.9 / 75.15 / 6.03 s</td>
+<td style="text-align: right;">1173.0 / 68.25 / 20.77 s</td>
+<td>no gain</td>
+</tr>
+</tbody>
+</table>
+<h2 id="strata-ref-n1-0160-cuda12-not-apples-to-apples">Strata ref (n=1, 0.1.60-cuda12, not apples-to-apples)</h2>
+<table>
+<thead>
+<tr>
+<th>Case</th>
+<th style="text-align: right;">Strata prefill/dec/hit</th>
+<th style="text-align: right;">Lapilli F prefill/dec/hit</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>short-1k</td>
+<td style="text-align: right;">410.3 / 91.4 / 97.7%</td>
+<td style="text-align: right;">497.3 / 67.8 / ~59–71%</td>
+</tr>
+<tr>
+<td>medium-8k</td>
+<td style="text-align: right;">869.7 / 89.3 / ~98%</td>
+<td style="text-align: right;">1032.5 / 76.0 / ~73%</td>
+</tr>
+<tr>
+<td>long-32k</td>
+<td style="text-align: right;">1212.5 / 94.6 / 99.1%</td>
+<td style="text-align: right;">1174.0 / 70.4 / ~73–74%</td>
+</tr>
+</tbody>
+</table>
+<p>Cache similar (Strata 4497/8.58 GiB, Lapilli 4602/8.82 GiB), but hit gap large; decode gap remains.</p>
+<h2 id="k8v4">k8v4</h2>
+<ul>
+<li>Old B (21.11, pre-kv-resident stable config): decode 67.75/76.5/74.15, TTFT unchanged.</li>
+<li>On stable config with <code>--kv-resident 32768</code>, <code>--kv k8v4</code> fails to start: <code>--kv k8v4 does not support --kv-resident streaming (yet)</code>.</li>
+<li>Base int8 quality smoke 20/20. k8v4 smoke on stable config not completed due to incompatibility.</li>
+</ul>
+<h2 id="ops-cleanup">Ops / cleanup</h2>
+<ul>
+<li><code>apt-get clean</code> freed ~0.8–1G on <code>/</code>.</li>
+<li>After tests, by user request: <code>lapilli.service</code> stopped/disabled, model <code>/home/linux1/models/lapilli</code> removed; disk ~99G free. Basalt install <code>/home/linux1/lapilli</code> and fork <code>/home/linux1/lapilli-v100-fork</code> kept; only model removed.</li>
+</ul>
+<h2 id="links">Links</h2>
+<ul>
+<li>Fork commit: ildargiv/lapilli-v100@ca6a56b8</li>
+<li>Docs: <code>docs/v100-16gb-linux.md</code> in fork</li>
+<li>Raw (fork ildargiv/lapilli-v100, <code>results/v100-16gb-linux/</code>): <code>F-kvres32768-res700-2026-11-22-*</code>, <code>G-adapt1-sw96-res700-2026-11-22-*</code>, <code>probe-kvres-res700-2026-11-22.json</code>, <code>quality-k8v4-*</code></li>
+</ul>
+<h3 id="conclusion">Conclusion</h3>
+<p>OOM on 16 GB is not the model, it is VRAM contention: the auto expert cache eats what is needed for prompt-chunk. Fixed by <code>--kv-resident</code> + VRAM reserve; no speed lost. Anchor not moved.</p>
+<p>Links: this repo <code>results/</code> for 007 is empty; raw in fork <code>ildargiv/lapilli-v100</code>, <code>configs/</code> in fork. See <a href="010.html">No. 010</a>.</p>
+</main>
+<footer class="site-footer">
+  <p><strong>AI Flight Log V100 16GB</strong> · Append-only, measurement-first LLM-inference flight log: Qwen3.8-Flash-Next IQ3_S (78 GB MoE) on a 16 GB NVIDIA Tesla V100 (Volta sm_70), Strata engine. 16 GB does not cost throughput; it costs expert-cache size.</p>
+  <p>Author: <a href="https://github.com/ildargiv">Ildar Gaisin</a> ·
+     Source: <a href="https://github.com/ildargiv/ai-flight-log-v100-16gb">GitHub repo</a> ·
+     License: <a href="https://github.com/ildargiv/ai-flight-log-v100-16gb/blob/main/LICENSE">MIT</a> ·
+     Raw data: <a href="https://github.com/ildargiv/ai-flight-log-v100-16gb/tree/main/results">results</a> · <a href="https://github.com/ildargiv/ai-flight-log-v100-16gb/tree/main/logs">logs</a> · <a href="https://github.com/ildargiv/ai-flight-log-v100-16gb/tree/main/configs">configs</a> ·
+     <a href="../data/feed.jsonl">feed.jsonl</a></p>
+  <p>English-only · measured numbers preserved · append-only · <strong>last updated 2026-12-02</strong> · last journal entry 2026-11-29 (No. 010) ·
+     <a href="../seo.html">SEO/GEO</a> · <a href="../llms.txt">llms.txt</a> · <a href="../sitemap.xml">sitemap</a></p>
+</footer>
+</body>
+</html>

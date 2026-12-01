@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Entry template — flight-log format</title>
+<meta name="description" content="Canonical append-only entry template: conditions, config, what worked, what failed (class), numbers (engine/client, n=), conclusion, links, machine line.">
+<meta name="keywords" content="Tesla V100 SXM2 16GB, NVIDIA V100 16GB, Volta sm_70, LLM inference, Qwen3.8-Flash-Next, IQ3_S, MoE expert cache, Strata engine, Lapilli, Basalt, llama.cpp sm_70, V100 16GB benchmark, KV cache int8, kv-resident, DFlash2, 262144 context, needle-in-a-haystack, long context, append-only flight log, GPU benchmark, V100 driver 580.178.04, CUDA 12.9, HBM2, sm_70">
+<meta name="author" content="Ildar Gaisin">
+<meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1">
+<meta name="theme-color" content="#0b3d91">
+<meta name="color-scheme" content="light dark">
+<meta name="generator" content="build_site.py">
+<link rel="canonical" href="https://ildargiv.github.io/ai-flight-log-v100-16gb/template.html">
+<link rel="stylesheet" href="assets/style.css">
+<link rel="alternate" type="application/feed+json" title="Flight-log JSONL feed" href="data/feed.jsonl">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="AI Flight Log V100 16GB">
+<meta property="og:title" content="Entry template — flight-log format">
+<meta property="og:description" content="Canonical append-only entry template: conditions, config, what worked, what failed (class), numbers (engine/client, n=), conclusion, links, machine line.">
+<meta property="og:url" content="https://ildargiv.github.io/ai-flight-log-v100-16gb/template.html">
+<meta property="og:locale" content="en_US">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="Entry template — flight-log format">
+<meta name="twitter:description" content="Canonical append-only entry template: conditions, config, what worked, what failed (class), numbers (engine/client, n=), conclusion, links, machine line.">
+
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Home", "item": "https://ildargiv.github.io/ai-flight-log-v100-16gb/"}, {"@type": "ListItem", "position": 2, "name": "Template", "item": "https://ildargiv.github.io/ai-flight-log-v100-16gb/template.html"}]}</script>
+</head>
+<body class="">
+<a class="skip" href="#main">Skip to content</a>
+<header class="site-header">
+  <a class="brand" href="index.html">AI Flight Log V100 16GB</a>
+  <nav aria-label="Primary">
+    <a href="index.html" >Home</a>
+    <a href="journal/index.html" >Journal</a>
+    <a href="rules.html" >Rules</a>
+    <a href="glossary.html" >Glossary</a>
+    <a href="faq.html" >FAQ</a>
+    <a href="https://github.com/ildargiv/ai-flight-log-v100-16gb">GitHub</a>
+    <a href="data/feed.jsonl">JSONL feed</a>
+  </nav>
+</header>
+<main id="main">
+<h1 id="entry-template">Entry template</h1>
+<p>Append-only. Copy, fill every field, <strong>never invent data</strong> — write <code>not measured</code>. Rules:
+<a href="rules.html"><code>RULES.md</code></a>. Terminology: <a href="glossary.html"><code>GLOSSARY.md</code></a>. Next number = previous + 1
+(<code>No. NNN</code>); never renumber. Corrections are new <code>correction</code> entries.</p>
+<pre><code class="language-markdown">## No. NNN · YYYY-MM-DD · engine X.Y.Z · &lt;title: what and why was measured/tried&gt;
+
+**Conditions:** &lt;card, driver, link, temperature, power limit, what else is on the server&gt;
+**Config:** &lt;dev links / key args; user_args hash&gt;
+
+### What worked
+- &lt;number/observation&gt; — &lt;how to reproduce&gt;
+
+### What failed  (class: hardware|driver|engine|config|operator|harness)
+- &lt;what broke / surprised&gt;
+  - **How to recognize it:** &lt;signal, log line, anomalous number&gt;
+  - **What to do instead:** &lt;fix / workaround&gt;
+
+### Numbers (if measured; class engine|client; n=repeats)
+| arm | prompt t | reused | prefill tok/s | decode tok/s | note |
+
+### Conclusion
+&lt;what was learned today; what remains unexplained; what to measure next&gt;
+Links: results/…, logs/…, configs/…, commits, forks.
+</code></pre>
+<p><strong>Machine part.</strong> Add one matching line to <code>journal/feed.jsonl</code> (schema in <code>RULES.md</code> rule 7).
+Keep numbers identical to those in the entry.</p>
+<p><strong>Language.</strong> English. Quoted engine output verbatim. Units explicit. <code>not measured</code> instead of
+empty/invented fields. Non-anchor entries set <code>anchor: false</code>.</p>
+</main>
+<footer class="site-footer">
+  <p><strong>AI Flight Log V100 16GB</strong> · Append-only, measurement-first LLM-inference flight log: Qwen3.8-Flash-Next IQ3_S (78 GB MoE) on a 16 GB NVIDIA Tesla V100 (Volta sm_70), Strata engine. 16 GB does not cost throughput; it costs expert-cache size.</p>
+  <p>Author: <a href="https://github.com/ildargiv">Ildar Gaisin</a> ·
+     Source: <a href="https://github.com/ildargiv/ai-flight-log-v100-16gb">GitHub repo</a> ·
+     License: <a href="https://github.com/ildargiv/ai-flight-log-v100-16gb/blob/main/LICENSE">MIT</a> ·
+     Raw data: <a href="https://github.com/ildargiv/ai-flight-log-v100-16gb/tree/main/results">results</a> · <a href="https://github.com/ildargiv/ai-flight-log-v100-16gb/tree/main/logs">logs</a> · <a href="https://github.com/ildargiv/ai-flight-log-v100-16gb/tree/main/configs">configs</a> ·
+     <a href="data/feed.jsonl">feed.jsonl</a></p>
+  <p>English-only · measured numbers preserved · append-only · <strong>last updated 2026-12-02</strong> · last journal entry 2026-11-29 (No. 010) ·
+     <a href="seo.html">SEO/GEO</a> · <a href="llms.txt">llms.txt</a> · <a href="sitemap.xml">sitemap</a></p>
+</footer>
+</body>
+</html>

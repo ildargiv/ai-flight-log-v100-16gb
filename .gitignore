@@ -8,3 +8,7 @@ Thumbs.db
 # local scratch
 /tmp/
 *.log.tmp
+
+# python
+__pycache__/
+*.pyc

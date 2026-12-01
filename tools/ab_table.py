@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Сводная таблица по ab-*.json (Strata и llama-dspine)."""
+"""Summary table from ab-*.json (Strata and llama-dspine)."""
 import glob
 import json
 import sys
@@ -26,7 +26,7 @@ for f in files:
 order = {'short-1k': 0, 'medium-8k': 1, 'long-32k': 2}
 rows.sort(key=lambda r: (r['case'] not in order, order.get(r['case'], 9), str(r['label'])))
 
-hdr = f"{'конфиг':<18}{'кейс':<11}{'prompt':>8}{'gen':>6}{'TTFT s':>9}{'prefill':>10}{'decode':>9}"
+hdr = f"{'config':<18}{'case':<11}{'prompt':>8}{'gen':>6}{'TTFT s':>9}{'prefill':>10}{'decode':>9}"
 print(hdr)
 print('-' * len(hdr))
 for r in rows:

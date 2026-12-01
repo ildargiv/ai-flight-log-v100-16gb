@@ -1,0 +1,161 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>No. 004 · 2026-11-18 · engine 0.1.60-cuda12 · Needle 250k/260k × 10/50/90: 6/6, cache holds</title>
+<meta name="description" content="No. 004 · 2026-11-18 · engine 0.1.60-cuda12 · Needle 250k/260k × 10/50/90: 6/6, cache holds Conditions: V100-SXM2-16GB, driver 580.178.04, PCIe 3.0 x16, EC…">
+<meta name="keywords" content="Tesla V100 SXM2 16GB, NVIDIA V100 16GB, Volta sm_70, LLM inference, Qwen3.8-Flash-Next, IQ3_S, MoE expert cache, Strata engine, Lapilli, Basalt, llama.cpp sm_70, V100 16GB benchmark, KV cache int8, kv-resident, DFlash2, 262144 context, needle-in-a-haystack, long context, append-only flight log, GPU benchmark, V100 driver 580.178.04, CUDA 12.9, HBM2, sm_70">
+<meta name="author" content="Ildar Gaisin">
+<meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1">
+<meta name="theme-color" content="#0b3d91">
+<meta name="color-scheme" content="light dark">
+<meta name="generator" content="build_site.py">
+<link rel="canonical" href="https://ildargiv.github.io/ai-flight-log-v100-16gb/journal/004.html">
+<link rel="stylesheet" href="../assets/style.css">
+<link rel="alternate" type="application/feed+json" title="Flight-log JSONL feed" href="../data/feed.jsonl">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="AI Flight Log V100 16GB">
+<meta property="og:title" content="No. 004 · 2026-11-18 · engine 0.1.60-cuda12 · Needle 250k/260k × 10/50/90: 6/6, cache holds">
+<meta property="og:description" content="No. 004 · 2026-11-18 · engine 0.1.60-cuda12 · Needle 250k/260k × 10/50/90: 6/6, cache holds Conditions: V100-SXM2-16GB, driver 580.178.04, PCIe 3.0 x16, EC…">
+<meta property="og:url" content="https://ildargiv.github.io/ai-flight-log-v100-16gb/journal/004.html">
+<meta property="og:locale" content="en_US">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="No. 004 · 2026-11-18 · engine 0.1.60-cuda12 · Needle 250k/260k × 10/50/90: 6/6, cache holds">
+<meta name="twitter:description" content="No. 004 · 2026-11-18 · engine 0.1.60-cuda12 · Needle 250k/260k × 10/50/90: 6/6, cache holds Conditions: V100-SXM2-16GB, driver 580.178.04, PCIe 3.0 x16, EC…">
+
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "Article", "headline": "No. 004 · 2026-11-18 · engine 0.1.60-cuda12 · Needle 250k/260k × 10/50/90: 6/6, cache holds", "name": "No. 004 · 2026-11-18 · engine 0.1.60-cuda12 · Needle 250k/260k × 10/50/90: 6/6, cache holds", "datePublished": "2026-11-18", "dateModified": "2026-11-18", "inLanguage": "en", "author": {"@id": "https://ildargiv.github.io/ai-flight-log-v100-16gb/#org"}, "publisher": {"@id": "https://ildargiv.github.io/ai-flight-log-v100-16gb/#org"}, "isPartOf": {"@id": "https://ildargiv.github.io/ai-flight-log-v100-16gb/#dataset"}, "license": "https://github.com/ildargiv/ai-flight-log-v100-16gb/blob/main/LICENSE", "url": "https://ildargiv.github.io/ai-flight-log-v100-16gb/journal/004.html", "isBasedOn": "https://github.com/ildargiv/ai-flight-log-v100-16gb/blob/main/journal/entries/004.md", "keywords": ["Tesla V100 SXM2 16GB", "NVIDIA V100 16GB", "Volta sm_70", "LLM inference", "Qwen3.8-Flash-Next", "IQ3_S", "MoE expert cache", "Strata engine", "Lapilli", "Basalt", "llama.cpp sm_70", "V100 16GB benchmark", "KV cache int8", "kv-resident", "DFlash2", "262144 context", "needle-in-a-haystack", "long context", "append-only flight log", "GPU benchmark", "V100 driver 580.178.04", "CUDA 12.9", "HBM2", "sm_70"], "articleSection": "Flight log"}</script><script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Home", "item": "https://ildargiv.github.io/ai-flight-log-v100-16gb/"}, {"@type": "ListItem", "position": 2, "name": "Journal", "item": "https://ildargiv.github.io/ai-flight-log-v100-16gb/journal/index.html"}, {"@type": "ListItem", "position": 3, "name": "No. 004", "item": "https://ildargiv.github.io/ai-flight-log-v100-16gb/journal/004.html"}]}</script>
+</head>
+<body class="">
+<a class="skip" href="#main">Skip to content</a>
+<header class="site-header">
+  <a class="brand" href="../index.html">AI Flight Log V100 16GB</a>
+  <nav aria-label="Primary">
+    <a href="../index.html" >Home</a>
+    <a href="../journal/index.html" aria-current="page">Journal</a>
+    <a href="../rules.html" >Rules</a>
+    <a href="../glossary.html" >Glossary</a>
+    <a href="../faq.html" >FAQ</a>
+    <a href="https://github.com/ildargiv/ai-flight-log-v100-16gb">GitHub</a>
+    <a href="../data/feed.jsonl">JSONL feed</a>
+  </nav>
+</header>
+<main id="main">
+<h2 id="no-004-2026-11-18-engine-0160-cuda12-needle-250k260k-105090-66-cache-holds">No. 004 · 2026-11-18 · engine 0.1.60-cuda12 · Needle 250k/260k × 10/50/90: 6/6, cache holds</h2>
+<p><strong>Conditions:</strong> V100-SXM2-16GB, driver 580.178.04, PCIe 3.0 x16, ECC 0, 300 W, ~15.6 GB VRAM used during the run, GPU 100%. Server idle, no agent traffic.</p>
+<p><strong>Config:</strong> Strata 0.2.15, engine 0.1.60-cuda12, IQ3_S, 262,144 context, <code>--kv int8 --kv-resident 32768</code>, <code>--expert-cache auto</code> → <strong>4,497 slots / 8.58 GiB</strong>, pre-fill 0.7 s, R4 hit path ON, DFlash2 spec 6, <code>STRATA_ROUTE_PRIOR=1.5</code>. Test: stock <code>tools/needle_bench.py</code> from Strata <code>terminal/current</code>, <code>--lengths 250k,260k --depths 10,50,90 --url http://127.0.0.1:8080</code>.</p>
+<p><strong>Method</strong> — same as <a href="https://github.com/ildargiv/ai-flight-log-v100">ai-flight-log-v100 No. 003–004</a>: haystack from Strata tree files, deterministic; <code>temperature 0</code>, thinking off, <code>max_tokens 40</code>. Length labels are targets: <code>250k</code> = 200,852 actual tokens, <code>260k</code> = 207,457–207,459 (fits in 262,144 context). Only depth 10% (fresh read) goes to the anchor — 50/90 arms inherit prefix and yield <code>reused</code> tokens.</p>
+<h3 id="what-worked">What worked</h3>
+<ul>
+<li><strong>Recall 6/6 FOUND</strong> at 200.9k and 207.5k tokens, depths 10/50/90 — no search degradation by depth.</li>
+<li><strong>Anchor fresh-read</strong> (250k, depth 10%, 0 reused): <strong>1,086 tok/s</strong> prefill by engine timings (200,852 tokens in 184.88 s), 6 checkpoints, decode hit rate 95.2% (5,221/5,485). Script wall-time 186.3 s.</li>
+<li>Expert cache stable under full load: decode hit rate <strong>94.2–99.0%</strong> on all 6 arms at ~201k/207k prompts; profile pre-fill 4,497/4,497 slots held. This is the "full cache" answer: all 4,497 slots are used, KV-resident 32k of 262k → 6 checkpoints, yet almost no cache misses.</li>
+</ul>
+<h3 id="what-failed-class-harness">What failed  (class: harness)</h3>
+<ul>
+<li><code>260k depth 10%</code> arm is not fully fresh in engine terms: log shows <code>16,738 reused + 190,721 read</code> (1,029 tok/s on the re-read part), even though it is the first arm of length <code>260k</code>. A slot apparently retained the prefix from the previous (<code>250k</code>) request.</li>
+<li><strong>How to recognize it:</strong> <code>prompt ... = N reused + M read</code> line in the engine log on a "first" arm of a new length.</li>
+<li><strong>What to do instead:</strong> for a clean anchor of a new length, restart the server or explicitly reset the slot between lengths; use only <code>250k depth 10%</code> (0 reused) for this entry's anchor curve.</li>
+<li><code>260k depth 90%</code> arm: <code>167,380 reused + 40,077 read</code> (50 s) — same prefix-reuse artifact as on 32 GB; not anchor.</li>
+</ul>
+<h3 id="numbers-class-engine-for-prefillhit-wall-time-from-script">Numbers (class engine for prefill/hit; wall-time from script)</h3>
+<table>
+<thead>
+<tr>
+<th>length</th>
+<th style="text-align: right;">depth</th>
+<th style="text-align: right;">prompt t</th>
+<th style="text-align: right;">reused</th>
+<th style="text-align: right;">read</th>
+<th style="text-align: right;">prefill tok/s (engine)</th>
+<th style="text-align: right;">wall s</th>
+<th style="text-align: right;">hit rate decode</th>
+<th>result</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>250k</td>
+<td style="text-align: right;">10%</td>
+<td style="text-align: right;">200,852</td>
+<td style="text-align: right;">0</td>
+<td style="text-align: right;">200,852</td>
+<td style="text-align: right;"><strong>1,086</strong> (184.88 s)</td>
+<td style="text-align: right;">186.3</td>
+<td style="text-align: right;">95.2%</td>
+<td>FOUND</td>
+</tr>
+<tr>
+<td>250k</td>
+<td style="text-align: right;">50%</td>
+<td style="text-align: right;">200,852</td>
+<td style="text-align: right;">16,738</td>
+<td style="text-align: right;">184,114</td>
+<td style="text-align: right;">1,105 (166.58 s)</td>
+<td style="text-align: right;">166.9</td>
+<td style="text-align: right;">94.2%</td>
+<td>FOUND</td>
+</tr>
+<tr>
+<td>250k</td>
+<td style="text-align: right;">90%</td>
+<td style="text-align: right;">200,853</td>
+<td style="text-align: right;">16,738</td>
+<td style="text-align: right;">184,115</td>
+<td style="text-align: right;">981 (187.68 s)</td>
+<td style="text-align: right;">188.0</td>
+<td style="text-align: right;">96.5%</td>
+<td>FOUND</td>
+</tr>
+<tr>
+<td>260k</td>
+<td style="text-align: right;">10%</td>
+<td style="text-align: right;">207,459</td>
+<td style="text-align: right;">16,738</td>
+<td style="text-align: right;">190,721</td>
+<td style="text-align: right;">1,029 (185.29 s)</td>
+<td style="text-align: right;">185.7</td>
+<td style="text-align: right;">97.1%</td>
+<td>FOUND (not clean fresh)</td>
+</tr>
+<tr>
+<td>260k</td>
+<td style="text-align: right;">50%</td>
+<td style="text-align: right;">207,457</td>
+<td style="text-align: right;">16,738</td>
+<td style="text-align: right;">190,719</td>
+<td style="text-align: right;">979 (194.75 s)</td>
+<td style="text-align: right;">195.2</td>
+<td style="text-align: right;">98.5%</td>
+<td>FOUND</td>
+</tr>
+<tr>
+<td>260k</td>
+<td style="text-align: right;">90%</td>
+<td style="text-align: right;">207,457</td>
+<td style="text-align: right;">167,380</td>
+<td style="text-align: right;">40,077</td>
+<td style="text-align: right;">801 (50.03 s)</td>
+<td style="text-align: right;">50.4</td>
+<td style="text-align: right;">99.0%</td>
+<td>FOUND (prefix)</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Comparison with 32 GB</strong> (anchor depth 10%, fresh): 32 GB gave <strong>1,271 tok/s</strong> on 200,852 tokens (158 s, engine 0.1.57, 11,963-slot cache); 16 GB gave <strong>1,086 tok/s</strong> on the same 200,852 tokens (185 s, engine 0.1.60, 4,497-slot cache). −14.5% — not a conclusion about the card on its own: different engine versions (0.1.57 vs 0.1.60), different cache size, different server history. A direct 32 GB run on 0.1.60 is needed for an honest comparison.</p>
+<h3 id="conclusion">Conclusion</h3>
+<p>On "full" long context (~201k–207k tokens, 6 checkpoints) the model on 16 GB does not lose recall (6/6) and does not collapse the expert cache (94–99% hit at 4,497 slots). The main 16 GB deficit is confirmed structurally: cache ~2.7× smaller than 32 GB, but on this working set it is still sufficient. Open: whether a diverse agent workload (many different experts/files) behaves the same — needle uses homogeneous haystack.</p>
+<p>Links: <code>results/needle-v100-16gb-2026-11-18.json</code>, <code>logs/strata-needle-excerpt.txt</code>.</p>
+</main>
+<footer class="site-footer">
+  <p><strong>AI Flight Log V100 16GB</strong> · Append-only, measurement-first LLM-inference flight log: Qwen3.8-Flash-Next IQ3_S (78 GB MoE) on a 16 GB NVIDIA Tesla V100 (Volta sm_70), Strata engine. 16 GB does not cost throughput; it costs expert-cache size.</p>
+  <p>Author: <a href="https://github.com/ildargiv">Ildar Gaisin</a> ·
+     Source: <a href="https://github.com/ildargiv/ai-flight-log-v100-16gb">GitHub repo</a> ·
+     License: <a href="https://github.com/ildargiv/ai-flight-log-v100-16gb/blob/main/LICENSE">MIT</a> ·
+     Raw data: <a href="https://github.com/ildargiv/ai-flight-log-v100-16gb/tree/main/results">results</a> · <a href="https://github.com/ildargiv/ai-flight-log-v100-16gb/tree/main/logs">logs</a> · <a href="https://github.com/ildargiv/ai-flight-log-v100-16gb/tree/main/configs">configs</a> ·
+     <a href="../data/feed.jsonl">feed.jsonl</a></p>
+  <p>English-only · measured numbers preserved · append-only · <strong>last updated 2026-12-02</strong> · last journal entry 2026-11-29 (No. 010) ·
+     <a href="../seo.html">SEO/GEO</a> · <a href="../llms.txt">llms.txt</a> · <a href="../sitemap.xml">sitemap</a></p>
+</footer>
+</body>
+</html>

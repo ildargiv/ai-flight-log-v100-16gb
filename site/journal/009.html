@@ -1,0 +1,158 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>No. 009 · 2026-11-28 · FBR RAM Downloader v0.1.2 + ComfyUI 0.45.0 · HBM OC 1053 MHz on V100 16GB: small gain, two uncorrectable ECC</title>
+<meta name="description" content="No. 009 · 2026-11-28 · FBR RAM Downloader v0.1.2 + ComfyUI 0.45.0 · HBM OC 1053 MHz on V100 16GB: small gain, two uncorrectable ECC Conditions: Tesla V100-…">
+<meta name="keywords" content="Tesla V100 SXM2 16GB, NVIDIA V100 16GB, Volta sm_70, LLM inference, Qwen3.8-Flash-Next, IQ3_S, MoE expert cache, Strata engine, Lapilli, Basalt, llama.cpp sm_70, V100 16GB benchmark, KV cache int8, kv-resident, DFlash2, 262144 context, needle-in-a-haystack, long context, append-only flight log, GPU benchmark, V100 driver 580.178.04, CUDA 12.9, HBM2, sm_70">
+<meta name="author" content="Ildar Gaisin">
+<meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1">
+<meta name="theme-color" content="#0b3d91">
+<meta name="color-scheme" content="light dark">
+<meta name="generator" content="build_site.py">
+<link rel="canonical" href="https://ildargiv.github.io/ai-flight-log-v100-16gb/journal/009.html">
+<link rel="stylesheet" href="../assets/style.css">
+<link rel="alternate" type="application/feed+json" title="Flight-log JSONL feed" href="../data/feed.jsonl">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="AI Flight Log V100 16GB">
+<meta property="og:title" content="No. 009 · 2026-11-28 · FBR RAM Downloader v0.1.2 + ComfyUI 0.45.0 · HBM OC 1053 MHz on V100 16GB: small gain, two uncorrectable ECC">
+<meta property="og:description" content="No. 009 · 2026-11-28 · FBR RAM Downloader v0.1.2 + ComfyUI 0.45.0 · HBM OC 1053 MHz on V100 16GB: small gain, two uncorrectable ECC Conditions: Tesla V100-…">
+<meta property="og:url" content="https://ildargiv.github.io/ai-flight-log-v100-16gb/journal/009.html">
+<meta property="og:locale" content="en_US">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="No. 009 · 2026-11-28 · FBR RAM Downloader v0.1.2 + ComfyUI 0.45.0 · HBM OC 1053 MHz on V100 16GB: small gain, two uncorrectable ECC">
+<meta name="twitter:description" content="No. 009 · 2026-11-28 · FBR RAM Downloader v0.1.2 + ComfyUI 0.45.0 · HBM OC 1053 MHz on V100 16GB: small gain, two uncorrectable ECC Conditions: Tesla V100-…">
+
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "Article", "headline": "No. 009 · 2026-11-28 · FBR RAM Downloader v0.1.2 + ComfyUI 0.45.0 · HBM OC 1053 MHz on V100 16GB: small gain, two uncorrectable ECC", "name": "No. 009 · 2026-11-28 · FBR RAM Downloader v0.1.2 + ComfyUI 0.45.0 · HBM OC 1053 MHz on V100 16GB: small gain, two uncorrectable ECC", "datePublished": "2026-11-28", "dateModified": "2026-11-28", "inLanguage": "en", "author": {"@id": "https://ildargiv.github.io/ai-flight-log-v100-16gb/#org"}, "publisher": {"@id": "https://ildargiv.github.io/ai-flight-log-v100-16gb/#org"}, "isPartOf": {"@id": "https://ildargiv.github.io/ai-flight-log-v100-16gb/#dataset"}, "license": "https://github.com/ildargiv/ai-flight-log-v100-16gb/blob/main/LICENSE", "url": "https://ildargiv.github.io/ai-flight-log-v100-16gb/journal/009.html", "isBasedOn": "https://github.com/ildargiv/ai-flight-log-v100-16gb/blob/main/journal/entries/009.md", "keywords": ["Tesla V100 SXM2 16GB", "NVIDIA V100 16GB", "Volta sm_70", "LLM inference", "Qwen3.8-Flash-Next", "IQ3_S", "MoE expert cache", "Strata engine", "Lapilli", "Basalt", "llama.cpp sm_70", "V100 16GB benchmark", "KV cache int8", "kv-resident", "DFlash2", "262144 context", "needle-in-a-haystack", "long context", "append-only flight log", "GPU benchmark", "V100 driver 580.178.04", "CUDA 12.9", "HBM2", "sm_70"], "articleSection": "Flight log"}</script><script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Home", "item": "https://ildargiv.github.io/ai-flight-log-v100-16gb/"}, {"@type": "ListItem", "position": 2, "name": "Journal", "item": "https://ildargiv.github.io/ai-flight-log-v100-16gb/journal/index.html"}, {"@type": "ListItem", "position": 3, "name": "No. 009", "item": "https://ildargiv.github.io/ai-flight-log-v100-16gb/journal/009.html"}]}</script>
+</head>
+<body class="">
+<a class="skip" href="#main">Skip to content</a>
+<header class="site-header">
+  <a class="brand" href="../index.html">AI Flight Log V100 16GB</a>
+  <nav aria-label="Primary">
+    <a href="../index.html" >Home</a>
+    <a href="../journal/index.html" aria-current="page">Journal</a>
+    <a href="../rules.html" >Rules</a>
+    <a href="../glossary.html" >Glossary</a>
+    <a href="../faq.html" >FAQ</a>
+    <a href="https://github.com/ildargiv/ai-flight-log-v100-16gb">GitHub</a>
+    <a href="../data/feed.jsonl">JSONL feed</a>
+  </nav>
+</header>
+<main id="main">
+<h2 id="no-009-2026-11-28-fbr-ram-downloader-v012-comfyui-0450-hbm-oc-1053-mhz-on-v100-16gb-small-gain-two-uncorrectable-ecc">No. 009 · 2026-11-28 · FBR RAM Downloader v0.1.2 + ComfyUI 0.45.0 · HBM OC 1053 MHz on V100 16GB: small gain, two uncorrectable ECC</h2>
+<p><strong>Conditions:</strong> Tesla V100-SXM2-16GB, Ubuntu 22.04.5, kernel 6.8.0-149-generic, driver 580.178.04, Ryzen 5 5600G, <strong>74 GiB RAM</strong> (entry No. 001–008 record 96 GiB; this entry records 74 GiB on 2026-11-28, <strong>unverified hardware change</strong>), NVMe. Single tests, server otherwise idle. After the OC series, frequency restored to stock, <code>v100-unlock.service</code> disabled.</p>
+<p><strong>OC config:</strong> <a href="https://github.com/FBR-ROM/FBR-RAM-Downloader">FBR RAM Downloader v0.1.2</a>, <code>v100-unlock apply</code> (<strong>877.5 → 1053.0 MHz, +20%, metered</strong>). Change is volatile: reboot/restore returns stock. (Tool is "FBR RAM Downloader"; the subcommand is <code>v100-unlock</code>.)</p>
+<p><strong>Non-anchor:</strong> LLM part is client HTTP A/B with memory-clock switching, not <code>strata bench run</code> on the anchor protocol; image part is a different engine/workload (ComfyUI + Qwen Image 2.1), not Strata. Numbers not mixed with the anchor series.</p>
+<h3 id="what-worked">What worked</h3>
+<ul>
+<li><strong>HBM OC applied cleanly.</strong> <code>v100-unlock</code> raised clock to 1053.0 MHz, metered 1053.0, no apply errors; restore returned 877.5 MHz. Repeatable; see <code>logs/v100-16gb-hbm-oc-qwen-image-21-2026-11-28.txt</code>.</li>
+<li><strong>Small LLM decode gain on Strata.</strong> 8 paired 400-token decodes, alternating 1053/877: 1053 mean <strong>59.96 tok/s</strong> (median 60.25, σ 1.40), 877 mean <strong>56.83</strong> (median 57.80, σ 2.56), paired diff <strong>+3.14 tok/s (+5.52%)</strong>. Prefill ~1223 t, 3 pairs: +1.52% (within noise). Class <code>client</code>.</li>
+<li><strong>Qwen Image 2.1 int8 ran on stock 2048×2048.</strong> ComfyUI 0.45.0, torch 2.14.1+cu126, <code>--lowvram</code>, 20 steps, euler/simple, cfg 1. Stock A/B v2 (different seeds, no cache): <code>--lowvram</code> <strong>503.4 s</strong>, <code>--lowvram --fp16-vae</code> 538.4 s, <code>--lowvram --async-offload --fp16-vae --reserve-vram 1</code> 541.9 s, <code>--fp16-vae</code> 542.3 s. All ok. Class <code>engine</code> (ComfyUI history exec_ms).</li>
+</ul>
+<h3 id="what-failed">What failed</h3>
+<ul>
+<li><strong>Uncorrectable ECC under LLM concurrency at 1053 MHz</strong> (<code>class: hardware / config</code>).</li>
+<li>What broke: during a 4×200-token concurrency A/B, a request at 1053 MHz got HTTP 503; Strata engine reported uncorrectable ECC and crashed.</li>
+<li><strong>How to recognize it:</strong> <code>uncorrectable ECC error</code> / 503 in Strata/server log; <code>nvidia-smi -q -d ECC</code> shows rising uncorrected volatile/aggregate.</li>
+<li><strong>What to do instead:</strong> restore stock <code>v100-unlock restore</code>, reboot to clear volatile, do not use 1053 MHz on this card.</li>
+<li><strong>Uncorrectable HBM DBE under ComfyUI 2048×2048 at 1053 MHz</strong> (<code>class: hardware / config</code>).</li>
+<li>What broke: Qwen Image 2.1 2048×2048 at 1053 MHz did not complete; ComfyUI died, GPU required reset.</li>
+<li><strong>How to recognize it:</strong> dmesg <code>Xid 48</code> (DBE framebuffer, physAddr 0x21d4ec20, FBPA 0 subpartition 1), <code>Xid 171</code> (HBM uncorrectable DRAM), <code>Xid 63</code> (page retirement, reboot to activate), <code>Xid 154</code> (GPU Reset Required); <code>nvidia-smi</code> volatile uncorrected 1, aggregate 2.</li>
+<li><strong>What to do instead:</strong> immediately <code>v100-unlock restore</code>, stop workload, reboot; keep stock 877.5 MHz. Treat a card with aggregate uncorrected ECC as degraded pending diagnostics/replacement.</li>
+<li><strong>First ComfyUI A/B invalid due to cache</strong> (<code>class: harness</code>).</li>
+<li>What broke: 4 configs returned ~668 ms exec_ms / 15.02 s wall — identical, because the same prompt/seed/graph was cached by ComfyUI.</li>
+<li><strong>How to recognize it:</strong> <code>exec_ms</code> &lt; 1 s for 2048×2048/20 steps; identical times across configs.</li>
+<li><strong>What to do instead:</strong> vary seed/input each run; verify <code>execution_cached</code> does not cover working nodes.</li>
+</ul>
+<h3 id="numbers">Numbers</h3>
+<h4 id="llm-strata-ab-client-http-not-anchor-n-stated">LLM Strata A/B (client HTTP, not anchor, n stated)</h4>
+<table>
+<thead>
+<tr>
+<th>Mode</th>
+<th style="text-align: right;">Decode 400 tok mean</th>
+<th style="text-align: right;">Prefill ~1223 tok mean</th>
+<th>Note</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1053 MHz</td>
+<td style="text-align: right;">59.96 tok/s (n=8)</td>
+<td style="text-align: right;">628.67 tok/s (n=3)</td>
+<td>+5.52% decode paired mean</td>
+</tr>
+<tr>
+<td>877.5 MHz</td>
+<td style="text-align: right;">56.83 tok/s (n=8)</td>
+<td style="text-align: right;">619.27 tok/s (n=3)</td>
+<td>stock</td>
+</tr>
+</tbody>
+</table>
+<p>Concurrency 4×200: 1053 r1 49.40 agg tok/s; 877 r1 47.03, r2 47.18; 1053 r2 — HTTP 503 / ECC crash.</p>
+<h4 id="qwen-image-21-20482048-20-steps-comfyui-engine-exec_ms">Qwen Image 2.1 2048×2048, 20 steps, ComfyUI (engine exec_ms)</h4>
+<table>
+<thead>
+<tr>
+<th>Config</th>
+<th style="text-align: right;">Seed</th>
+<th style="text-align: right;">Exec</th>
+<th>Status</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>--lowvram</code></td>
+<td style="text-align: right;">1001</td>
+<td style="text-align: right;">503.4 s</td>
+<td>ok</td>
+</tr>
+<tr>
+<td><code>--lowvram --fp16-vae</code></td>
+<td style="text-align: right;">1003</td>
+<td style="text-align: right;">538.4 s</td>
+<td>ok</td>
+</tr>
+<tr>
+<td><code>--lowvram --async-offload --fp16-vae --reserve-vram 1</code></td>
+<td style="text-align: right;">1002</td>
+<td style="text-align: right;">541.9 s</td>
+<td>ok</td>
+</tr>
+<tr>
+<td><code>--fp16-vae</code> (no <code>--lowvram</code>)</td>
+<td style="text-align: right;">1004</td>
+<td style="text-align: right;">542.3 s</td>
+<td>ok</td>
+</tr>
+<tr>
+<td><code>--lowvram</code> @ 1053 MHz</td>
+<td style="text-align: right;">2001</td>
+<td style="text-align: right;">—</td>
+<td>fail — uncorrectable ECC, Xid 48/171/63/154</td>
+</tr>
+</tbody>
+</table>
+<h3 id="conclusion-learned-today-still-unexplained">Conclusion (learned today; still unexplained)</h3>
+<ul>
+<li>On this V100 16GB, HBM OC to 1053 MHz is <strong>technically applicable but practically dangerous</strong>: small LLM decode gain (+~5.5% mean, high variance) and zero/negative on the tested ComfyUI set, at the cost of two uncorrectable ECC events and aggregate ECC rising from 1 to 2.</li>
+<li>For Qwen Image 2.1 2048×2048 on 16GB V100 the best tested run is plain <code>--lowvram</code>; extra flags did not help.</li>
+<li>Unexplained: whether +5.5% decode is repeatable on other workloads/long context; whether a stable intermediate clock below 1053 exists (tool does not provide one); how degraded HBM is after page retirement. Without dedicated HBM diagnostics, HBM OC is considered unacceptable.</li>
+</ul>
+<p>Links: <code>results/v100-16gb-hbm-oc-qwen-image-21-2026-11-28.json</code>, <code>logs/v100-16gb-hbm-oc-qwen-image-21-2026-11-28.txt</code>, <a href="https://github.com/FBR-ROM/FBR-RAM-Downloader/releases/tag/v0.1.2">FBR RAM Downloader v0.1.2</a>.</p>
+</main>
+<footer class="site-footer">
+  <p><strong>AI Flight Log V100 16GB</strong> · Append-only, measurement-first LLM-inference flight log: Qwen3.8-Flash-Next IQ3_S (78 GB MoE) on a 16 GB NVIDIA Tesla V100 (Volta sm_70), Strata engine. 16 GB does not cost throughput; it costs expert-cache size.</p>
+  <p>Author: <a href="https://github.com/ildargiv">Ildar Gaisin</a> ·
+     Source: <a href="https://github.com/ildargiv/ai-flight-log-v100-16gb">GitHub repo</a> ·
+     License: <a href="https://github.com/ildargiv/ai-flight-log-v100-16gb/blob/main/LICENSE">MIT</a> ·
+     Raw data: <a href="https://github.com/ildargiv/ai-flight-log-v100-16gb/tree/main/results">results</a> · <a href="https://github.com/ildargiv/ai-flight-log-v100-16gb/tree/main/logs">logs</a> · <a href="https://github.com/ildargiv/ai-flight-log-v100-16gb/tree/main/configs">configs</a> ·
+     <a href="../data/feed.jsonl">feed.jsonl</a></p>
+  <p>English-only · measured numbers preserved · append-only · <strong>last updated 2026-12-02</strong> · last journal entry 2026-11-29 (No. 010) ·
+     <a href="../seo.html">SEO/GEO</a> · <a href="../llms.txt">llms.txt</a> · <a href="../sitemap.xml">sitemap</a></p>
+</footer>
+</body>
+</html>

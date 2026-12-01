@@ -1,8 +1,8 @@
 #!/usr/bin/env python3
-"""A/B: один и тот же набор запросов к двум OpenAI-совместимым серверам.
+"""A/B: the same request set to two OpenAI-compatible servers.
 
-Класс цифр: client (TTFT и tok/s измеряются на стороне клиента, streaming).
-Использование: ab_bench.py <base_url> <label> [out.json]
+Number class: client (TTFT and tok/s measured client-side, streaming).
+Usage: ab_bench.py <base_url> <label> [out.json]
 """
 import json
 import sys
