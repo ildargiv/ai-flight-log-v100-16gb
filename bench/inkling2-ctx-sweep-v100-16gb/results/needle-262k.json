@@ -1,0 +1,17 @@
+[
+ {
+  "length": "262k",
+  "depth": 10,
+  "error": "HTTP Error 503: Service Unavailable"
+ },
+ {
+  "length": "262k",
+  "depth": 50,
+  "error": "HTTP Error 503: Service Unavailable"
+ },
+ {
+  "length": "262k",
+  "depth": 90,
+  "error": "HTTP Error 503: Service Unavailable"
+ }
+]
