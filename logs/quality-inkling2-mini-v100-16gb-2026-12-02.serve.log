@@ -1,0 +1,32 @@
+[server] legend   pp=prompt read  tg=generation  c=cached  acc=drafts accepted  dl=tokens per window  hit=expert cache  pcie=routed experts over PCIe
+[server] Inkling 2 Mini  kv=int8 ctx=262144 reserve=700MiB ram-reserve=10240MiB spec=16 temp=1.0 vision=gpu0
+[server] engine log: ~/.cache/basalt/2b08fb19f5761911/engine.log
+[server] ready    http://127.0.0.1:8099/v1  openai+anthropic  stats http://127.0.0.1:8099/
+[server] planning weight allocation
+[server] placed   cuda0 6.1GiB 7.1s
+[server] placed   ram 11.0GiB 10.1s
+[server] loading model weights [========================]  17.1/17.1 GiB  1709 MB/s
+[server] loaded   17.1GiB 11.6s  cuda0=6.1GiB ram=11.0GiB
+[server] weights  loaded, ctx=262144 images=on
+[server] s1 done  pp=47/0c 0.4s  tg=17 96.6t/s acc=75% dl=2.8  ttft=0.5s  end=stop  hit=93.4%  pcie=-0.0%
+[server] s1 done  pp=47/46c 0.0s  tg=17 108.0t/s acc=73% dl=2.8  ttft=0.0s  end=stop  hit=86.4%  pcie=0.0%
+[server] s1 done  pp=43/0c 0.2s  tg=17 107.5t/s acc=67% dl=2.8  ttft=0.2s  end=stop  hit=92.6%  pcie=-0.0%
+[server] s1 done  pp=43/42c 0.0s  tg=17 102.3t/s acc=72% dl=2.4  ttft=0.0s  end=stop  hit=103.3%  pcie=-0.0%
+[server] s1 done  pp=47/0c 0.2s  tg=29 122.6t/s acc=66% dl=3.6  ttft=0.2s  end=stop  hit=94.5%  pcie=-0.0%
+[server] s1 done  pp=47/46c 0.0s  tg=29 137.3t/s acc=73% dl=4.1  ttft=0.0s  end=stop  hit=96.8%  pcie=0.0%
+[server] s1 done  pp=27/0c 0.1s  tg=5 46.3t/s acc=11% dl=1.0  ttft=0.1s  end=stop  hit=88.7%  pcie=-0.0%
+[server] s1 done  pp=27/26c 0.0s  tg=5 48.3t/s acc=17% dl=1.0  ttft=0.0s  end=stop  hit=96.2%  pcie=0.0%
+[server] s1 done  pp=32/0c 0.1s  tg=11 100.9t/s acc=55% dl=2.2  ttft=0.1s  end=stop  hit=93.8%  pcie=-0.0%
+[server] s1 done  pp=32/31c 0.0s  tg=11 104.0t/s acc=55% dl=2.2  ttft=0.0s  end=stop
+[server] s1 done  pp=35/0c 0.1s  tg=8 74.0t/s acc=44% dl=1.6  ttft=0.2s  end=stop  hit=93.0%  pcie=-0.0%
+[server] s1 done  pp=35/34c 0.0s  tg=8 75.9t/s acc=44% dl=1.6  ttft=0.0s  end=stop
+[server] s1 done  pp=90/0c 0.3s  tg=8 70.1t/s acc=50% dl=1.6  ttft=0.4s  end=stop  hit=91.6%  pcie=-0.0%
+[server] s1 done  pp=90/89c 0.0s  tg=8 71.9t/s acc=50% dl=1.6  ttft=0.0s  end=stop
+[server] s1 done  pp=54/0c 0.2s  tg=5 57.1t/s acc=20% dl=1.0  ttft=0.2s  end=stop  hit=94.3%  pcie=-0.0%
+[server] s1 done  pp=54/53c 0.0s  tg=5 59.1t/s acc=20% dl=1.0  ttft=0.0s  end=stop
+[server] s1 done  pp=53/0c 0.2s  tg=10 66.7t/s acc=33% dl=1.4  ttft=0.2s  end=stop  hit=94.9%  pcie=-0.0%
+[server] s1 done  pp=53/52c 0.0s  tg=10 67.9t/s acc=33% dl=1.4  ttft=0.0s  end=stop  hit=100.0%  pcie=0.0%
+[server] s1 done  pp=31/0c 0.1s  tg=5 46.7t/s acc=10% dl=1.0  ttft=0.1s  end=stop  hit=93.6%  pcie=-0.0%
+[server] s1 done  pp=31/30c 0.0s  tg=5 48.3t/s acc=10% dl=1.0  ttft=0.0s  end=stop
+[server] stopping (Ctrl+C again to force)
+[server] stopped
