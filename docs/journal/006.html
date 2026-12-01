@@ -1,0 +1,193 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>No. 006 · 2026-11-21 · Lapilli 0.4.0 sm_70 (Basalt fork) vs Strata ref · non-anchor A/B: Qwen3.8-FN UD-IQ3_XXS basalt on V100 16GB</title>
+<meta name="description" content="No. 006 · 2026-11-21 · Lapilli 0.4.0 sm70 Basalt fork vs Strata ref · non-anchor A/B: Qwen3.8-FN UD-IQ3XXS basalt on V100 16GB Conditions: linux1, Ubuntu 2…">
+<meta name="keywords" content="Tesla V100 SXM2 16GB, NVIDIA V100 16GB, Volta sm_70, LLM inference, Qwen3.8-Flash-Next, IQ3_S, MoE expert cache, Strata engine, Lapilli, Basalt, llama.cpp sm_70, V100 16GB benchmark, KV cache int8, kv-resident, DFlash2, 262144 context, needle-in-a-haystack, long context, append-only flight log, GPU benchmark, V100 driver 580.178.04, CUDA 12.9, HBM2, sm_70">
+<meta name="author" content="Ildar Gaisin">
+<meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1">
+<meta name="theme-color" content="#0b3d91">
+<meta name="color-scheme" content="light dark">
+<meta name="generator" content="build_site.py">
+<link rel="canonical" href="https://ildargiv.github.io/ai-flight-log-v100-16gb/journal/006.html">
+<link rel="stylesheet" href="../assets/style.css">
+<link rel="alternate" type="application/feed+json" title="Flight-log JSONL feed" href="../data/feed.jsonl">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="AI Flight Log V100 16GB">
+<meta property="og:title" content="No. 006 · 2026-11-21 · Lapilli 0.4.0 sm_70 (Basalt fork) vs Strata ref · non-anchor A/B: Qwen3.8-FN UD-IQ3_XXS basalt on V100 16GB">
+<meta property="og:description" content="No. 006 · 2026-11-21 · Lapilli 0.4.0 sm70 Basalt fork vs Strata ref · non-anchor A/B: Qwen3.8-FN UD-IQ3XXS basalt on V100 16GB Conditions: linux1, Ubuntu 2…">
+<meta property="og:url" content="https://ildargiv.github.io/ai-flight-log-v100-16gb/journal/006.html">
+<meta property="og:locale" content="en_US">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="No. 006 · 2026-11-21 · Lapilli 0.4.0 sm_70 (Basalt fork) vs Strata ref · non-anchor A/B: Qwen3.8-FN UD-IQ3_XXS basalt on V100 16GB">
+<meta name="twitter:description" content="No. 006 · 2026-11-21 · Lapilli 0.4.0 sm70 Basalt fork vs Strata ref · non-anchor A/B: Qwen3.8-FN UD-IQ3XXS basalt on V100 16GB Conditions: linux1, Ubuntu 2…">
+
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "Article", "headline": "No. 006 · 2026-11-21 · Lapilli 0.4.0 sm_70 (Basalt fork) vs Strata ref · non-anchor A/B: Qwen3.8-FN UD-IQ3_XXS basalt on V100 16GB", "name": "No. 006 · 2026-11-21 · Lapilli 0.4.0 sm_70 (Basalt fork) vs Strata ref · non-anchor A/B: Qwen3.8-FN UD-IQ3_XXS basalt on V100 16GB", "datePublished": "2026-11-21", "dateModified": "2026-11-21", "inLanguage": "en", "author": {"@id": "https://ildargiv.github.io/ai-flight-log-v100-16gb/#org"}, "publisher": {"@id": "https://ildargiv.github.io/ai-flight-log-v100-16gb/#org"}, "isPartOf": {"@id": "https://ildargiv.github.io/ai-flight-log-v100-16gb/#dataset"}, "license": "https://github.com/ildargiv/ai-flight-log-v100-16gb/blob/main/LICENSE", "url": "https://ildargiv.github.io/ai-flight-log-v100-16gb/journal/006.html", "isBasedOn": "https://github.com/ildargiv/ai-flight-log-v100-16gb/blob/main/journal/entries/006.md", "keywords": ["Tesla V100 SXM2 16GB", "NVIDIA V100 16GB", "Volta sm_70", "LLM inference", "Qwen3.8-Flash-Next", "IQ3_S", "MoE expert cache", "Strata engine", "Lapilli", "Basalt", "llama.cpp sm_70", "V100 16GB benchmark", "KV cache int8", "kv-resident", "DFlash2", "262144 context", "needle-in-a-haystack", "long context", "append-only flight log", "GPU benchmark", "V100 driver 580.178.04", "CUDA 12.9", "HBM2", "sm_70"], "articleSection": "Flight log"}</script><script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Home", "item": "https://ildargiv.github.io/ai-flight-log-v100-16gb/"}, {"@type": "ListItem", "position": 2, "name": "Journal", "item": "https://ildargiv.github.io/ai-flight-log-v100-16gb/journal/index.html"}, {"@type": "ListItem", "position": 3, "name": "No. 006", "item": "https://ildargiv.github.io/ai-flight-log-v100-16gb/journal/006.html"}]}</script>
+</head>
+<body class="">
+<a class="skip" href="#main">Skip to content</a>
+<header class="site-header">
+  <a class="brand" href="../index.html">AI Flight Log V100 16GB</a>
+  <nav aria-label="Primary">
+    <a href="../index.html" >Home</a>
+    <a href="../journal/index.html" aria-current="page">Journal</a>
+    <a href="../rules.html" >Rules</a>
+    <a href="../glossary.html" >Glossary</a>
+    <a href="../faq.html" >FAQ</a>
+    <a href="https://github.com/ildargiv/ai-flight-log-v100-16gb">GitHub</a>
+    <a href="../data/feed.jsonl">JSONL feed</a>
+  </nav>
+</header>
+<main id="main">
+<h2 id="no-006-2026-11-21-lapilli-040-sm_70-basalt-fork-vs-strata-ref-non-anchor-ab-qwen38-fn-ud-iq3_xxs-basalt-on-v100-16gb">No. 006 · 2026-11-21 · Lapilli 0.4.0 sm_70 (Basalt fork) vs Strata ref · non-anchor A/B: Qwen3.8-FN UD-IQ3_XXS basalt on V100 16GB</h2>
+<p><strong>Conditions:</strong> <code>linux1</code>, Ubuntu 22.04, Ryzen 5 5600G (AVX2, no AVX-512), 96 GiB RAM, NVMe, Tesla V100-SXM2-16GB, CUDA 12.9. Idle runs, one experiment at a time; Strata on <code>linux1</code> stopped during Lapilli tests. After the series a safe Lapilli config was restored (<code>kv int8</code>, <code>vram-reserve-mib 256</code>, spec 8, no lossy flags). (Host alias retained; no IP.)</p>
+<p><strong>Lapilli config:</strong> <code>chris83-dev/lapilli-v100</code> @ <code>024d61c3</code>, built <code>sm_70</code> (<code>cmake -S . -B build70 -DCMAKE_CUDA_ARCHITECTURES=70 -DBASALT_MODELS=qwen4exp -DBUILD_TESTING=OFF</code>). Pack: <code>Qwen3.8-FN-UD-IQ3_XXS.basalt</code> from <code>jesdga/Qwen3.8-Flash-Next-Basalt</code> (87,602,085,467 bytes), <strong>not in Lapilli's officially tested packs</strong>. Launch (baseline): <code>bin/basalt serve &lt;pack&gt; --alias qwen3.8-flash-next-iq3_s --gpu 0 --kv int8 --max-context 262144 --mmap-experts --resident-experts --ram-reserve-mib 10240 --vram-reserve-mib 700 --port 8080</code>. API alias compatible with Strata: <code>qwen3.8-flash-next-iq3_s</code>.</p>
+<p><strong>Non-anchor:</strong> different engine / pack format / quant / caching vs Strata GSQ-RCO IQ3_S GGUF; numbers are <strong>not</strong> canonical for the V100-16GB+IQ3_S anchor. Class <code>client</code> (streaming TTFT/tok/s), <code>tools/ab_bench.py</code>, n=4 median, <code>temperature 0</code>, <code>max_tokens 256</code>. Cases: warmup + <code>short-1k(886)</code>, <code>medium-8k(6214)</code>, <code>long-32k(24359)</code> prompt tokens.</p>
+<p><strong>Launch observations:</strong> <code>weights 13.5/13.7 GiB on GPU + ~37.7 GiB system RAM</code>, <code>kv 0.7/4.0 GiB cuda0 elastic</code>, <code>ram-experts=50.5GB pool=5</code>, <code>hit ~61-74%</code>, <code>pcie 0.0%</code>. <code>sm_70</code> warnings: <code>mid_chain: device not covered (80 SMs, 98304 B optin smem; need 16, 101376): unfused kernels</code>; <code>fallback: GDN qkv+z without dense_tc_pair (types 14/14, 8/8)</code>; CPU without AVX-512.</p>
+<h3 id="what-worked">What worked</h3>
+<ul>
+<li>Lapilli built and launched on V100-SXM2-16GB; <code>/v1/models</code> loaded; short completion smoke passed. Fork published: https://github.com/ildargiv/lapilli-v100 (commit <code>58c05f9c</code>), docs/results/tools added.</li>
+<li>Baseline n=4 client: short 1.75 s TTFT / 507 prefill / 57.8 decode; medium 6.07 / 1025 / 75.4; long 20.88 / 1167 / 68.0.</li>
+<li>B (<code>--kv k8v4</code>, <strong>KV quality tradeoff</strong>) — the only clear decode win: short 67.75 (+17.2%), medium 76.5 (+1.5%), long 74.15 (+9.0%); TTFT/prefill in noise.</li>
+</ul>
+<h3 id="what-failed-class-engine-config-hardware-limitation">What failed  (class: engine | config | hardware-limitation)</h3>
+<ul>
+<li><strong>Small VRAM expert cache on 16GB</strong> (<code>class: hardware-limitation / engine</code>): dense ~13.7 GiB on GPU, hit 61–74%, pcie 0%. A (<code>vram-reserve-mib 256</code>) neutral. Signal: low <code>hit=</code> in done lines vs Strata 97.7–99.1%. What to do: change dense/experts/KV layout, not just reserve; need a 16GB profile with a visible budget.</li>
+<li><strong>Lossy routing did not help</strong> (<code>class: config / engine</code>): D <code>--route-prior 1.0</code> and E <code>--route-tail-skip 9</code> did not raise decode; worsened prefill/TTFT on medium/long (D med 978.65/6.35 s, long 1108.55/21.98 s; E med 979.25/6.35 s, long 1089.05/22.37 s). Signal: hit ~73% without growth. What to do: not default; re-evaluate only with profiling / other cache budget.</li>
+<li><strong><code>sm_70</code> kernel fallback</strong> (<code>class: engine</code>): <code>mid_chain</code> unfused because smem 101376 &gt; 98304; GDN qkv+z without <code>dense_tc_pair</code> (types 14/14, 8/8). Signal: warning at load. What to do: tiling/split for Volta 96KB smem, <code>sm_70 dense_tc_pair</code>.</li>
+<li><strong>Spec sweep neutral</strong> (<code>class: config</code>): C1 spec6 and C2 spec0 gave no stable decode win; drafting is not the main bottleneck.</li>
+</ul>
+<h3 id="numbers-client-n4-medians-ab_bench">Numbers (client, n=4 medians, ab_bench)</h3>
+<table>
+<thead>
+<tr>
+<th>Experiment</th>
+<th>Config</th>
+<th style="text-align: right;">short dec</th>
+<th style="text-align: right;">med dec</th>
+<th style="text-align: right;">long dec</th>
+<th style="text-align: right;">short TTFT</th>
+<th style="text-align: right;">med TTFT</th>
+<th style="text-align: right;">long TTFT</th>
+<th style="text-align: right;">short pre</th>
+<th style="text-align: right;">med pre</th>
+<th style="text-align: right;">long pre</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Baseline</td>
+<td>int8, res700, spec8</td>
+<td style="text-align: right;">57.8</td>
+<td style="text-align: right;">75.4</td>
+<td style="text-align: right;">68.0</td>
+<td style="text-align: right;">1.75</td>
+<td style="text-align: right;">6.07</td>
+<td style="text-align: right;">20.88</td>
+<td style="text-align: right;">507.0</td>
+<td style="text-align: right;">1025.0</td>
+<td style="text-align: right;">1167.0</td>
+</tr>
+<tr>
+<td>A vram256</td>
+<td>res256</td>
+<td style="text-align: right;">52.4</td>
+<td style="text-align: right;">76.45</td>
+<td style="text-align: right;">67.9</td>
+<td style="text-align: right;">1.75</td>
+<td style="text-align: right;">6.07</td>
+<td style="text-align: right;">20.885</td>
+<td style="text-align: right;">507.15</td>
+<td style="text-align: right;">1023.55</td>
+<td style="text-align: right;">1166.45</td>
+</tr>
+<tr>
+<td>B k8v4</td>
+<td><strong>KV quality tradeoff</strong></td>
+<td style="text-align: right;"><strong>67.75</strong></td>
+<td style="text-align: right;"><strong>76.5</strong></td>
+<td style="text-align: right;"><strong>74.15</strong></td>
+<td style="text-align: right;">1.75</td>
+<td style="text-align: right;">6.07</td>
+<td style="text-align: right;">20.915</td>
+<td style="text-align: right;">506.9</td>
+<td style="text-align: right;">1023.15</td>
+<td style="text-align: right;">1164.95</td>
+</tr>
+<tr>
+<td>C1 spec6</td>
+<td>spec6</td>
+<td style="text-align: right;">56.85</td>
+<td style="text-align: right;">76.6</td>
+<td style="text-align: right;">67.65</td>
+<td style="text-align: right;">1.75</td>
+<td style="text-align: right;">6.055</td>
+<td style="text-align: right;">20.96</td>
+<td style="text-align: right;">506.65</td>
+<td style="text-align: right;">1026.35</td>
+<td style="text-align: right;">1162.25</td>
+</tr>
+<tr>
+<td>C2 spec0</td>
+<td>spec0</td>
+<td style="text-align: right;">68.15</td>
+<td style="text-align: right;">75.75</td>
+<td style="text-align: right;">67.55</td>
+<td style="text-align: right;">1.75</td>
+<td style="text-align: right;">6.085</td>
+<td style="text-align: right;">21.08</td>
+<td style="text-align: right;">506.4</td>
+<td style="text-align: right;">1021.4</td>
+<td style="text-align: right;">1155.55</td>
+</tr>
+<tr>
+<td>D route-prior1</td>
+<td><strong>lossy</strong></td>
+<td style="text-align: right;">55.5</td>
+<td style="text-align: right;">76.45</td>
+<td style="text-align: right;">67.0</td>
+<td style="text-align: right;">1.755</td>
+<td style="text-align: right;">6.35</td>
+<td style="text-align: right;">21.975</td>
+<td style="text-align: right;">505.6</td>
+<td style="text-align: right;">978.65</td>
+<td style="text-align: right;">1108.55</td>
+</tr>
+<tr>
+<td>E tail-skip9</td>
+<td><strong>lossy</strong></td>
+<td style="text-align: right;">55.75</td>
+<td style="text-align: right;">76.8</td>
+<td style="text-align: right;">68.4</td>
+<td style="text-align: right;">1.75</td>
+<td style="text-align: right;">6.345</td>
+<td style="text-align: right;">22.37</td>
+<td style="text-align: right;">505.9</td>
+<td style="text-align: right;">979.25</td>
+<td style="text-align: right;">1089.05</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Strata ref (not apples-to-apples):</strong> Strata 0.1.60-cuda12, GSQ-RCO IQ3_S GGUF, kv int8, kv-resident 32768, spec 6, dflash2 q4_0-selq4, cache 4497/8.58 GiB, hit 97.7–99.1%, <strong>n=1 client</strong> (<code>results/ab-strata-0.1.60-2026-11-18.json</code>): short 410.3/91.4, medium 869.7/89.3, long 1212.5/94.6 (prefill/decode tok/s). Lapilli base is better prefill/TTFT on short/medium, but decode −14…−26% even on B.</p>
+<h3 id="conclusion-learned-today-still-unexplained">Conclusion (learned today; still unexplained)</h3>
+<ul>
+<li>Lapilli (Basalt fork) is workable on V100 16GB <code>sm_70</code>, but decode is limited by the small VRAM expert cache (hit 61–74%). Flag tuning yields little; the only substantive win is k8v4 with a quality tradeoff.</li>
+<li>Unmeasured/unexplained: real quality degradation on k8v4; whether <code>mid_chain</code>/<code>dense_tc_pair</code> can return on <code>sm_70</code> without big regressions; how much VRAM other dense/experts layouts free; behavior on Lapilli's officially tested packs (UD-Q4_K_XL / IQ3_S).</li>
+<li>A 16GB fork is best kept measurement-first: VRAM/cache-budget visibility, a 16GB preset with honest warnings, <code>sm_70</code> kernel work, then repeated A/B.</li>
+</ul>
+<p>Links: fork https://github.com/ildargiv/lapilli-v100 @ <code>58c05f9c</code>, raw results in fork <code>results/v100-16gb-linux/</code>, notes <code>docs/v100-16gb-linux.md</code>, <code>results/ab-strata-0.1.60-2026-11-18.json</code>. (Raw host-side <code>/tmp/...</code> paths in the original are not repo files.)</p>
+</main>
+<footer class="site-footer">
+  <p><strong>AI Flight Log V100 16GB</strong> · Append-only, measurement-first LLM-inference flight log: Qwen3.8-Flash-Next IQ3_S (78 GB MoE) on a 16 GB NVIDIA Tesla V100 (Volta sm_70), Strata engine. 16 GB does not cost throughput; it costs expert-cache size.</p>
+  <p>Author: <a href="https://github.com/ildargiv">Ildar Gaisin</a> ·
+     Source: <a href="https://github.com/ildargiv/ai-flight-log-v100-16gb">GitHub repo</a> ·
+     License: <a href="https://github.com/ildargiv/ai-flight-log-v100-16gb/blob/main/LICENSE">MIT</a> ·
+     Raw data: <a href="https://github.com/ildargiv/ai-flight-log-v100-16gb/tree/main/results">results</a> · <a href="https://github.com/ildargiv/ai-flight-log-v100-16gb/tree/main/logs">logs</a> · <a href="https://github.com/ildargiv/ai-flight-log-v100-16gb/tree/main/configs">configs</a> ·
+     <a href="../data/feed.jsonl">feed.jsonl</a></p>
+  <p>English-only · measured numbers preserved · append-only · <strong>last updated 2026-12-02</strong> · last journal entry 2026-11-29 (No. 010) ·
+     <a href="../seo.html">SEO/GEO</a> · <a href="../llms.txt">llms.txt</a> · <a href="../sitemap.xml">sitemap</a></p>
+</footer>
+</body>
+</html>

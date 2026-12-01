@@ -1,0 +1,108 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>No. 001 · 2026-11-18 · engine 0.1.59-cuda12 · First contact: 16 GB in the same chassis</title>
+<meta name="description" content="No. 001 · 2026-11-18 · engine 0.1.59-cuda12 · First contact: 16 GB in the same chassis Conditions: V100-SXM2-16GB GV100, 16,384 MiB, driver 580.178.04, PCI…">
+<meta name="keywords" content="Tesla V100 SXM2 16GB, NVIDIA V100 16GB, Volta sm_70, LLM inference, Qwen3.8-Flash-Next, IQ3_S, MoE expert cache, Strata engine, Lapilli, Basalt, llama.cpp sm_70, V100 16GB benchmark, KV cache int8, kv-resident, DFlash2, 262144 context, needle-in-a-haystack, long context, append-only flight log, GPU benchmark, V100 driver 580.178.04, CUDA 12.9, HBM2, sm_70">
+<meta name="author" content="Ildar Gaisin">
+<meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1">
+<meta name="theme-color" content="#0b3d91">
+<meta name="color-scheme" content="light dark">
+<meta name="generator" content="build_site.py">
+<link rel="canonical" href="https://ildargiv.github.io/ai-flight-log-v100-16gb/journal/001.html">
+<link rel="stylesheet" href="../assets/style.css">
+<link rel="alternate" type="application/feed+json" title="Flight-log JSONL feed" href="../data/feed.jsonl">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="AI Flight Log V100 16GB">
+<meta property="og:title" content="No. 001 · 2026-11-18 · engine 0.1.59-cuda12 · First contact: 16 GB in the same chassis">
+<meta property="og:description" content="No. 001 · 2026-11-18 · engine 0.1.59-cuda12 · First contact: 16 GB in the same chassis Conditions: V100-SXM2-16GB GV100, 16,384 MiB, driver 580.178.04, PCI…">
+<meta property="og:url" content="https://ildargiv.github.io/ai-flight-log-v100-16gb/journal/001.html">
+<meta property="og:locale" content="en_US">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="No. 001 · 2026-11-18 · engine 0.1.59-cuda12 · First contact: 16 GB in the same chassis">
+<meta name="twitter:description" content="No. 001 · 2026-11-18 · engine 0.1.59-cuda12 · First contact: 16 GB in the same chassis Conditions: V100-SXM2-16GB GV100, 16,384 MiB, driver 580.178.04, PCI…">
+
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "Article", "headline": "No. 001 · 2026-11-18 · engine 0.1.59-cuda12 · First contact: 16 GB in the same chassis", "name": "No. 001 · 2026-11-18 · engine 0.1.59-cuda12 · First contact: 16 GB in the same chassis", "datePublished": "2026-11-18", "dateModified": "2026-11-18", "inLanguage": "en", "author": {"@id": "https://ildargiv.github.io/ai-flight-log-v100-16gb/#org"}, "publisher": {"@id": "https://ildargiv.github.io/ai-flight-log-v100-16gb/#org"}, "isPartOf": {"@id": "https://ildargiv.github.io/ai-flight-log-v100-16gb/#dataset"}, "license": "https://github.com/ildargiv/ai-flight-log-v100-16gb/blob/main/LICENSE", "url": "https://ildargiv.github.io/ai-flight-log-v100-16gb/journal/001.html", "isBasedOn": "https://github.com/ildargiv/ai-flight-log-v100-16gb/blob/main/journal/entries/001.md", "keywords": ["Tesla V100 SXM2 16GB", "NVIDIA V100 16GB", "Volta sm_70", "LLM inference", "Qwen3.8-Flash-Next", "IQ3_S", "MoE expert cache", "Strata engine", "Lapilli", "Basalt", "llama.cpp sm_70", "V100 16GB benchmark", "KV cache int8", "kv-resident", "DFlash2", "262144 context", "needle-in-a-haystack", "long context", "append-only flight log", "GPU benchmark", "V100 driver 580.178.04", "CUDA 12.9", "HBM2", "sm_70"], "articleSection": "Flight log"}</script><script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Home", "item": "https://ildargiv.github.io/ai-flight-log-v100-16gb/"}, {"@type": "ListItem", "position": 2, "name": "Journal", "item": "https://ildargiv.github.io/ai-flight-log-v100-16gb/journal/index.html"}, {"@type": "ListItem", "position": 3, "name": "No. 001", "item": "https://ildargiv.github.io/ai-flight-log-v100-16gb/journal/001.html"}]}</script>
+</head>
+<body class="">
+<a class="skip" href="#main">Skip to content</a>
+<header class="site-header">
+  <a class="brand" href="../index.html">AI Flight Log V100 16GB</a>
+  <nav aria-label="Primary">
+    <a href="../index.html" >Home</a>
+    <a href="../journal/index.html" aria-current="page">Journal</a>
+    <a href="../rules.html" >Rules</a>
+    <a href="../glossary.html" >Glossary</a>
+    <a href="../faq.html" >FAQ</a>
+    <a href="https://github.com/ildargiv/ai-flight-log-v100-16gb">GitHub</a>
+    <a href="../data/feed.jsonl">JSONL feed</a>
+  </nav>
+</header>
+<main id="main">
+<h2 id="no-001-2026-11-18-engine-0159-cuda12-first-contact-16-gb-in-the-same-chassis">No. 001 · 2026-11-18 · engine 0.1.59-cuda12 · First contact: 16 GB in the same chassis</h2>
+<p><strong>Conditions:</strong> V100-SXM2-16GB (GV100, 16,384 MiB), driver 580.178.04, PCIe 3.0 x16 (<code>gen 3 / 16 lanes</code>, max is the same — no downgrade), ECC enabled, 0 errors, 300 W power limit, 47 °C idle. Desktop runs on the Ryzen 5 5600G iGPU, so the card is entirely for compute.</p>
+<p><strong>Config:</strong> Strata 0.2.14 app, engine 0.1.59 linux-x86_64-cuda-cuda12 (setup auto-selected the cuda12 variant: "CUDA 12: sm_70 is older than CUDA 13 supports"), model Qwen3.8-Flash-Next GSQ-RCO IQ3_S (78 GB, 2 shards), pack <code>iq3_s</code>, <code>--max-context 262144 --kv int8 --kv-resident 32768 --expert-cache auto --vision cpu</code>, DFlash2 drafter, port 8080, LAN access without a key.</p>
+<h3 id="what-worked">What worked</h3>
+<ul>
+<li>Card is detected and runs at full context: <code>/v1/models</code> returns <code>n_ctx = 262144</code>.</li>
+<li>Expert cache on 16 GB: <strong>4,435 slots / 8.46 GiB</strong> (<code>expert cache 4435 slots, 8.46 GiB of VRAM</code>) — reproducible by the engine log line <code>expert cache auto: ... -&gt; N slots</code>.</li>
+<li>ECC: <code>ecc.mode.current = Enabled</code>, no errors; no throttling (47 °C, 300 W not reached).</li>
+<li>Link not degraded: PCIe 3.0 x16 current and max (<code>pcie.link.gen.current/max = 3/3</code>, <code>width 16/16</code>). On the 32 GB card in the same chassis the first seating read x1; that did not recur here.</li>
+</ul>
+<h3 id="what-failed-class-harness">What failed  (class: harness)</h3>
+<ul>
+<li><strong>Not measured:</strong> no <code>standard-v1</code> run on this card before tuning. First numbers come from tuning logs (entry No. 002), not from the protocol.</li>
+<li><strong>How to recognize it:</strong> <code>results/</code> empty at this point.</li>
+<li><strong>What to do instead:</strong> run <code>strata bench run</code> after the config is stabilized.</li>
+<li><em>(This is not a measurement failure; nothing was measured yet. <code>class: harness</code>.)</em></li>
+</ul>
+<h3 id="numbers">Numbers</h3>
+<table>
+<thead>
+<tr>
+<th>parameter</th>
+<th>value</th>
+<th>source</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>VRAM</td>
+<td>16,384 MiB</td>
+<td><code>nvidia-smi</code></td>
+</tr>
+<tr>
+<td>expert cache</td>
+<td>4,435 slots / 8.46 GiB</td>
+<td>engine log <code>expert cache ... slots</code></td>
+</tr>
+<tr>
+<td>context</td>
+<td>262,144</td>
+<td><code>/v1/models</code></td>
+</tr>
+<tr>
+<td>link</td>
+<td>PCIe 3.0 x16</td>
+<td><code>nvidia-smi --query-gpu=pcie.*</code></td>
+</tr>
+</tbody>
+</table>
+<h3 id="conclusion">Conclusion</h3>
+<p>16 GB is not "little VRAM" for this model; it is a different operating mode: a 78 GB model is streamed, and VRAM goes almost entirely to the expert cache (8.46 of 16 GiB; the rest is attention weights, KV, and drafter). What remains unexplained: how much the smaller cache hurts hit rate on real agent workloads — in tuning it was 97–99%, but that is synthetic chat.</p>
+<p>Links: <code>results/</code> (empty at time of entry), <code>configs/strata-iq3_s-262k.json</code>.</p>
+</main>
+<footer class="site-footer">
+  <p><strong>AI Flight Log V100 16GB</strong> · Append-only, measurement-first LLM-inference flight log: Qwen3.8-Flash-Next IQ3_S (78 GB MoE) on a 16 GB NVIDIA Tesla V100 (Volta sm_70), Strata engine. 16 GB does not cost throughput; it costs expert-cache size.</p>
+  <p>Author: <a href="https://github.com/ildargiv">Ildar Gaisin</a> ·
+     Source: <a href="https://github.com/ildargiv/ai-flight-log-v100-16gb">GitHub repo</a> ·
+     License: <a href="https://github.com/ildargiv/ai-flight-log-v100-16gb/blob/main/LICENSE">MIT</a> ·
+     Raw data: <a href="https://github.com/ildargiv/ai-flight-log-v100-16gb/tree/main/results">results</a> · <a href="https://github.com/ildargiv/ai-flight-log-v100-16gb/tree/main/logs">logs</a> · <a href="https://github.com/ildargiv/ai-flight-log-v100-16gb/tree/main/configs">configs</a> ·
+     <a href="../data/feed.jsonl">feed.jsonl</a></p>
+  <p>English-only · measured numbers preserved · append-only · <strong>last updated 2026-12-02</strong> · last journal entry 2026-11-29 (No. 010) ·
+     <a href="../seo.html">SEO/GEO</a> · <a href="../llms.txt">llms.txt</a> · <a href="../sitemap.xml">sitemap</a></p>
+</footer>
+</body>
+</html>

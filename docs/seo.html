@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>SEO &amp; GEO optimization notes</title>
+<meta name="description" content="How this site is optimized for search (SEO) and generative answer engines (GEO): schema.org JSON-LD, llms.txt, sitemap, robots, canonical, entity clarity, citable raw data.">
+<meta name="keywords" content="Tesla V100 SXM2 16GB, NVIDIA V100 16GB, Volta sm_70, LLM inference, Qwen3.8-Flash-Next, IQ3_S, MoE expert cache, Strata engine, Lapilli, Basalt, llama.cpp sm_70, V100 16GB benchmark, KV cache int8, kv-resident, DFlash2, 262144 context, needle-in-a-haystack, long context, append-only flight log, GPU benchmark, V100 driver 580.178.04, CUDA 12.9, HBM2, sm_70">
+<meta name="author" content="Ildar Gaisin">
+<meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1">
+<meta name="theme-color" content="#0b3d91">
+<meta name="color-scheme" content="light dark">
+<meta name="generator" content="build_site.py">
+<link rel="canonical" href="https://ildargiv.github.io/ai-flight-log-v100-16gb/seo.html">
+<link rel="stylesheet" href="assets/style.css">
+<link rel="alternate" type="application/feed+json" title="Flight-log JSONL feed" href="data/feed.jsonl">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="AI Flight Log V100 16GB">
+<meta property="og:title" content="SEO &amp; GEO optimization notes">
+<meta property="og:description" content="How this site is optimized for search (SEO) and generative answer engines (GEO): schema.org JSON-LD, llms.txt, sitemap, robots, canonical, entity clarity, citable raw data.">
+<meta property="og:url" content="https://ildargiv.github.io/ai-flight-log-v100-16gb/seo.html">
+<meta property="og:locale" content="en_US">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="SEO &amp; GEO optimization notes">
+<meta name="twitter:description" content="How this site is optimized for search (SEO) and generative answer engines (GEO): schema.org JSON-LD, llms.txt, sitemap, robots, canonical, entity clarity, citable raw data.">
+
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Home", "item": "https://ildargiv.github.io/ai-flight-log-v100-16gb/"}, {"@type": "ListItem", "position": 2, "name": "SEO & GEO", "item": "https://ildargiv.github.io/ai-flight-log-v100-16gb/seo.html"}]}</script>
+</head>
+<body class="">
+<a class="skip" href="#main">Skip to content</a>
+<header class="site-header">
+  <a class="brand" href="index.html">AI Flight Log V100 16GB</a>
+  <nav aria-label="Primary">
+    <a href="index.html" >Home</a>
+    <a href="journal/index.html" >Journal</a>
+    <a href="rules.html" >Rules</a>
+    <a href="glossary.html" >Glossary</a>
+    <a href="faq.html" >FAQ</a>
+    <a href="https://github.com/ildargiv/ai-flight-log-v100-16gb">GitHub</a>
+    <a href="data/feed.jsonl">JSONL feed</a>
+  </nav>
+</header>
+<main id="main">
+<h1 id="seo-geo-optimization">SEO &amp; GEO optimization</h1>
+<p>How this repo and its website are optimized for <strong>classic search engines</strong> (SEO) and <strong>generative
+answer engines</strong> (GEO — being found, understood, and cited by AI). Site source: <code>site/</code>, generated
+by <code>tools/build_site.py</code>. Base URL (canonical): <code>https://ildargiv.github.io/ai-flight-log-v100-16gb</code>
+(override <code>SITE_BASE_URL</code>). <strong>Original data only; no invented facts or images.</strong></p>
+<h2 id="seo-search">SEO (search)</h2>
+<ul>
+<li><strong>Unique titles</strong> (&lt; ~60 chars) + <strong>meta description</strong> (~150–160 chars) per page; keyword-rich, natural.</li>
+<li><strong>Canonical URLs</strong>; <code>lang="en"</code>; semantic HTML5 (<code>header/nav/main/article/section/footer</code>, <code>h1</code>→<code>h4</code>, tables, <code>code</code>, <code>blockquote</code>).</li>
+<li><strong>Open Graph</strong> + <strong>Twitter Card</strong> metadata; <code>theme-color</code>; <code>viewport</code>; <code>robots</code>; <code>author</code>.</li>
+<li><strong><code>robots.txt</code></strong> allows all crawlers (incl. AI) + <code>sitemap</code>; <strong><code>sitemap.xml</code></strong> with <code>lastmod</code>.</li>
+<li><strong>Internal linking</strong>: TOC, cross-links README↔RULES↔TEMPLATE↔GLOSSARY↔FAQ↔journal↔entries↔raw↔sibling.</li>
+<li><strong>Performance</strong>: static, no JS required, minimal CSS, no external fonts/images, no trackers.</li>
+<li><strong>Accessibility</strong>: skip link, <code>aria</code>, <code>scope</code>, <code>caption</code>, sufficient contrast, <code>prefers-reduced-motion</code>, responsive.</li>
+<li><strong>Content</strong>: answer-first; <code>TL;DR</code>; FAQ; consistent terminology (<code>GLOSSARY.md</code>); original data; dated.</li>
+<li><strong>Structured data</strong> (<code>application/ld+json</code>, schema.org): <code>Organization</code>, <code>WebSite</code>, <code>Dataset</code>,
+  <code>SoftwareSourceCode</code>, <code>Article</code>, <code>BreadcrumbList</code>, <code>FAQPage</code>, <code>ItemList</code>.</li>
+</ul>
+<h2 id="geo-generative-engines">GEO (generative engines)</h2>
+<ul>
+<li><strong>Answer capsules</strong>: concise, self-contained facts; stable entity names; explicit units; dates.</li>
+<li><strong>Entity clarity</strong>: one canonical name per thing (see <code>GLOSSARY.md</code>); aliases noted; no ambiguity
+  (<code>Tesla V100 SXM2 16 GB</code>, <code>Volta sm_70</code>, <code>Qwen3.8-Flash-Next IQ3_S</code>, <code>Strata</code>, <code>Lapilli</code>, <code>anchor</code>, <code>non-anchor</code>).</li>
+<li><strong>Citable facts + raw sources</strong>: every number links to <code>results/</code>, <code>logs/</code>, <code>configs/</code>, entry; license; author; canonical.</li>
+<li><strong>Machine-readable</strong>: <code>journal/feed.jsonl</code> (schema in <code>RULES.md</code>), <code>results/*.json</code>, JSON-LD, sitemap.</li>
+<li><strong><code>llms.txt</code></strong> + <strong><code>llms-full.txt</code></strong>: curated map + full text for LLMs (llmstxt.org style).</li>
+<li><strong>AI-crawler friendly <code>robots.txt</code></strong>: explicitly allow <code>GPTBot</code>, <code>OAI-SearchBot</code>, <code>ChatGPT-User</code>,
+  <code>Google-Extended</code>, <code>Googlebot</code>, <code>Bingbot</code>, <code>ClaudeBot</code>, <code>Claude-Web</code>, <code>PerplexityBot</code>, <code>CCBot</code>, <code>Applebot</code>, etc.</li>
+<li><strong>Freshness</strong>: <code>dateModified</code>, "Last updated", append-only dated entries; corrections are new entries.</li>
+<li><strong>Honesty/calibration</strong>: <code>engine</code> vs <code>client</code>, <code>n=4</code>, <code>within noise &lt;3 tok/s</code>, <code>not measured</code>,
+  <code>non-anchor</code>, uncontrolled-comparison warnings, <code>uncorrectable ECC</code>, no fabricated data.</li>
+<li><strong>FAQ + glossary</strong> mirror likely questions; consistent keywords; no keyword stuffing (hidden block in README is reference only).</li>
+</ul>
+<h2 id="keywords-natural">Keywords (natural)</h2>
+<p>Tesla V100 16GB LLM inference · NVIDIA V100 SXM2 16GB · Volta sm_70 · Qwen3.8-Flash-Next IQ3_S ·
+78GB MoE model on 16GB VRAM · Mixture-of-Experts expert cache · Strata engine · Lapilli Basalt ·
+llama.cpp sm_70 V100 · V100 16GB benchmark · LLM flight log · append-only benchmark · KV cache int8 ·
+kv-resident · DFlash2 speculative decoding · 262144 context · needle-in-a-haystack long context ·
+V100 driver 580.178.04 R580 · CUDA 12.9 sm_70 · HBM2 overclock V100 ECC · GPU inference 16GB VRAM.</p>
+<h2 id="build">Build</h2>
+<pre><code class="language-bash">pip install markdown
+python tools/build_site.py            # outputs site/
+SITE_BASE_URL=https://example.com python tools/build_site.py
+</code></pre>
+<p>Deploy <code>site/</code> to any static host / GitHub Pages. No build step needed to <em>read</em> <code>site/</code>.</p>
+</main>
+<footer class="site-footer">
+  <p><strong>AI Flight Log V100 16GB</strong> · Append-only, measurement-first LLM-inference flight log: Qwen3.8-Flash-Next IQ3_S (78 GB MoE) on a 16 GB NVIDIA Tesla V100 (Volta sm_70), Strata engine. 16 GB does not cost throughput; it costs expert-cache size.</p>
+  <p>Author: <a href="https://github.com/ildargiv">Ildar Gaisin</a> ·
+     Source: <a href="https://github.com/ildargiv/ai-flight-log-v100-16gb">GitHub repo</a> ·
+     License: <a href="https://github.com/ildargiv/ai-flight-log-v100-16gb/blob/main/LICENSE">MIT</a> ·
+     Raw data: <a href="https://github.com/ildargiv/ai-flight-log-v100-16gb/tree/main/results">results</a> · <a href="https://github.com/ildargiv/ai-flight-log-v100-16gb/tree/main/logs">logs</a> · <a href="https://github.com/ildargiv/ai-flight-log-v100-16gb/tree/main/configs">configs</a> ·
+     <a href="data/feed.jsonl">feed.jsonl</a></p>
+  <p>English-only · measured numbers preserved · append-only · <strong>last updated 2026-12-02</strong> · last journal entry 2026-11-29 (No. 010) ·
+     <a href="seo.html">SEO/GEO</a> · <a href="llms.txt">llms.txt</a> · <a href="sitemap.xml">sitemap</a></p>
+</footer>
+</body>
+</html>

@@ -1,0 +1,510 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>AI Flight Log — Tesla V100 SXM2 16 GB (Volta, sm_70) — append-only LLM benchmark on 16 GB V100</title>
+<meta name="description" content="Open append-only flight log: Qwen3.8-Flash-Next IQ3_S (78 GB MoE) on one 16 GB Tesla V100 SXM2 (Volta sm_70), Strata engine. 16 GB does not cost throughput; it costs expert-cache size (4,497 slots vs ~15,289 on 32 GB). 262,144 context, needle 6/6. Raw data + machine feed. MIT.">
+<meta name="keywords" content="Tesla V100 SXM2 16GB, NVIDIA V100 16GB, Volta sm_70, LLM inference, Qwen3.8-Flash-Next, IQ3_S, MoE expert cache, Strata engine, Lapilli, Basalt, llama.cpp sm_70, V100 16GB benchmark, KV cache int8, kv-resident, DFlash2, 262144 context, needle-in-a-haystack, long context, append-only flight log, GPU benchmark, V100 driver 580.178.04, CUDA 12.9, HBM2, sm_70">
+<meta name="author" content="Ildar Gaisin">
+<meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1">
+<meta name="theme-color" content="#0b3d91">
+<meta name="color-scheme" content="light dark">
+<meta name="generator" content="build_site.py">
+<link rel="canonical" href="https://ildargiv.github.io/ai-flight-log-v100-16gb/index.html">
+<link rel="stylesheet" href="assets/style.css">
+<link rel="alternate" type="application/feed+json" title="Flight-log JSONL feed" href="data/feed.jsonl">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="AI Flight Log V100 16GB">
+<meta property="og:title" content="AI Flight Log — Tesla V100 SXM2 16 GB (Volta, sm_70) — append-only LLM benchmark on 16 GB V100">
+<meta property="og:description" content="Open append-only flight log: Qwen3.8-Flash-Next IQ3_S (78 GB MoE) on one 16 GB Tesla V100 SXM2 (Volta sm_70), Strata engine. 16 GB does not cost throughput; it costs expert-cache size (4,497 slots vs ~15,289 on 32 GB). 262,144 context, needle 6/6. Raw data + machine feed. MIT.">
+<meta property="og:url" content="https://ildargiv.github.io/ai-flight-log-v100-16gb/index.html">
+<meta property="og:locale" content="en_US">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="AI Flight Log — Tesla V100 SXM2 16 GB (Volta, sm_70) — append-only LLM benchmark on 16 GB V100">
+<meta name="twitter:description" content="Open append-only flight log: Qwen3.8-Flash-Next IQ3_S (78 GB MoE) on one 16 GB Tesla V100 SXM2 (Volta sm_70), Strata engine. 16 GB does not cost throughput; it costs expert-cache size (4,497 slots vs ~15,289 on 32 GB). 262,144 context, needle 6/6. Raw data + machine feed. MIT.">
+
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "Organization", "@id": "https://ildargiv.github.io/ai-flight-log-v100-16gb/#org", "name": "Ildar Gaisin", "alternateName": "ildargiv", "url": "https://github.com/ildargiv", "sameAs": ["https://github.com/ildargiv", "https://github.com/ildargiv/ai-flight-log-v100-16gb"]}</script><script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebSite", "@id": "https://ildargiv.github.io/ai-flight-log-v100-16gb/#website", "name": "AI Flight Log — Tesla V100 SXM2 16 GB (Volta, sm_70)", "alternateName": "AI Flight Log V100 16GB", "url": "https://ildargiv.github.io/ai-flight-log-v100-16gb/", "inLanguage": "en", "description": "Append-only, measurement-first LLM-inference flight log: Qwen3.8-Flash-Next IQ3_S (78 GB MoE) on a 16 GB NVIDIA Tesla V100 (Volta sm_70), Strata engine. 16 GB does not cost throughput; it costs expert-cache size.", "publisher": {"@id": "https://ildargiv.github.io/ai-flight-log-v100-16gb/#org"}, "license": "https://github.com/ildargiv/ai-flight-log-v100-16gb/blob/main/LICENSE"}</script><script type="application/ld+json">{"@context": "https://schema.org", "@type": "Dataset", "@id": "https://ildargiv.github.io/ai-flight-log-v100-16gb/#dataset", "name": "AI Flight Log — Tesla V100 SXM2 16 GB (Volta, sm_70)", "alternateName": "AI Flight Log V100 16GB", "description": "Append-only, measurement-first LLM-inference flight log: Qwen3.8-Flash-Next IQ3_S (78 GB MoE) on a 16 GB NVIDIA Tesla V100 (Volta sm_70), Strata engine. 16 GB does not cost throughput; it costs expert-cache size.", "url": "https://ildargiv.github.io/ai-flight-log-v100-16gb/", "license": "https://github.com/ildargiv/ai-flight-log-v100-16gb/blob/main/LICENSE", "creator": {"@id": "https://ildargiv.github.io/ai-flight-log-v100-16gb/#org"}, "author": {"@id": "https://ildargiv.github.io/ai-flight-log-v100-16gb/#org"}, "inLanguage": "en", "dateCreated": "2026-11-18", "dateModified": "2026-12-02", "keywords": ["Tesla V100 SXM2 16GB", "NVIDIA V100 16GB", "Volta sm_70", "LLM inference", "Qwen3.8-Flash-Next", "IQ3_S", "MoE expert cache", "Strata engine", "Lapilli", "Basalt", "llama.cpp sm_70", "V100 16GB benchmark", "KV cache int8", "kv-resident", "DFlash2", "262144 context", "needle-in-a-haystack", "long context", "append-only flight log", "GPU benchmark", "V100 driver 580.178.04", "CUDA 12.9", "HBM2", "sm_70"], "isBasedOn": "https://github.com/ildargiv/ai-flight-log-v100-16gb", "distribution": [{"@type": "DataDownload", "encodingFormat": "application/x-ndjson", "contentUrl": "https://ildargiv.github.io/ai-flight-log-v100-16gb/data/feed.jsonl"}, {"@type": "DataDownload", "encodingFormat": "application/json", "contentUrl": "https://github.com/ildargiv/ai-flight-log-v100-16gb/tree/main/results"}], "citation": "https://ildargiv.github.io/ai-flight-log-v100-16gb/#citation"}</script><script type="application/ld+json">{"@context": "https://schema.org", "@type": "SoftwareSourceCode", "name": "ab_bench.py + ab_table.py", "description": "Client-side A/B LLM benchmark harness (class client; TTFT + tok/s over HTTP).", "codeRepository": "https://github.com/ildargiv/ai-flight-log-v100-16gb", "programmingLanguage": "Python", "license": "https://github.com/ildargiv/ai-flight-log-v100-16gb/blob/main/LICENSE", "author": {"@id": "https://ildargiv.github.io/ai-flight-log-v100-16gb/#org"}, "runtimePlatform": "Python 3"}</script><script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "What is AI Flight Log — Tesla V100 SXM2 16 GB?", "acceptedAnswer": {"@type": "Answer", "text": "An open, append-only, measurement-first flight log of LLM inference on a single 16 GB NVIDIA Tesla V100 (Volta, sm_70). It records dated benchmarks of Qwen3.8-Flash-Next IQ3_S (78 GB MoE) on the Strata engine, plus non-anchor second-engine and overclock tests, with raw evidence and a machine-readable feed. MIT licensed. Maintainer: ildargiv."}}, {"@type": "Question", "name": "Can a 16 GB V100 run a 78 GB model?", "acceptedAnswer": {"@type": "Answer", "text": "Yes. The model streams from system RAM; 16 GB VRAM holds expert cache + KV + attention + drafter. Full 262,144 context works. Requires ~96 GiB RAM, PCIe 3.0 x16, R580 driver, sm_70 engine."}}, {"@type": "Question", "name": "Does 16 GB vs 32 GB VRAM change speed?", "acceptedAnswer": {"@type": "Answer", "text": "No throughput loss on the anchor line; expert-cache capacity drops (4,497 vs ~15,289 slots, ~3.4×). Prefill/decode match; diverse agent workloads stress the smaller cache first. Headline: 16 GB does not cost throughput, it costs cache."}}, {"@type": "Question", "name": "What is the expert cache, and how big is it on 16 GB?", "acceptedAnswer": {"@type": "Answer", "text": "VRAM cache of MoE experts (--expert-cache auto). On Strata 0.1.60: 4,497 slots / 8.58 GiB (4,435 / 8.46 on 0.1.59); Lapilli 4,602 / 8.82. On 32 GB sibling ~15,289. Hit rate ~94–99% (Strata) / ~59–74% (Lapilli)."}}, {"@type": "Question", "name": "Which GPU driver for Tesla V100 (sm_70)?", "acceptedAnswer": {"@type": "Answer", "text": "NVIDIA R580, 580.178.04; last branch with Volta; not -open; not CUDA 13. CUDA 12.9 engine builds work. PCIe 3.0 x16 fine."}}, {"@type": "Question", "name": "Which model and quantization?", "acceptedAnswer": {"@type": "Answer", "text": "Qwen3.8-Flash-Next GSQ-RCO IQ3_S GGUF (qwen4exp, pack iq3_s, 78 GB / 2 shards), 262,144 context, --kv int8, DFlash2, STRATA_ROUTE_PRIOR=1.5, --spec 6 --draft-conf 0.7. API name qwen3.8-flash-next-iq3_s."}}, {"@type": "Question", "name": "What inference engines are tested?", "acceptedAnswer": {"@type": "Answer", "text": "Anchor: Strata 0.1.60 sm_70. Non-anchor: Lapilli 0.4.0 sm_70 (Basalt fork, ildargiv/lapilli-v100); llama.cpp Unsloth PR #390 (inkling2); llama-dspine (untuned); FBR v100-unlock (HBM overclock); ComfyUI + Qwen Image 2.1 (image)."}}, {"@type": "Question", "name": "What does \"engine class\" vs \"client class\" mean?", "acceptedAnswer": {"@type": "Answer", "text": "engine = engine-internal timings (strata bench run standard-v1, prompt … reused + … read, llama.cpp perf). client = TTFT + tok/s over HTTP (tools/ab_bench.py). Never mixed; client prefill < engine prefill. See RULES.md #6 and GLOSSARY.md."}}, {"@type": "Question", "name": "What is a \"flight log\" / \"append-only\"?", "acceptedAnswer": {"@type": "Answer", "text": "Dated entries, never renumbered; a failed measurement has equal rank; nothing published without raw data; corrections are new correction entries, never silent edits. journal/feed.jsonl mirrors entries for machines. See RULES.md."}}, {"@type": "Question", "name": "What is the anchor line?", "acceptedAnswer": {"@type": "Answer", "text": "One Tesla V100 SXM2-16GB · Qwen3.8-Flash-Next IQ3_S · 262,144 · --kv int8 · engine defaults · STRATA_ROUTE_PRIOR=1.5, re-measured each stable engine release; experiments are non-anchor. RULES.md #4."}}, {"@type": "Question", "name": "How long is the context? What's max context?", "acceptedAnswer": {"@type": "Answer", "text": "Anchor 262,144. Needle tested ~200,852/207,459 (6/6). Inkling-2-Mini max verified real-workload 229,376 (q4_0 KV -ub 32); Qwen anchor uses 262,144."}}, {"@type": "Question", "name": "Is long-context recall good on 16 GB?", "acceptedAnswer": {"@type": "Answer", "text": "Needle at 250k/260k × 10/50/90% depth: 6/6 found; hit 94–99% @ 4,497 slots; no depth degradation on this synthetic test; diverse agent workloads are the open risk. Entry 004."}}, {"@type": "Question", "name": "Is HBM overclocking safe on V100 16 GB?", "acceptedAnswer": {"@type": "Answer", "text": "No. FBR v100-unlock v0.1.2 877.5→1053 MHz: +5.5% decode (n=8) but 2 uncorrectable ECC events; restored to stock. Not recommended; treat uncorrected ECC as degraded. Entry 009."}}, {"@type": "Question", "name": "What causes OOM on 16 GB with Lapilli?", "acceptedAnswer": {"@type": "Answer", "text": "Auto expert cache ~9.25–9.58 GiB leaves no VRAM for prompt chunk. Fix: --kv-resident 32768 --vram-reserve-mib 700. --kv k8v4 incompatible with --kv-resident. Entries 007 + 010."}}, {"@type": "Question", "name": "Is llama-dspine compared fairly?", "acceptedAnswer": {"@type": "Answer", "text": "No — entry 005's llama-dspine was untuned; Strata ~5–9× faster; a tuned sweep is a follow-up. Entry 005."}}, {"@type": "Question", "name": "Can I reproduce it?", "acceptedAnswer": {"@type": "Answer", "text": "Use configs/strata-iq3_s-262k.json, anchor above, strata bench run standard-v1, or tools/ab_bench.py. Raw results/, logs/, configs/ provided; no secrets; original host paths may remain; measured numbers authoritative."}}, {"@type": "Question", "name": "How do I add an entry?", "acceptedAnswer": {"@type": "Answer", "text": "Follow RULES.md + TEMPLATE.md; capture raw first; never invent; not measured; failure needs how to recognize + what to do instead + class; append-only; add feed.jsonl line; English. README.md → Contributing."}}, {"@type": "Question", "name": "Is there machine-readable data?", "acceptedAnswer": {"@type": "Answer", "text": "journal/feed.jsonl; results/.json; site data/feed.jsonl; sitemap.xml; llms.txt; JSON-LD. SEO.md."}}, {"@type": "Question", "name": "What license?", "acceptedAnswer": {"@type": "Answer", "text": "MIT © 2026 Ildar Gaisin."}}, {"@type": "Question", "name": "Where's the 32 GB version?", "acceptedAnswer": {"@type": "Answer", "text": "Sibling ai-flight-log-v100; same chassis, driver, engine; ~15,289 slots; ~3.4× cache. Fleet lineage in README.md."}}, {"@type": "Question", "name": "What's new / last updated?", "acceptedAnswer": {"@type": "Answer", "text": "See journal/README.md, journal/feed.jsonl, entries. Last updated 2026-12-02; last entry 2026-11-29 (010). Entry 010 corrects entry 007 without changing numbers."}}]}</script><script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Home", "item": "https://ildargiv.github.io/ai-flight-log-v100-16gb/"}]}</script>
+</head>
+<body class="">
+<a class="skip" href="#main">Skip to content</a>
+<header class="site-header">
+  <a class="brand" href="index.html">AI Flight Log V100 16GB</a>
+  <nav aria-label="Primary">
+    <a href="index.html" aria-current="page">Home</a>
+    <a href="journal/index.html" >Journal</a>
+    <a href="rules.html" >Rules</a>
+    <a href="glossary.html" >Glossary</a>
+    <a href="faq.html" >FAQ</a>
+    <a href="https://github.com/ildargiv/ai-flight-log-v100-16gb">GitHub</a>
+    <a href="data/feed.jsonl">JSONL feed</a>
+  </nav>
+</header>
+<main id="main">
+<h1 id="ai-flight-log-tesla-v100-sxm2-16-gb-volta-sm_70-qwen38-flash-next-iq3_s-on-strata">AI Flight Log — Tesla V100 SXM2 16 GB (Volta, sm_70): Qwen3.8-Flash-Next IQ3_S on Strata</h1>
+<blockquote>
+<p><strong>An open, append-only flight log of LLM inference on a 16 GB NVIDIA Tesla V100.</strong>
+Dated, measurement-first benchmarks of <strong>Qwen3.8-Flash-Next IQ3_S</strong> — a 78 GB Mixture-of-Experts
+model with 512 experts / 10 active per token that does <strong>not</strong> fit in 16 GB of VRAM — running on
+the <strong>Strata</strong> inference engine. Every number links to raw evidence. Failures are first-class
+entries. MIT licensed.</p>
+</blockquote>
+<p><strong>Short answer:</strong> a 16 GB Tesla V100 SXM2 (Volta, <code>sm_70</code>) runs Qwen3.8-Flash-Next IQ3_S at full
+262,144-token context with no throughput penalty versus the 32 GB card — <strong>16 GB does not cost
+speed, it costs expert-cache size.</strong> On Strata 0.1.60 the expert cache holds <strong>4,497 slots / 8.58
+GiB</strong> (vs ~15,289 slots on a 32 GB card, ~3.4×); prefill and decode land in the same corridor.
+Long-context recall is intact: needle test <strong>6/6</strong> at ~201k–207k tokens, expert hit rate <strong>94–99%</strong>.</p>
+<ul>
+<li><strong>What:</strong> flight log, not a one-shot benchmark — dated entries, append-only, raw results + logs + configs.</li>
+<li><strong>Anchor line (comparable over time):</strong> one Tesla V100 SXM2-16GB · Qwen3.8-Flash-Next IQ3_S · 262,144 context · <code>--kv int8</code> · engine defaults · <code>STRATA_ROUTE_PRIOR=1.5</code>.</li>
+<li><strong>Rules:</strong> <a href="rules.html"><code>RULES.md</code></a> · <strong>Entry template:</strong> <a href="template.html"><code>TEMPLATE.md</code></a> · <strong>Terminology:</strong> <a href="glossary.html"><code>GLOSSARY.md</code></a> · <strong>FAQ:</strong> <a href="faq.html"><code>FAQ.md</code></a></li>
+<li><strong>Index + machine-readable feed:</strong> <a href="journal/index.html"><code>journal/README.md</code></a> · <a href="data/feed.jsonl"><code>journal/feed.jsonl</code></a></li>
+<li><strong>Maintainer:</strong> <a href="https://github.com/ildargiv">ildargiv</a> (Ildar Gaisin) · <strong>License:</strong> <a href="https://github.com/ildargiv/ai-flight-log-v100-16gb/blob/main/LICENSE">MIT</a></li>
+<li><strong>Language:</strong> English (US). Numbers are standardized; units are explicit. Original-language fragments in raw <code>logs/</code> are preserved verbatim as evidence.</li>
+</ul>
+<p><strong>Last updated:</strong> 2026-12-02 · <strong>Last journal entry:</strong> <a href="journal/010.html">010</a> (2026-11-29) · <strong>Started:</strong> 2026-11-18 · <strong>Entries:</strong> 10</p>
+<hr>
+<h2 id="table-of-contents">Table of contents</h2>
+<ul>
+<li><a href="#what-this-is">What this is</a></li>
+<li><a href="#tldr--key-findings">TL;DR — key findings</a></li>
+<li><a href="#hardware-and-software">Hardware and software</a></li>
+<li><a href="#model-and-configuration">Model and configuration</a></li>
+<li><a href="#method">Method</a></li>
+<li><a href="#anchor-configuration">Anchor configuration</a></li>
+<li><a href="#results-index">Results index</a></li>
+<li><a href="#headline-result">Headline result</a></li>
+<li><a href="#fleet-lineage">Fleet lineage</a></li>
+<li><a href="#repository-layout">Repository layout</a></li>
+<li><a href="#frequently-asked-questions">Frequently asked questions</a></li>
+<li><a href="#contributing--adding-an-entry">Contributing / adding an entry</a></li>
+<li><a href="#machine-readable-data">Machine-readable data</a></li>
+<li><a href="#citation">Citation</a></li>
+<li><a href="#license">License</a></li>
+</ul>
+<hr>
+<h2 id="what-this-is">What this is</h2>
+<p><code>ai-flight-log-v100-16gb</code> is a <strong>measurement-first engineering journal</strong> for running a large
+<strong>Mixture-of-Experts (MoE)</strong> language model on a <strong>single 16 GB consumer-class data-center GPU</strong>
+(the NVIDIA Tesla V100 SXM2 16 GB, Volta architecture, compute capability <code>sm_70</code>).</p>
+<p>Most LLM inference guides assume the model fits in VRAM. Here it deliberately does not: a 78 GB
+model is streamed from system RAM with a VRAM <strong>expert cache</strong>, and the interesting question is
+<em>what changes when the card has half the VRAM and the model still does not fit?</em></p>
+<p>This repo answers that with a <strong>flight log</strong>: dated, append-only entries; a fixed anchor line for
+comparability; two clearly separated classes of numbers; raw artifacts; and a machine-readable feed.
+A <strong>failed measurement is a first-class entry</strong> with the same rank as a passing one.</p>
+<p>It is <strong>not</strong> a marketing benchmark, a leaderboard, or a one-shot test. It is a running record of
+what was tried, what worked, what failed, why, and how to reproduce it.</p>
+<hr>
+<h2 id="tldr-key-findings">TL;DR — key findings</h2>
+<ol>
+<li><strong>16 GB does not cost throughput; it costs cache.</strong> On the anchor line, prefill and decode on a
+   16 GB V100 sit in the same corridor as the 32 GB card (same HBM2 bandwidth); the expert cache is
+   simply smaller (4,497 vs ~15,289 slots, ~3.4×). (<a href="journal/004.html">004</a>, <a href="https://github.com/ildargiv/ai-flight-log-v100">sibling repo</a>).</li>
+<li><strong>A 78 GB model runs on 16 GB VRAM.</strong> Qwen3.8-Flash-Next IQ3_S (78 GB, 2 shards, GGUF arch
+   <code>qwen4exp</code>) streams from RAM; 16 GB VRAM is spent on expert cache + KV + attention weights +
+   drafter. Full 262,144-token context works.</li>
+<li><strong>Long context holds.</strong> Needle test at 250k/260k tokens × 10/50/90% depth: <strong>6/6 found</strong>;
+   expert hit rate <strong>94–99%</strong> at 4,497 slots. (<a href="journal/004.html">004</a>).</li>
+<li><strong>Auto-tune finds nothing on 16 GB.</strong> Strata quick auto-tune: <em>"your current settings are
+   already the fastest"</em>; preset <code>iq3_s-262k-v100</code> saved. Room to tune is squeezed by cache size.
+   (<a href="journal/002.html">002</a>).</li>
+<li><strong>Engine updates are safe and small.</strong> Strata 0.1.59 → 0.1.60 + control 0.1.61 via signed feed
+   with test-start: expert cache <strong>+1.4%</strong> (4,435 → 4,497 slots), ~120 MiB less overhead.
+   (<a href="journal/003.html">003</a>).</li>
+<li><strong>Second engine line works on 16 GB.</strong> Lapilli 0.4.0 <code>sm_70</code> (Basalt fork) runs the model;
+   16 GB OOM root cause found and fixed with <code>--kv-resident 32768 --vram-reserve-mib 700</code>;
+   cache 4,602 slots / 8.82 GiB; decode hit rate ~59–74% (vs Strata 97.7–99.1%). (<a href="journal/006.html">006</a>, <a href="journal/007.html">007</a>, <a href="journal/010.html">010</a>).</li>
+<li><strong>A lighter second model fits.</strong> Inkling-2-Mini UD-IQ3_XXS (~10.9 GiB) on Unsloth llama.cpp
+   <code>sm_70</code> (PR #390): ~90 pp / ~35.8 tg t/s; max verified real-workload context <strong>229,376</strong> with
+   q4_0 KV + <code>-ub 32</code>. (<a href="journal/008.html">008</a>).</li>
+<li><strong>HBM overclocking is unsafe here.</strong> FBR <code>v100-unlock</code> 877.5 → 1053 MHz gives +5.5% decode but
+   caused <strong>two uncorrectable ECC events</strong>; restored to stock. <strong>Not recommended.</strong> (<a href="journal/009.html">009</a>).</li>
+<li><strong>Two kinds of numbers are never mixed.</strong> <code>engine</code> (engine's own timings) vs <code>client</code> (TTFT +
+   tok/s measured over HTTP at the client). (see <a href="#method">Method</a>).</li>
+</ol>
+<hr>
+<h2 id="hardware-and-software">Hardware and software</h2>
+<table>
+<thead>
+<tr>
+<th>Component</th>
+<th>Detail (as recorded)</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>GPU</strong></td>
+<td>NVIDIA <strong>Tesla V100-SXM2-16GB</strong>, GV100, <strong>16,384 MiB</strong> HBM2, SXM2→PCIe adapter. Compute capability <strong><code>sm_70</code></strong> (Volta).</td>
+</tr>
+<tr>
+<td><strong>PCIe link</strong></td>
+<td><strong>PCIe 3.0 x16</strong> (<code>gen 3 / 16 lanes</code>, current = max, no downgrade).</td>
+</tr>
+<tr>
+<td><strong>ECC</strong></td>
+<td>Enabled, <strong>0 errors</strong> on the anchor line. (Entry 009's overclock test produced 2 uncorrectable ECC events; stock restores clean.)</td>
+</tr>
+<tr>
+<td><strong>Power limit</strong></td>
+<td><strong>300 W</strong> (stock HBM 877.5 MHz). No video outputs (compute-only); desktop runs on the Ryzen iGPU.</td>
+</tr>
+<tr>
+<td><strong>CPU</strong></td>
+<td>AMD Ryzen 5 5600G (6c/12t, Cezanne iGPU, AVX2, no AVX-512).</td>
+</tr>
+<tr>
+<td><strong>RAM</strong></td>
+<td>96 GiB nameplate (90.3 GiB by <code>meminfo</code>). Entries 001–008 record 96 GiB; <strong>entry 009 records 74 GiB</strong> (2026-11-28, <em>unverified hardware change</em>).</td>
+</tr>
+<tr>
+<td><strong>Storage</strong></td>
+<td>Samsung 980 500 GB NVMe (~102 GiB free at time of writing; ~99 GiB free after cleanup).</td>
+</tr>
+<tr>
+<td><strong>OS</strong></td>
+<td>Ubuntu 22.04.5, kernel 6.8.0-149-generic.</td>
+</tr>
+<tr>
+<td><strong>Driver</strong></td>
+<td>NVIDIA <strong>580.178.04</strong>. R580 is the <strong>last branch with Volta</strong>; <code>-open</code> kernel module is Turing+ only.</td>
+</tr>
+<tr>
+<td><strong>CUDA</strong></td>
+<td>12.9 (engine <code>linux-x86_64-cuda-cuda12</code>; CUDA 13 builds are not for <code>sm_70</code>).</td>
+</tr>
+<tr>
+<td><strong>Engine — Strata</strong></td>
+<td>app <strong>0.2.15</strong>, control <strong>0.1.61</strong>, engine <strong>0.1.60 <code>linux-x86_64-cuda-cuda12</code></strong> (build <code>09b603886925+cuda12.9</code>, <code>sm_60/61/70/75/80/86/89</code>, min driver 575.51), signed feed seq 127 stable. Previous engine <strong>0.1.59</strong> kept for rollback.</td>
+</tr>
+<tr>
+<td><strong>Engine — Lapilli</strong></td>
+<td>Lapilli <strong>0.4.0 <code>sm_70</code></strong> (Basalt fork, <a href="https://github.com/ildargiv/lapilli-v100"><code>ildargiv/lapilli-v100</code></a>), <code>sm_70</code> build. Non-anchor.</td>
+</tr>
+<tr>
+<td><strong>Engine — llama.cpp</strong></td>
+<td>Unsloth fork, PR <strong>#390</strong> (<code>mtp-fixes</code>, <code>b1-8aa2f23</code>, CUDA <code>sm_70</code>) for <code>inkling2</code>. Non-anchor.</td>
+</tr>
+</tbody>
+</table>
+<blockquote>
+<p><strong>Volta notes.</strong> V100 is Volta (<code>sm_70</code>), <strong>not</strong> Turing/HBM2e/Ampere. Use driver R580 (not
+<code>-open</code>, not CUDA 13 engines). HBM2 bandwidth is identical to the 32 GB card; only capacity differs.</p>
+</blockquote>
+<hr>
+<h2 id="model-and-configuration">Model and configuration</h2>
+<table>
+<thead>
+<tr>
+<th>Field</th>
+<th>Value</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Model</strong></td>
+<td>Qwen3.8-Flash-Next GSQ-RCO <strong>IQ3_S</strong></td>
+</tr>
+<tr>
+<td><strong>Format</strong></td>
+<td>GGUF, arch <strong><code>qwen4exp</code></strong>, 2 shards (54.8 + 28.8 GB), <strong>78 GB</strong> on disk, pack <code>iq3_s</code></td>
+</tr>
+<tr>
+<td><strong>Architecture</strong></td>
+<td>48 layers · <strong>512 experts / 10 active</strong> · expert FFN 640 · shared FFN 640 · hidden 2560 · 24 heads / 2 KV heads</td>
+</tr>
+<tr>
+<td><strong>Native context</strong></td>
+<td><strong>262,144</strong> tokens</td>
+</tr>
+<tr>
+<td><strong>Quantization</strong></td>
+<td>IQ3_S (weights) · <code>--kv int8</code> (KV cache) · DFlash2 draft <code>qwen3.8-flash-next-dflash2.q4_0-selq4.pack</code></td>
+</tr>
+<tr>
+<td><strong>KV</strong></td>
+<td><code>--kv int8 --kv-resident 32768</code></td>
+</tr>
+<tr>
+<td><strong>Expert cache</strong></td>
+<td><code>--expert-cache auto</code> → <strong>4,497 slots / 8.58 GiB</strong> (Strata 0.1.60) · 4,435 / 8.46 GiB (0.1.59)</td>
+</tr>
+<tr>
+<td><strong>Speculative</strong></td>
+<td><code>--spec 6 --draft-conf 0.7</code> (anchor); <code>STRATA_ROUTE_PRIOR=1.5</code></td>
+</tr>
+<tr>
+<td><strong>Model API name</strong></td>
+<td><code>qwen3.8-flash-next-iq3_s</code></td>
+</tr>
+</tbody>
+</table>
+<p>The whole model does <strong>not</strong> fit in 16 GB of VRAM — and does not need to. <strong>78 GB in 16 GB means
+the expert cache is the product.</strong> VRAM is allocated to expert cache, KV cache, attention weights,
+and the DFlash2 drafter; the rest of the model is streamed from system RAM. See
+<a href="https://github.com/ildargiv/ai-flight-log-v100-16gb/blob/main/configs/strata-iq3_s-262k.json"><code>configs/strata-iq3_s-262k.json</code></a> for a full launch config
+(original host paths <code>/home/linux1/...</code> retained as recorded; no secrets; see RULES #8).</p>
+<hr>
+<h2 id="method">Method</h2>
+<p>Two clearly labelled layers of numbers; <strong>never mixed</strong> (RULES #6):</p>
+<table>
+<thead>
+<tr>
+<th>Class</th>
+<th>Source</th>
+<th>Measures</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong><code>engine</code></strong></td>
+<td><code>strata bench run</code>, protocol <code>standard-v1</code>; engine log line <code>prompt … = … reused + … read</code>; llama.cpp perf counters</td>
+<td>Engine-internal timings.</td>
+</tr>
+<tr>
+<td><strong><code>client</code></strong></td>
+<td><code>tools/ab_bench.py</code> over HTTP, streaming, <code>temperature 0</code>, <code>include_usage</code></td>
+<td><strong>TTFT</strong> + tok/s at the client; prefill includes TTFT + network/queue overhead, so <strong>client prefill &lt; engine prefill</strong>.</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Comparability rules.</strong> Anchor line is fixed. Decode without <strong>n=4 repeats</strong> on an idle server is
+an observation, not a conclusion. Differences <strong>&lt; 3 tok/s</strong> are "within noise". Runs under agent
+traffic are tagged <code>under-traffic</code>. Comparisons with the 32 GB card link to the
+<a href="https://github.com/ildargiv/ai-flight-log-v100">sibling repo</a>, never merged in one table. See <a href="rules.html"><code>RULES.md</code></a>.</p>
+<p><strong>Reproducibility.</strong> Every entry cites raw <code>results/</code>, <code>logs/</code>, <code>configs/</code>. Nothing is published
+without raw data. No secrets are published; raw originals retain original host paths <code>/home/linux1/...</code>; measured numbers authoritative. Corrections are <strong>new entries</strong>,
+never silent edits (append-only).</p>
+<hr>
+<h2 id="anchor-configuration">Anchor configuration</h2>
+<p>The single comparable line, re-measured at every stable engine release (RULES #4):</p>
+<pre><code>GPU:      one NVIDIA Tesla V100 SXM2-16GB (Volta, sm_70), PCIe 3.0 x16, ECC on, 300 W
+Engine:   Strata 0.1.60 linux-x86_64-cuda-cuda12 (app 0.2.15, control 0.1.61)
+Model:    Qwen3.8-Flash-Next GSQ-RCO IQ3_S (GGUF qwen4exp, pack iq3_s, 78 GB)
+Context:  --max-context 262144
+KV:       --kv int8 --kv-resident 32768
+Experts:  --expert-cache auto          (→ 4,497 slots / 8.58 GiB)
+Spec:     DFlash2 draft, --spec 6 --draft-conf 0.7
+Env:      STRATA_ROUTE_PRIOR=1.5
+Protocol: strata bench run, standard-v1
+</code></pre>
+<p>Ready-made launch configs: <a href="https://github.com/ildargiv/ai-flight-log-v100-16gb/blob/main/configs/strata-iq3_s-262k.json"><code>configs/strata-iq3_s-262k.json</code></a>,
+<a href="https://github.com/ildargiv/ai-flight-log-v100-16gb/blob/main/configs/strata-iq3_s-262k.choices.json"><code>configs/strata-iq3_s-262k.choices.json</code></a>.</p>
+<hr>
+<h2 id="results-index">Results index</h2>
+<p>Anchor entries (class <code>engine</code>/<code>client</code> labelled inside; full detail in each entry):</p>
+<table>
+<thead>
+<tr>
+<th>Date</th>
+<th>Entry</th>
+<th>Engine</th>
+<th>What</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>2026-11-18</td>
+<td><a href="journal/001.html">001</a></td>
+<td>0.1.59-cuda12</td>
+<td><strong>Hardware bring-up.</strong> Card in existing chassis: PCIe 3.0 x16 confirmed, ECC 0, 300 W, driver 580.178.04; first launch at 262,144 context, <strong>4,435-slot / 8.46 GiB</strong> expert cache.</td>
+</tr>
+<tr>
+<td>2026-11-18</td>
+<td><a href="journal/002.html">002</a></td>
+<td>0.1.59-cuda12</td>
+<td><strong>Auto-tune (quick).</strong> "Current settings already fastest," nothing changed; preset <code>iq3_s-262k-v100</code> saved; prefill ~1.4–1.6K tok/s @ 95,891 t; hit 97.7–99.1%.</td>
+</tr>
+<tr>
+<td>2026-11-18</td>
+<td><a href="journal/003.html">003</a></td>
+<td>0.1.59 → 0.1.60</td>
+<td><strong>Engine update.</strong> 0.1.59→0.1.60 + control 0.1.61, signed test-start; expert cache <strong>4,435→4,497 (+1.4%)</strong>; old engines removed; <em>tune preset ≠ launch preset</em>.</td>
+</tr>
+<tr>
+<td>2026-11-18</td>
+<td><a href="journal/004.html">004</a></td>
+<td>0.1.60-cuda12</td>
+<td><strong>Needle long-context.</strong> 250k/260k × 10/50/90: <strong>6/6 FOUND</strong>; anchor <strong>1,086 tok/s @ 200,852 t</strong>; hit <strong>94–99%</strong> @ 4,497 slots.</td>
+</tr>
+<tr>
+<td>2026-11-18</td>
+<td><a href="journal/005.html">005</a></td>
+<td>0.1.60 vs llama-dspine</td>
+<td><strong>A/B.</strong> Strata vs untuned llama-dspine <code>sm_70</code>: <strong>~5–9×</strong> faster prefill/decode on identical prompts (client).</td>
+</tr>
+<tr>
+<td>2026-11-21</td>
+<td><a href="journal/006.html">006</a></td>
+<td>Lapilli 0.4.0 sm_70</td>
+<td><strong>Second engine.</strong> Non-anchor A/B n=4 on UD-IQ3_XXS <code>.basalt</code>; k8v4 best decode (KV-quality tradeoff); hit 61–74% vs Strata 97.7–99.1%; fork published.</td>
+</tr>
+<tr>
+<td>2026-11-22</td>
+<td><a href="journal/007.html">007</a></td>
+<td>Lapilli 0.4.0 sm_70</td>
+<td><strong>16 GB OOM root cause</strong> (auto cache ~9.25–9.58 GiB); stable <code>--kv-resident 32768 --vram-reserve-mib 700</code>; n=4 stable; k8v4 ⊥ kv-resident.</td>
+</tr>
+<tr>
+<td>2026-11-23</td>
+<td><a href="journal/008.html">008</a></td>
+<td>Unsloth llama.cpp PR #390</td>
+<td><strong>Inkling-2-Mini UD-IQ3_XXS</strong> on <code>sm_70</code>; ~90/35.8 pp/tg @ c=2048 f16; max real-workload ctx <strong>229,376</strong> q4_0 KV <code>-ub 32</code>, n=4.</td>
+</tr>
+<tr>
+<td>2026-11-28</td>
+<td><a href="journal/009.html">009</a></td>
+<td>FBR v100-unlock v0.1.2</td>
+<td><strong>HBM overclock.</strong> 877.5→1053 MHz: +5.5% decode but <strong>2 uncorrectable ECC</strong>; restored. Stock Qwen Image 2.1 2048² best 503.4 s <code>--lowvram</code>.</td>
+</tr>
+<tr>
+<td>2026-11-29</td>
+<td><a href="journal/010.html">010</a></td>
+<td>Lapilli 0.4.0 sm_70</td>
+<td><strong>Correction to 007.</strong> Encoding/format restored, <strong>no numbers changed</strong>; figures re-verified against raw; append-only.</td>
+</tr>
+</tbody>
+</table>
+<p>Machine-readable index: <a href="data/feed.jsonl"><code>journal/feed.jsonl</code></a>. Full human index:
+<a href="journal/index.html"><code>journal/README.md</code></a>.</p>
+<hr>
+<h2 id="headline-result">Headline result</h2>
+<p><strong>16 GB does not cost throughput, it costs cache.</strong></p>
+<ul>
+<li>On the anchor line, prefill and decode sit in the <strong>same corridor</strong> as the 32 GB card (same HBM2
+  bandwidth); the expert cache is smaller.</li>
+<li><strong>This host (16 GB):</strong> <strong>4,497 slots</strong> on Strata 0.1.60 · 4,435 on 0.1.59 · <strong>4,602</strong> on Lapilli.</li>
+<li><strong>32 GB sibling (controlled same-host A/B, same model + engine, sibling entry 019):</strong> <strong>15,289
+  slots</strong> on 0.1.60 → <strong>~3.4×</strong> (4,447 vs 15,289 on that host). <em>Do not mix</em> with the uncontrolled
+  cross-model baseline 11,963 (32 GB, Strata 0.1.57, IQ3_XXS; ~2.7×) or with 4,435 (0.1.59 here).</li>
+<li>On a ~201k-token needle ("full cache") recall is <strong>6/6</strong> and expert hit rate stays <strong>94–99%</strong>,
+  but a <strong>diverse agent workload will stress the smaller cache first.</strong></li>
+<li>Entries <strong>006–010</strong> add the second engine line <strong>Lapilli / Basalt 0.4.0</strong>, <strong>Inkling-2-Mini</strong>,
+  <strong>HBM overclock</strong> data, and a <strong>correction</strong> — all non-anchor.</li>
+<li>A <strong>fair Strata-vs-llama-dspine</strong> comparison still needs a tuned <code>llama-dspine</code> sweep.</li>
+</ul>
+<hr>
+<h2 id="fleet-lineage">Fleet lineage</h2>
+<p>This is the <strong>fourth card</strong> in a measurement series by the same maintainer, same chassis, same
+driver branch, same engine:</p>
+<ol>
+<li><a href="https://github.com/ildargiv/rtx3060-strata-tuning">rtx3060-strata-tuning</a> — RTX 3060</li>
+<li><a href="https://github.com/ildargiv/cmp90hx-strata-tuning">cmp90hx-strata-tuning</a> — CMP 90HX</li>
+<li><a href="https://github.com/ildargiv/ai-flight-log-v100">ai-flight-log-v100</a> — <strong>Tesla V100 32 GB</strong> (sibling; 15,289-slot cache; ~3.4×)</li>
+<li><strong>ai-flight-log-v100-16gb</strong> — <strong>Tesla V100 16 GB</strong> (this repo)</li>
+</ol>
+<p><strong>Sibling repo:</strong> <a href="https://github.com/ildargiv/ai-flight-log-v100"><code>ai-flight-log-v100</code></a> covers
+the same chassis, driver branch, and engine on a 32 GB card. This repo exists to answer one
+question the 32 GB log cannot: <em>what changes when the card has half the VRAM and the model still
+does not fit?</em></p>
+<p><strong>Forks / related:</strong> <a href="https://github.com/ildargiv/lapilli-v100"><code>ildargiv/lapilli-v100</code></a>
+(Lapilli/Basalt fork with 16 GB results) · <a href="https://github.com/FBR-ROM/FBR-RAM-Downloader">FBR-RAM-Downloader</a>
+(HBM overclock tool used in entry 009).</p>
+<hr>
+<h2 id="repository-layout">Repository layout</h2>
+<pre><code>README.md              This overview (English).
+RULES.md               Flight-log rules: append-only, failure classes, noise, anchor, schema.
+TEMPLATE.md            Canonical entry template.
+GLOSSARY.md            Terminology / common-data dictionary (English).
+FAQ.md                 Frequently asked questions.
+LICENSE                MIT.
+journal/
+  README.md            Human-readable index of all entries.
+  feed.jsonl           Machine-readable feed: one JSON object per entry.
+  entries/NNN.md       Dated entries (append-only), 001…010.
+configs/               Launch configs: Strata JSON + choices + llama-dspine A/B (original host paths retained; no secrets).
+logs/                  Raw engine log excerpts (raw). Original-language fragments preserved.
+results/               Raw run outputs (JSON), protocol + A/B + needle + HBM-OC + Inkling-2.
+tools/
+  ab_bench.py          Client-side A/B harness (class `client`).
+  ab_table.py          Summarize ab-*.json into a table.
+site/                  Quality static website (SEO + GEO optimized), generated; see site/README.md.
+tools/build_site.py    Static-site generator for site/.
+SEO.md                 SEO + GEO optimization notes.
+</code></pre>
+<hr>
+<h2 id="frequently-asked-questions">Frequently asked questions</h2>
+<p><strong>Can a 16 GB Tesla V100 run a 78 GB model?</strong>
+Yes. Qwen3.8-Flash-Next IQ3_S (78 GB, MoE 512 experts / 10 active) runs on one V100-SXM2-16GB at
+262,144-token context. The model streams from system RAM; 16 GB VRAM holds expert cache + KV +
+attention + drafter. Needs ~96 GiB system RAM, PCIe 3.0 x16, driver R580, <code>sm_70</code>-capable engine.</p>
+<p><strong>Does 16 GB VRAM hurt speed vs 32 GB?</strong>
+No throughput loss on the anchor line; you lose <strong>expert-cache capacity</strong> (4,497 vs ~15,289 slots,
+~3.4×). Prefill/decode match the 32 GB card; diverse agent workloads feel the smaller cache first.</p>
+<p><strong>Which driver / CUDA for Tesla V100 (Volta sm_70)?</strong>
+NVIDIA R580 (<strong>580.178.04</strong>; last branch with Volta), <strong>not</strong> <code>-open</code>, <strong>not</strong> CUDA 13 engines.
+CUDA 12.9 engine builds work. PCIe 3.0 x16 is fine.</p>
+<p><strong>What model and quantization?</strong>
+Qwen3.8-Flash-Next GSQ-RCO <strong>IQ3_S</strong> GGUF (arch <code>qwen4exp</code>, pack <code>iq3_s</code>, 78 GB / 2 shards), 262,144
+context, <code>--kv int8</code>, DFlash2 draft, <code>STRATA_ROUTE_PRIOR=1.5</code>.</p>
+<p><strong>What does "engine" vs "client" class mean?</strong>
+<code>engine</code> = engine-internal timings; <code>client</code> = TTFT + tok/s over HTTP. Never mix; client prefill &lt;
+engine prefill. Numbers without n=4 on an idle server are observations; &lt;3 tok/s = within noise.</p>
+<p><strong>Is this a benchmark or a flight log?</strong>
+A <strong>flight log</strong>: append-only dated entries, raw evidence, failures first-class, corrections are
+new entries, fixed anchor for comparability.</p>
+<p><strong>Is it safe to overclock HBM on V100 16 GB?</strong>
+<strong>No</strong> (entry 009). FBR <code>v100-unlock</code> 877.5→1053 MHz gave +5.5% decode but <strong>2 uncorrectable ECC</strong>
+events; restored to stock 877.5 MHz. Treat uncorrected ECC as degraded hardware.</p>
+<p><strong>Can I add an entry?</strong>
+Yes. Follow <a href="rules.html"><code>RULES.md</code></a> + <a href="template.html"><code>TEMPLATE.md</code></a>; <strong>publish raw first</strong>; append,
+never edit; corrections are new entries; add a <code>feed.jsonl</code> line. See <a href="#contributing--adding-an-entry">Contributing</a>.</p>
+<p><strong>License?</strong> <a href="https://github.com/ildargiv/ai-flight-log-v100-16gb/blob/main/LICENSE">MIT</a>. <strong>Maintainer?</strong> <a href="https://github.com/ildargiv">ildargiv</a>.</p>
+<blockquote>
+<p>Full list: <a href="faq.html"><code>FAQ.md</code></a>.</p>
+</blockquote>
+<hr>
+<h2 id="contributing-adding-an-entry">Contributing / adding an entry</h2>
+<ol>
+<li>Read <a href="rules.html"><code>RULES.md</code></a> and copy <a href="template.html"><code>TEMPLATE.md</code></a>.</li>
+<li><strong>Capture raw first:</strong> put run output in <code>results/</code>, raw log excerpts in <code>logs/</code>, configs in <code>configs/</code>. <em>No raw file → no entry.</em></li>
+<li>Fill every field; <strong>never invent data</strong> — write <code>not measured</code>. A failed measurement is a full entry (include <em>how to recognize it</em> + <em>what to do instead</em> + a <code>class</code>).</li>
+<li>Keep the <strong>anchor</strong> clean; experimental branches are separate, non-anchor entries.</li>
+<li><strong>Append-only:</strong> next number <code>NNN+1</code>; never renumber or rewrite history; corrections are new <code>correction</code> entries.</li>
+<li>Add one <code>journal/feed.jsonl</code> line matching the schema in <code>RULES.md</code>.</li>
+<li>English. Standardized numbers/units. See <a href="glossary.html"><code>GLOSSARY.md</code></a>.</li>
+</ol>
+<hr>
+<h2 id="machine-readable-data">Machine-readable data</h2>
+<ul>
+<li><a href="data/feed.jsonl"><code>journal/feed.jsonl</code></a> — one JSON object per entry (<code>id</code>, <code>date</code>, <code>kind</code>, <code>class</code>, <code>anchor</code>, <code>hardware</code>, <code>engine</code>, <code>summary</code>, <code>numbers</code>, <code>links</code>).</li>
+<li><code>results/*.json</code> — raw protocol output, A/B runs, needle, HBM-OC, Inkling-2 <code>bench.json</code>.</li>
+<li><code>results/inkling2-ud-iq3_xxs-llama-cpp-v100-16gb/bench.json</code>, <code>logs/…</code>, <code>configs/*.json</code>.</li>
+<li>Site copy: <code>site/data/feed.jsonl</code>; generated <code>site/sitemap.xml</code>, <code>site/robots.txt</code>, <code>site/llms.txt</code>, <code>site/llms-full.txt</code>, JSON-LD in HTML. See <a href="seo.html"><code>SEO.md</code></a>.</li>
+</ul>
+<hr>
+<h2 id="citation">Citation</h2>
+<pre><code class="language-bibtex">@misc{gaisin2026aiflightlogv10016gb,
+  title  = {AI Flight Log — Tesla V100 SXM2 16 GB (Volta, sm\_70): Qwen3.8-Flash-Next IQ3\_S on Strata},
+  author = {Gaisin, Ildar},
+  year   = {2026},
+  month  = nov,
+  url    = {https://github.com/ildargiv/ai-flight-log-v100-16gb},
+  note   = {Append-only LLM-inference flight log; last updated 2026-12-02; MIT License},
+  license= {MIT}
+}
+</code></pre>
+<hr>
+<h2 id="license">License</h2>
+<p><a href="https://github.com/ildargiv/ai-flight-log-v100-16gb/blob/main/LICENSE">MIT</a> © 2026 Ildar Gaisin. Raw logs may contain verbatim original-language fragments
+preserved as evidence; the English rendering is a faithful translation and does not alter measured
+numbers.</p>
+<!-- SEO/GEO keywords (natural, non-stuffed):
+Tesla V100 16GB LLM inference, NVIDIA V100 SXM2 16GB, Volta sm_70, Qwen3.8-Flash-Next IQ3_S,
+78GB MoE model on 16GB VRAM, Mixture-of-Experts expert cache, Strata engine, Lapilli Basalt,
+llama.cpp sm_70 V100, V100 16GB benchmark, LLM flight log, append-only benchmark, KV cache int8,
+kv-resident, DFlash2 speculative decoding, 262144 context, needle-in-a-haystack long context,
+V100 driver 580.178.04 R580, CUDA 12.9 sm_70, HBM2 overclock V100 ECC, GPU inference 16GB VRAM. -->
+</main>
+<footer class="site-footer">
+  <p><strong>AI Flight Log V100 16GB</strong> · Append-only, measurement-first LLM-inference flight log: Qwen3.8-Flash-Next IQ3_S (78 GB MoE) on a 16 GB NVIDIA Tesla V100 (Volta sm_70), Strata engine. 16 GB does not cost throughput; it costs expert-cache size.</p>
+  <p>Author: <a href="https://github.com/ildargiv">Ildar Gaisin</a> ·
+     Source: <a href="https://github.com/ildargiv/ai-flight-log-v100-16gb">GitHub repo</a> ·
+     License: <a href="https://github.com/ildargiv/ai-flight-log-v100-16gb/blob/main/LICENSE">MIT</a> ·
+     Raw data: <a href="https://github.com/ildargiv/ai-flight-log-v100-16gb/tree/main/results">results</a> · <a href="https://github.com/ildargiv/ai-flight-log-v100-16gb/tree/main/logs">logs</a> · <a href="https://github.com/ildargiv/ai-flight-log-v100-16gb/tree/main/configs">configs</a> ·
+     <a href="data/feed.jsonl">feed.jsonl</a></p>
+  <p>English-only · measured numbers preserved · append-only · <strong>last updated 2026-12-02</strong> · last journal entry 2026-11-29 (No. 010) ·
+     <a href="seo.html">SEO/GEO</a> · <a href="llms.txt">llms.txt</a> · <a href="sitemap.xml">sitemap</a></p>
+</footer>
+</body>
+</html>

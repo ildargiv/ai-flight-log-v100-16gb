@@ -1,0 +1,34 @@
+# AI Flight Log — Tesla V100 SXM2 16 GB (Volta, sm_70)
+
+> Append-only, measurement-first LLM-inference flight log: Qwen3.8-Flash-Next IQ3_S (78 GB MoE) on a 16 GB NVIDIA Tesla V100 (Volta sm_70), Strata engine. 16 GB does not cost throughput; it costs expert-cache size.
+
+## Key facts
+- GPU: NVIDIA Tesla V100-SXM2-16GB, GV100, 16,384 MiB HBM2, PCIe 3.0 x16, ECC on, 300 W, compute-only, `sm_70`.
+- Driver: NVIDIA R580 580.178.04 (last Volta branch; not `-open`; not CUDA 13). CUDA 12.9. OS Ubuntu 22.04.5.
+- CPU/RAM: AMD Ryzen 5 5600G; 96 GiB (90.3 GiB meminfo); entry 009 records 74 GiB unverified. Samsung 980 500GB NVMe.
+- Model: Qwen3.8-Flash-Next GSQ-RCO IQ3_S, GGUF `qwen4exp`, pack `iq3_s`, 78 GB / 2 shards (54.8+28.8), MoE 512 experts/10 active, expert FFN 640, shared FFN 640, hidden 2560, 24 heads/2 KV, native context 262,144. API `qwen3.8-flash-next-iq3_s`.
+- Engine (anchor): Strata app 0.2.15, control 0.1.61, engine 0.1.60 `linux-x86_64-cuda-cuda12` (`09b603886925+cuda12.9`, `sm_60/61/70/75/80/86/89`, min driver 575.51); `--kv int8 --kv-resident 32768`, `--expert-cache auto`, DFlash2 `--spec 6 --draft-conf 0.7`, `STRATA_ROUTE_PRIOR=1.5`. Non-anchor: Lapilli 0.4.0 sm_70 (Basalt), llama.cpp Unsloth PR #390, llama-dspine, FBR v100-unlock, ComfyUI.
+- Headline: 16 GB does not cost throughput, it costs expert-cache size. Strata 0.1.60 expert cache 4,497 slots / 8.58 GiB (4,435/8.46 on 0.1.59); 32 GB sibling ~15,289 (~3.4x); hit ~94-99%; needle 6/6 at ~201k-207k; context 262,144.
+- Anchor line: V100 SXM2-16GB + Qwen3.8-Flash-Next IQ3_S + 262,144 + `--kv int8` + engine defaults + `STRATA_ROUTE_PRIOR=1.5`, `strata bench run standard-v1`.
+- Number classes: `engine` vs `client`; never mixed; client prefill < engine; n=4 min; `within noise` <3 tok/s; `not measured`; `non-anchor`.
+- Flight log: append-only; failure first-class; correction = new entry; raw `results/`+`logs/`+`configs/`; no publish without raw; English.
+- Feed: `journal/feed.jsonl` (`id,date,kind,class,anchor,hardware,engine,summary,numbers,links`).
+- HBM OC (entry 009): NOT recommended; 877.5->1053 MHz +5.5% decode but 2 uncorrectable ECC; stock. Qwen Image 2.1 2048^2 best 503.4 s `--lowvram`.
+- License MIT; author Ildar Gaisin (ildargiv); repo https://github.com/ildargiv/ai-flight-log-v100-16gb
+
+## Pages
+- [Home](https://ildargiv.github.io/ai-flight-log-v100-16gb/index.html): overview, key findings, anchor, results index.
+- [Journal](https://ildargiv.github.io/ai-flight-log-v100-16gb/journal/index.html): 10 append-only entries (001-010).
+- [Rules](https://ildargiv.github.io/ai-flight-log-v100-16gb/rules.html): append-only, failure classes, noise, anchor, schema.
+- [Template](https://ildargiv.github.io/ai-flight-log-v100-16gb/template.html): entry format.
+- [Glossary](https://ildargiv.github.io/ai-flight-log-v100-16gb/glossary.html): terminology / common data.
+- [FAQ](https://ildargiv.github.io/ai-flight-log-v100-16gb/faq.html): common questions.
+- [SEO & GEO](https://ildargiv.github.io/ai-flight-log-v100-16gb/seo.html): optimization notes.
+- [Machine feed](https://ildargiv.github.io/ai-flight-log-v100-16gb/data/feed.jsonl): JSONL.
+- [Raw repo](https://github.com/ildargiv/ai-flight-log-v100-16gb): results, logs, configs, tools.
+
+## Optional
+- [llms-full.txt](https://ildargiv.github.io/ai-flight-log-v100-16gb/llms-full.txt): full concatenated text.
+- [sitemap.xml](https://ildargiv.github.io/ai-flight-log-v100-16gb/sitemap.xml).
+- [sibling 32GB repo](https://github.com/ildargiv/ai-flight-log-v100).
+- [Lapilli fork](https://github.com/ildargiv/lapilli-v100).

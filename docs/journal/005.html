@@ -1,0 +1,148 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>No. 005 · 2026-11-18 · engine 0.1.60-cuda12 vs llama-dspine@d493f84 · A/B: Strata vs llama.cpp fork</title>
+<meta name="description" content="No. 005 · 2026-11-18 · engine 0.1.60-cuda12 vs llama-dspine@d493f84 · A/B: Strata vs llama.cpp fork Conditions: V100-SXM2-16GB, driver 580.178.04, PCIe 3.0…">
+<meta name="keywords" content="Tesla V100 SXM2 16GB, NVIDIA V100 16GB, Volta sm_70, LLM inference, Qwen3.8-Flash-Next, IQ3_S, MoE expert cache, Strata engine, Lapilli, Basalt, llama.cpp sm_70, V100 16GB benchmark, KV cache int8, kv-resident, DFlash2, 262144 context, needle-in-a-haystack, long context, append-only flight log, GPU benchmark, V100 driver 580.178.04, CUDA 12.9, HBM2, sm_70">
+<meta name="author" content="Ildar Gaisin">
+<meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1">
+<meta name="theme-color" content="#0b3d91">
+<meta name="color-scheme" content="light dark">
+<meta name="generator" content="build_site.py">
+<link rel="canonical" href="https://ildargiv.github.io/ai-flight-log-v100-16gb/journal/005.html">
+<link rel="stylesheet" href="../assets/style.css">
+<link rel="alternate" type="application/feed+json" title="Flight-log JSONL feed" href="../data/feed.jsonl">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="AI Flight Log V100 16GB">
+<meta property="og:title" content="No. 005 · 2026-11-18 · engine 0.1.60-cuda12 vs llama-dspine@d493f84 · A/B: Strata vs llama.cpp fork">
+<meta property="og:description" content="No. 005 · 2026-11-18 · engine 0.1.60-cuda12 vs llama-dspine@d493f84 · A/B: Strata vs llama.cpp fork Conditions: V100-SXM2-16GB, driver 580.178.04, PCIe 3.0…">
+<meta property="og:url" content="https://ildargiv.github.io/ai-flight-log-v100-16gb/journal/005.html">
+<meta property="og:locale" content="en_US">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="No. 005 · 2026-11-18 · engine 0.1.60-cuda12 vs llama-dspine@d493f84 · A/B: Strata vs llama.cpp fork">
+<meta name="twitter:description" content="No. 005 · 2026-11-18 · engine 0.1.60-cuda12 vs llama-dspine@d493f84 · A/B: Strata vs llama.cpp fork Conditions: V100-SXM2-16GB, driver 580.178.04, PCIe 3.0…">
+
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "Article", "headline": "No. 005 · 2026-11-18 · engine 0.1.60-cuda12 vs llama-dspine@d493f84 · A/B: Strata vs llama.cpp fork", "name": "No. 005 · 2026-11-18 · engine 0.1.60-cuda12 vs llama-dspine@d493f84 · A/B: Strata vs llama.cpp fork", "datePublished": "2026-11-18", "dateModified": "2026-11-18", "inLanguage": "en", "author": {"@id": "https://ildargiv.github.io/ai-flight-log-v100-16gb/#org"}, "publisher": {"@id": "https://ildargiv.github.io/ai-flight-log-v100-16gb/#org"}, "isPartOf": {"@id": "https://ildargiv.github.io/ai-flight-log-v100-16gb/#dataset"}, "license": "https://github.com/ildargiv/ai-flight-log-v100-16gb/blob/main/LICENSE", "url": "https://ildargiv.github.io/ai-flight-log-v100-16gb/journal/005.html", "isBasedOn": "https://github.com/ildargiv/ai-flight-log-v100-16gb/blob/main/journal/entries/005.md", "keywords": ["Tesla V100 SXM2 16GB", "NVIDIA V100 16GB", "Volta sm_70", "LLM inference", "Qwen3.8-Flash-Next", "IQ3_S", "MoE expert cache", "Strata engine", "Lapilli", "Basalt", "llama.cpp sm_70", "V100 16GB benchmark", "KV cache int8", "kv-resident", "DFlash2", "262144 context", "needle-in-a-haystack", "long context", "append-only flight log", "GPU benchmark", "V100 driver 580.178.04", "CUDA 12.9", "HBM2", "sm_70"], "articleSection": "Flight log"}</script><script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Home", "item": "https://ildargiv.github.io/ai-flight-log-v100-16gb/"}, {"@type": "ListItem", "position": 2, "name": "Journal", "item": "https://ildargiv.github.io/ai-flight-log-v100-16gb/journal/index.html"}, {"@type": "ListItem", "position": 3, "name": "No. 005", "item": "https://ildargiv.github.io/ai-flight-log-v100-16gb/journal/005.html"}]}</script>
+</head>
+<body class="">
+<a class="skip" href="#main">Skip to content</a>
+<header class="site-header">
+  <a class="brand" href="../index.html">AI Flight Log V100 16GB</a>
+  <nav aria-label="Primary">
+    <a href="../index.html" >Home</a>
+    <a href="../journal/index.html" aria-current="page">Journal</a>
+    <a href="../rules.html" >Rules</a>
+    <a href="../glossary.html" >Glossary</a>
+    <a href="../faq.html" >FAQ</a>
+    <a href="https://github.com/ildargiv/ai-flight-log-v100-16gb">GitHub</a>
+    <a href="../data/feed.jsonl">JSONL feed</a>
+  </nav>
+</header>
+<main id="main">
+<h2 id="no-005-2026-11-18-engine-0160-cuda12-vs-llama-dspined493f84-ab-strata-vs-llamacpp-fork">No. 005 · 2026-11-18 · engine 0.1.60-cuda12 vs llama-dspine@d493f84 · A/B: Strata vs llama.cpp fork</h2>
+<p><strong>Conditions:</strong> V100-SXM2-16GB, driver 580.178.04, PCIe 3.0 x16, ECC 0, 300 W. Each run on the same GPU in turn (Strata stopped → llama-dspine; VRAM freed to ~5 MiB).</p>
+<p><strong>Configs:</strong>
+- <strong>Strata:</strong> 0.2.15 / engine 0.1.60-cuda12 (<code>sm_70</code>), IQ3_S, 262,144, kv int8, kv-resident 32768, DFlash2 spec 6, expert cache 4,497 slots / 8.58 GiB, <code>STRATA_ROUTE_PRIOR=1.5</code> (post-tune config).
+- <strong>llama-dspine A:</strong> local build from <code>dspine@d493f84</code> (CUDA 12.9, <code>CMAKE_CUDA_ARCHITECTURES=70</code>, <code>cuobjdump</code> shows only <code>sm_70</code> cubins), <code>llama-server -m ...IQ3_S-00001-of-00002.gguf -ngl 99 --n-cpu-moe 48 --moe-cache-mib 6000 -c 262144 -ctk q8_0 -ctv q8_0 -fa on -np 1 --jinja -t 8</code>, port 8081. <strong>Launch params not tuned</strong> — first pass.</p>
+<p><strong>Harness:</strong> <code>tools/ab_bench.py</code> (client, streaming, <code>temperature 0</code>, <code>include_usage</code>). Three cases: ~1k/8k/32k-token prompts, 256 generated tokens, warmup before series. Numbers are client-side TTFT and tok/s (class <code>client</code>), not Strata engine timings.</p>
+<h3 id="what-worked">What worked</h3>
+<ul>
+<li>Both implementations bring the model up on V100 (<code>sm_70</code>) with 262,144 context and answer correctly over the API.</li>
+<li>Strata shows stable decode ~89–95 tok/s and prefill rising with length (410 → 870 → 1,213 tok/s on 1k/8k/32k) — typical for its expert-profile prompt path + DFlash2.</li>
+</ul>
+<h3 id="what-failed-class-harness-unfinished-experiment">What failed  (class: harness / unfinished experiment)</h3>
+<ul>
+<li><strong>Comparison is not fair</strong> in Strata's favor: Strata was tuned (auto-tune + route prior), llama-dspine launched "by eye". A sweep is needed over <code>--moe-cache-mib</code>, <code>--moe-cache-cpu-share</code>, <code>--n-cpu-moe</code>, KV type (q4_0 frees VRAM for cache).</li>
+<li><strong>How to recognize it:</strong> config A fixes specific numbers (48/6000/q8_0) with no sweep.</li>
+<li><strong>What to do instead:</strong> run <code>dspine_sweep.sh</code> over a cache/KV grid and compare the best result.</li>
+<li>llama-dspine is a depth-1 shallow clone of a fork of <code>Ajay9o9/llama.cpp</code> (branch <code>dspine</code>, commit <code>d493f84</code>, 2026-11-08); nothing newer in the fork, but ~1,918 commits behind its <code>master</code> ancestor and far from upstream <code>ggml-org/llama.cpp</code>. Build optimized for <code>sm_70</code>, codebase freshness is not.</li>
+</ul>
+<h3 id="numbers-class-client">Numbers (class client)</h3>
+<table>
+<thead>
+<tr>
+<th>config</th>
+<th>case</th>
+<th style="text-align: right;">prompt t</th>
+<th style="text-align: right;">gen t</th>
+<th style="text-align: right;">TTFT s</th>
+<th style="text-align: right;">prefill tok/s</th>
+<th style="text-align: right;">decode tok/s</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Strata 0.1.60</td>
+<td>short-1k</td>
+<td style="text-align: right;">886</td>
+<td style="text-align: right;">179</td>
+<td style="text-align: right;">2.16</td>
+<td style="text-align: right;">410.3</td>
+<td style="text-align: right;">91.4</td>
+</tr>
+<tr>
+<td>dspine-A</td>
+<td>short-1k</td>
+<td style="text-align: right;">886</td>
+<td style="text-align: right;">221</td>
+<td style="text-align: right;">7.85</td>
+<td style="text-align: right;">112.9</td>
+<td style="text-align: right;">18.6</td>
+</tr>
+<tr>
+<td>Strata 0.1.60</td>
+<td>medium-8k</td>
+<td style="text-align: right;">6,214</td>
+<td style="text-align: right;">233</td>
+<td style="text-align: right;">7.14</td>
+<td style="text-align: right;">869.7</td>
+<td style="text-align: right;">89.3</td>
+</tr>
+<tr>
+<td>dspine-A</td>
+<td>medium-8k</td>
+<td style="text-align: right;">6,214</td>
+<td style="text-align: right;">191</td>
+<td style="text-align: right;">43.85</td>
+<td style="text-align: right;">141.7</td>
+<td style="text-align: right;">19.2</td>
+</tr>
+<tr>
+<td>Strata 0.1.60</td>
+<td>long-32k</td>
+<td style="text-align: right;">24,359</td>
+<td style="text-align: right;">184</td>
+<td style="text-align: right;">20.09</td>
+<td style="text-align: right;">1,212.5</td>
+<td style="text-align: right;">94.6</td>
+</tr>
+<tr>
+<td>dspine-A</td>
+<td>long-32k</td>
+<td style="text-align: right;">24,359</td>
+<td style="text-align: right;">146</td>
+<td style="text-align: right;">177.28</td>
+<td style="text-align: right;">137.4</td>
+<td style="text-align: right;">18.7</td>
+</tr>
+</tbody>
+</table>
+<p>Ratio (dspine-A / Strata): prefill 0.28× / 0.16× / 0.11×, decode 0.20× / 0.22× / 0.20×.</p>
+<h3 id="conclusion">Conclusion</h3>
+<p>On this model (78 GB, 512 experts) and 16 GB VRAM, Strata beats untuned llama-dspine by ~an order of magnitude on prefill and ~5× on decode — expected: Strata uses an expert profile, a pre-filled VRAM cache, and a specialized prompt/decode path; llama-dspine config A relies on generic MoE offload (<code>--n-cpu-moe</code> + <code>--moe-cache-mib</code>). Follow-up: sweep llama-dspine (cache / CPU-share / KV) and, if needed, upstream-rebase the fork — but even tuned it is unlikely to match a specialized engine.</p>
+<p>Links: <code>results/ab-strata-0.1.60-2026-11-18.json</code>, <code>results/ab-dspine-A-2026-11-18.json</code>, <code>configs/dspine-ab-A.sh</code>, <code>tools/ab_bench.py</code>.</p>
+</main>
+<footer class="site-footer">
+  <p><strong>AI Flight Log V100 16GB</strong> · Append-only, measurement-first LLM-inference flight log: Qwen3.8-Flash-Next IQ3_S (78 GB MoE) on a 16 GB NVIDIA Tesla V100 (Volta sm_70), Strata engine. 16 GB does not cost throughput; it costs expert-cache size.</p>
+  <p>Author: <a href="https://github.com/ildargiv">Ildar Gaisin</a> ·
+     Source: <a href="https://github.com/ildargiv/ai-flight-log-v100-16gb">GitHub repo</a> ·
+     License: <a href="https://github.com/ildargiv/ai-flight-log-v100-16gb/blob/main/LICENSE">MIT</a> ·
+     Raw data: <a href="https://github.com/ildargiv/ai-flight-log-v100-16gb/tree/main/results">results</a> · <a href="https://github.com/ildargiv/ai-flight-log-v100-16gb/tree/main/logs">logs</a> · <a href="https://github.com/ildargiv/ai-flight-log-v100-16gb/tree/main/configs">configs</a> ·
+     <a href="../data/feed.jsonl">feed.jsonl</a></p>
+  <p>English-only · measured numbers preserved · append-only · <strong>last updated 2026-12-02</strong> · last journal entry 2026-11-29 (No. 010) ·
+     <a href="../seo.html">SEO/GEO</a> · <a href="../llms.txt">llms.txt</a> · <a href="../sitemap.xml">sitemap</a></p>
+</footer>
+</body>
+</html>

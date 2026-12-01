@@ -1,0 +1,106 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>No. 003 · 2026-11-18 · engine 0.1.59 → 0.1.60-cuda12 · Strata update: +1.4% cache slots</title>
+<meta name="description" content="No. 003 · 2026-11-18 · engine 0.1.59 → 0.1.60-cuda12 · Strata update: +1.4% cache slots Conditions: V100-SXM2-16GB, driver 580.178.04, PCIe 3.0 x16, ECC 0.…">
+<meta name="keywords" content="Tesla V100 SXM2 16GB, NVIDIA V100 16GB, Volta sm_70, LLM inference, Qwen3.8-Flash-Next, IQ3_S, MoE expert cache, Strata engine, Lapilli, Basalt, llama.cpp sm_70, V100 16GB benchmark, KV cache int8, kv-resident, DFlash2, 262144 context, needle-in-a-haystack, long context, append-only flight log, GPU benchmark, V100 driver 580.178.04, CUDA 12.9, HBM2, sm_70">
+<meta name="author" content="Ildar Gaisin">
+<meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1">
+<meta name="theme-color" content="#0b3d91">
+<meta name="color-scheme" content="light dark">
+<meta name="generator" content="build_site.py">
+<link rel="canonical" href="https://ildargiv.github.io/ai-flight-log-v100-16gb/journal/003.html">
+<link rel="stylesheet" href="../assets/style.css">
+<link rel="alternate" type="application/feed+json" title="Flight-log JSONL feed" href="../data/feed.jsonl">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="AI Flight Log V100 16GB">
+<meta property="og:title" content="No. 003 · 2026-11-18 · engine 0.1.59 → 0.1.60-cuda12 · Strata update: +1.4% cache slots">
+<meta property="og:description" content="No. 003 · 2026-11-18 · engine 0.1.59 → 0.1.60-cuda12 · Strata update: +1.4% cache slots Conditions: V100-SXM2-16GB, driver 580.178.04, PCIe 3.0 x16, ECC 0.…">
+<meta property="og:url" content="https://ildargiv.github.io/ai-flight-log-v100-16gb/journal/003.html">
+<meta property="og:locale" content="en_US">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="No. 003 · 2026-11-18 · engine 0.1.59 → 0.1.60-cuda12 · Strata update: +1.4% cache slots">
+<meta name="twitter:description" content="No. 003 · 2026-11-18 · engine 0.1.59 → 0.1.60-cuda12 · Strata update: +1.4% cache slots Conditions: V100-SXM2-16GB, driver 580.178.04, PCIe 3.0 x16, ECC 0.…">
+
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "Article", "headline": "No. 003 · 2026-11-18 · engine 0.1.59 → 0.1.60-cuda12 · Strata update: +1.4% cache slots", "name": "No. 003 · 2026-11-18 · engine 0.1.59 → 0.1.60-cuda12 · Strata update: +1.4% cache slots", "datePublished": "2026-11-18", "dateModified": "2026-11-18", "inLanguage": "en", "author": {"@id": "https://ildargiv.github.io/ai-flight-log-v100-16gb/#org"}, "publisher": {"@id": "https://ildargiv.github.io/ai-flight-log-v100-16gb/#org"}, "isPartOf": {"@id": "https://ildargiv.github.io/ai-flight-log-v100-16gb/#dataset"}, "license": "https://github.com/ildargiv/ai-flight-log-v100-16gb/blob/main/LICENSE", "url": "https://ildargiv.github.io/ai-flight-log-v100-16gb/journal/003.html", "isBasedOn": "https://github.com/ildargiv/ai-flight-log-v100-16gb/blob/main/journal/entries/003.md", "keywords": ["Tesla V100 SXM2 16GB", "NVIDIA V100 16GB", "Volta sm_70", "LLM inference", "Qwen3.8-Flash-Next", "IQ3_S", "MoE expert cache", "Strata engine", "Lapilli", "Basalt", "llama.cpp sm_70", "V100 16GB benchmark", "KV cache int8", "kv-resident", "DFlash2", "262144 context", "needle-in-a-haystack", "long context", "append-only flight log", "GPU benchmark", "V100 driver 580.178.04", "CUDA 12.9", "HBM2", "sm_70"], "articleSection": "Flight log"}</script><script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Home", "item": "https://ildargiv.github.io/ai-flight-log-v100-16gb/"}, {"@type": "ListItem", "position": 2, "name": "Journal", "item": "https://ildargiv.github.io/ai-flight-log-v100-16gb/journal/index.html"}, {"@type": "ListItem", "position": 3, "name": "No. 003", "item": "https://ildargiv.github.io/ai-flight-log-v100-16gb/journal/003.html"}]}</script>
+</head>
+<body class="">
+<a class="skip" href="#main">Skip to content</a>
+<header class="site-header">
+  <a class="brand" href="../index.html">AI Flight Log V100 16GB</a>
+  <nav aria-label="Primary">
+    <a href="../index.html" >Home</a>
+    <a href="../journal/index.html" aria-current="page">Journal</a>
+    <a href="../rules.html" >Rules</a>
+    <a href="../glossary.html" >Glossary</a>
+    <a href="../faq.html" >FAQ</a>
+    <a href="https://github.com/ildargiv/ai-flight-log-v100-16gb">GitHub</a>
+    <a href="../data/feed.jsonl">JSONL feed</a>
+  </nav>
+</header>
+<main id="main">
+<h2 id="no-003-2026-11-18-engine-0159-0160-cuda12-strata-update-14-cache-slots">No. 003 · 2026-11-18 · engine 0.1.59 → 0.1.60-cuda12 · Strata update: +1.4% cache slots</h2>
+<p><strong>Conditions:</strong> V100-SXM2-16GB, driver 580.178.04, PCIe 3.0 x16, ECC 0. Model stopped during the update.</p>
+<p><strong>Config after update:</strong> <code>strata 0.2.15 (build 0.1.61)</code>, engine 0.1.60 linux-x86_64-cuda-cuda12 (build <code>09b603886925+cuda12.9</code>, <code>sm_60/61/70/75/80/86/89</code>), same run-config (IQ3_S, 262,144, kv int8, vision cpu, DFlash2, <code>STRATA_ROUTE_PRIOR=1.5</code>).</p>
+<h3 id="what-worked">What worked</h3>
+<ul>
+<li>Signed feed (sequence 127, stable, key <code>5d1bc23abbeffd0d</code>, 2026-11-16): <code>strata update --yes</code> downloaded engine 0.1.60 (875 MB) and Control 0.1.61 (97.5 MB), unpacked, verified signature/sha256, <strong>test-started</strong> the engine (<code>started, answered one token, stopped</code>, ~72 s load) and switched. Previous engine kept for rollback.</li>
+<li>After restart on 0.1.60 the expert cache grew: <strong>4,435 → 4,497 slots</strong> (8.46 → <strong>8.58 GiB</strong>, +62 slots, +1.4%), pre-fill 0.7 s, R4 hit path ON, 6 checkpoints at 262K. <code>/v1/models</code> confirms <code>n_ctx=262144</code>.</li>
+<li>Space freed: removed engine 0.1.56 (cuda13, not for <code>sm_70</code>) and 0.1.57 — ~2.7 GB total (<code>df</code>: 100 → 102 GB free). 0.1.59 left as rollback; <code>engine-dsv41</code> (DeepSeek) untouched.</li>
+</ul>
+<h3 id="what-failed-class-config">What failed  (class: config)</h3>
+<ul>
+<li><strong>Tune preset ≠ launch preset.</strong> <code>strata presets list</code> shows <code>iq3_s-262k-v100 (+0% exact)</code>, but <code>strata launch --preset iq3_s-262k-v100</code> returned <code>There is no saved preset called 'iq3_s-262k-v100'</code>. Re-launch required explicit flags (<code>--model-path ... --model IQ3_S --context 262144 --vision cpu --access lan --no-api-key</code> + <code>STRATA_ROUTE_PRIOR=1.5</code>).</li>
+<li><strong>How to recognize it:</strong> the tune preset is visible in <code>strata presets list</code>, but <code>strata launch --preset</code> does not find it.</li>
+<li><strong>What to do instead:</strong> after tuning, save a <strong>launch</strong> preset (<code>--save-preset NAME</code>) or keep a verified command / choices file (<code>iq3_s-256k.choices.json</code>; this repo ships <code>configs/strata-iq3_s-262k.choices.json</code>).</li>
+</ul>
+<h3 id="numbers-class-engine">Numbers (class engine)</h3>
+<table>
+<thead>
+<tr>
+<th>parameter</th>
+<th style="text-align: right;">0.1.59</th>
+<th style="text-align: right;">0.1.60</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>expert cache</td>
+<td style="text-align: right;">4,435 slots / 8.46 GiB</td>
+<td style="text-align: right;"><strong>4,497 slots / 8.58 GiB</strong> (+1.4%)</td>
+</tr>
+<tr>
+<td>profile pre-fill</td>
+<td style="text-align: right;">—</td>
+<td style="text-align: right;">0.7 s, 4,497/4,497</td>
+</tr>
+<tr>
+<td>context</td>
+<td style="text-align: right;">262,144</td>
+<td style="text-align: right;">262,144</td>
+</tr>
+<tr>
+<td>update test-start</td>
+<td style="text-align: right;">—</td>
+<td style="text-align: right;">ok, 1 token, 72 s load</td>
+</tr>
+</tbody>
+</table>
+<h3 id="conclusion">Conclusion</h3>
+<p>The update is safe (signed feed, test-start, rollback kept) and gives a free +1.4% cache capacity — noticeable on 16 GB. UX caveat: two different notions of "preset" (tune vs launch) are easy to confuse on restart.</p>
+<p>Links: <code>logs/strata-update-0.1.60.txt</code>, <code>configs/strata-iq3_s-262k.json</code>.</p>
+</main>
+<footer class="site-footer">
+  <p><strong>AI Flight Log V100 16GB</strong> · Append-only, measurement-first LLM-inference flight log: Qwen3.8-Flash-Next IQ3_S (78 GB MoE) on a 16 GB NVIDIA Tesla V100 (Volta sm_70), Strata engine. 16 GB does not cost throughput; it costs expert-cache size.</p>
+  <p>Author: <a href="https://github.com/ildargiv">Ildar Gaisin</a> ·
+     Source: <a href="https://github.com/ildargiv/ai-flight-log-v100-16gb">GitHub repo</a> ·
+     License: <a href="https://github.com/ildargiv/ai-flight-log-v100-16gb/blob/main/LICENSE">MIT</a> ·
+     Raw data: <a href="https://github.com/ildargiv/ai-flight-log-v100-16gb/tree/main/results">results</a> · <a href="https://github.com/ildargiv/ai-flight-log-v100-16gb/tree/main/logs">logs</a> · <a href="https://github.com/ildargiv/ai-flight-log-v100-16gb/tree/main/configs">configs</a> ·
+     <a href="../data/feed.jsonl">feed.jsonl</a></p>
+  <p>English-only · measured numbers preserved · append-only · <strong>last updated 2026-12-02</strong> · last journal entry 2026-11-29 (No. 010) ·
+     <a href="../seo.html">SEO/GEO</a> · <a href="../llms.txt">llms.txt</a> · <a href="../sitemap.xml">sitemap</a></p>
+</footer>
+</body>
+</html>

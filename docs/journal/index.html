@@ -1,0 +1,147 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Flight-log journal — all entries (English)</title>
+<meta name="description" content="Index of 10 append-only dated entries on Tesla V100 16GB LLM inference; kind/class; machine feed.jsonl; raw results.">
+<meta name="keywords" content="Tesla V100 SXM2 16GB, NVIDIA V100 16GB, Volta sm_70, LLM inference, Qwen3.8-Flash-Next, IQ3_S, MoE expert cache, Strata engine, Lapilli, Basalt, llama.cpp sm_70, V100 16GB benchmark, KV cache int8, kv-resident, DFlash2, 262144 context, needle-in-a-haystack, long context, append-only flight log, GPU benchmark, V100 driver 580.178.04, CUDA 12.9, HBM2, sm_70">
+<meta name="author" content="Ildar Gaisin">
+<meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1">
+<meta name="theme-color" content="#0b3d91">
+<meta name="color-scheme" content="light dark">
+<meta name="generator" content="build_site.py">
+<link rel="canonical" href="https://ildargiv.github.io/ai-flight-log-v100-16gb/journal/index.html">
+<link rel="stylesheet" href="../assets/style.css">
+<link rel="alternate" type="application/feed+json" title="Flight-log JSONL feed" href="../data/feed.jsonl">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="AI Flight Log V100 16GB">
+<meta property="og:title" content="Flight-log journal — all entries (English)">
+<meta property="og:description" content="Index of 10 append-only dated entries on Tesla V100 16GB LLM inference; kind/class; machine feed.jsonl; raw results.">
+<meta property="og:url" content="https://ildargiv.github.io/ai-flight-log-v100-16gb/journal/index.html">
+<meta property="og:locale" content="en_US">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="Flight-log journal — all entries (English)">
+<meta name="twitter:description" content="Index of 10 append-only dated entries on Tesla V100 16GB LLM inference; kind/class; machine feed.jsonl; raw results.">
+
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Home", "item": "https://ildargiv.github.io/ai-flight-log-v100-16gb/"}, {"@type": "ListItem", "position": 2, "name": "Journal", "item": "https://ildargiv.github.io/ai-flight-log-v100-16gb/journal/index.html"}]}</script>
+</head>
+<body class="">
+<a class="skip" href="#main">Skip to content</a>
+<header class="site-header">
+  <a class="brand" href="../index.html">AI Flight Log V100 16GB</a>
+  <nav aria-label="Primary">
+    <a href="../index.html" >Home</a>
+    <a href="../journal/index.html" aria-current="page">Journal</a>
+    <a href="../rules.html" >Rules</a>
+    <a href="../glossary.html" >Glossary</a>
+    <a href="../faq.html" >FAQ</a>
+    <a href="https://github.com/ildargiv/ai-flight-log-v100-16gb">GitHub</a>
+    <a href="../data/feed.jsonl">JSONL feed</a>
+  </nav>
+</header>
+<main id="main">
+<h1 id="flight-log">Flight log</h1>
+<p>Index of dated entries. <strong>Language policy:</strong> English-only (US); entries, rules, template, and this
+index are English; quoted engine output is verbatim; raw <code>logs/</code> may contain original-language
+fragments preserved as evidence. <strong>Append-only</strong> — corrections are new <code>correction</code> entries, see
+<a href="../rules.html"><code>../RULES.md</code></a>. Anchor line: see <a href="../index.html#anchor-configuration"><code>../README.md</code></a>.</p>
+<p><strong>Machine feed:</strong> <a href="../data/feed.jsonl"><code>feed.jsonl</code></a> (schema in <code>RULES.md</code> #7). <strong>Raw runs:</strong>
+<a href="https://github.com/ildargiv/ai-flight-log-v100-16gb/blob/main/results"><code>../results/</code></a>. <strong>Terminology:</strong> <a href="../glossary.html"><code>../GLOSSARY.md</code></a>.</p>
+<table>
+<thead>
+<tr>
+<th>No.</th>
+<th>Date</th>
+<th>Engine</th>
+<th>Kind / class</th>
+<th>Summary (EN)</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><a href="001.html">001</a></td>
+<td>2026-11-18</td>
+<td>0.1.59-cuda12</td>
+<td>success / hardware</td>
+<td>16 GB card in 32 GB chassis: PCIe 3.0 x16 confirmed, ECC 0 errors, 300 W, driver 580.178.04; first launch at 262,144 context with 4,435-slot / 8.46 GiB expert cache.</td>
+</tr>
+<tr>
+<td><a href="002.html">002</a></td>
+<td>2026-11-18</td>
+<td>0.1.59-cuda12</td>
+<td>neutral / tuning</td>
+<td>Quick auto-tune: "current settings already fastest" — nothing changed; preset <code>iq3_s-262k-v100</code> saved (+0% exact); prefill ~1.4–1.6K tok/s @ 95,891 t; hit 97.7–99.1%.</td>
+</tr>
+<tr>
+<td><a href="003.html">003</a></td>
+<td>2026-11-18</td>
+<td>0.1.59 → 0.1.60</td>
+<td>mixed / engine + config</td>
+<td>Update to engine 0.1.60 + control 0.1.61 passed test-start; expert cache 4,435 → 4,497 slots (+1.4%); old engines removed; tune preset ≠ launch preset.</td>
+</tr>
+<tr>
+<td><a href="004.html">004</a></td>
+<td>2026-11-18</td>
+<td>0.1.60-cuda12</td>
+<td>mixed / bench + harness</td>
+<td>Needle 250k/260k × 10/50/90: 6/6 FOUND; anchor (250k, 10%, 0 reused) 200,852 t @ 1,086 tok/s, hit 94–99% @ 4,497 slots; 260k/10% arm had 16,738 reused tokens.</td>
+</tr>
+<tr>
+<td><a href="005.html">005</a></td>
+<td>2026-11-18</td>
+<td>0.1.60 vs llama-dspine@d493f84</td>
+<td>mixed / bench + harness</td>
+<td>Client A/B on identical prompts: Strata 410/870/1,213 prefill, 91/89/95 decode; llama-dspine A untuned (<code>n-cpu-moe 48</code>, <code>moe-cache-mib 6000</code>, q8_0 KV) 113/142/137 and 19/19/19 — ~5–9× behind; sweep needed.</td>
+</tr>
+<tr>
+<td><a href="006.html">006</a></td>
+<td>2026-11-21</td>
+<td>Lapilli 0.4.0 sm_70 (Basalt fork)</td>
+<td>mixed / bench + engine + config, non-anchor</td>
+<td>Non-anchor client A/B n=4 on UD-IQ3_XXS basalt: base 507/1025/1167 prefill, 57.8/75.4/68.0 decode; k8v4 best decode 67.75/76.5/74.15 (KV-quality tradeoff); hit 61–74% vs Strata 97.7–99.1%; <code>sm_70</code> kernel fallbacks; fork published.</td>
+</tr>
+<tr>
+<td><a href="007.html">007</a></td>
+<td>2026-11-22</td>
+<td>Lapilli 0.4.0 sm_70</td>
+<td>mixed / bench + engine + config + ops, non-anchor</td>
+<td>OOM root cause (auto cache 9.25–9.58 GiB); stable <code>--kv-resident 32768 --vram-reserve-mib 700</code>; F n=4 stable 497/1033/1174 prefill, 67.8/76.0/70.4 decode, no restarts; G adapt no gain; k8v4 incompatible with kv-resident; model removed. <em>(Corrected by 010; original had encoding damage.)</em></td>
+</tr>
+<tr>
+<td><a href="008.html">008</a></td>
+<td>2026-11-23</td>
+<td>Unsloth llama.cpp PR #390 sm_70</td>
+<td>mixed / probe + bench + engine + config, non-anchor</td>
+<td>Inkling-2-Mini UD-IQ3_XXS on V100 16GB: 90.0/35.8 pp/tg @ c=2048 f16; max verified real-workload ctx 229,376 @ q4_0 KV <code>ub32</code> (88.6/34.2), n=4; <code>ninfer</code> converter blocked; mainline lacks <code>inkling2</code>.</td>
+</tr>
+<tr>
+<td><a href="009.html">009</a></td>
+<td>2026-11-28</td>
+<td>FBR v100-unlock v0.1.2 + ComfyUI 0.45.0</td>
+<td>mixed / hardware + bench + harness + config, non-anchor</td>
+<td>HBM OC 877.5→1053 MHz: +5.52% Strata decode (n=8 pairs, client) but two uncorrectable ECC events (4×200 concurrency; Qwen Image 2.1 2048²); aggregate ECC 1→2; restored. Stock Qwen Image 2.1 2048² best 503.4 s <code>--lowvram</code>.</td>
+</tr>
+<tr>
+<td><a href="010.html">010</a></td>
+<td>2026-11-29</td>
+<td>Lapilli 0.4.0 sm_70 (<code>@ca6a56b8</code>)</td>
+<td>correction / harness + operator, non-anchor</td>
+<td>Correction to 007: encoding/format restored (no numbers changed); all figures re-verified against raw in fork <code>ildargiv/lapilli-v100</code> <code>results/v100-16gb-linux/</code>; reconstruction of unrecoverable original text; append-only.</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Headline:</strong> <strong>16 GB does not cost throughput, it costs cache.</strong> See <a href="../index.html#headline-result"><code>../README.md</code></a>.</p>
+</main>
+<footer class="site-footer">
+  <p><strong>AI Flight Log V100 16GB</strong> · Append-only, measurement-first LLM-inference flight log: Qwen3.8-Flash-Next IQ3_S (78 GB MoE) on a 16 GB NVIDIA Tesla V100 (Volta sm_70), Strata engine. 16 GB does not cost throughput; it costs expert-cache size.</p>
+  <p>Author: <a href="https://github.com/ildargiv">Ildar Gaisin</a> ·
+     Source: <a href="https://github.com/ildargiv/ai-flight-log-v100-16gb">GitHub repo</a> ·
+     License: <a href="https://github.com/ildargiv/ai-flight-log-v100-16gb/blob/main/LICENSE">MIT</a> ·
+     Raw data: <a href="https://github.com/ildargiv/ai-flight-log-v100-16gb/tree/main/results">results</a> · <a href="https://github.com/ildargiv/ai-flight-log-v100-16gb/tree/main/logs">logs</a> · <a href="https://github.com/ildargiv/ai-flight-log-v100-16gb/tree/main/configs">configs</a> ·
+     <a href="../data/feed.jsonl">feed.jsonl</a></p>
+  <p>English-only · measured numbers preserved · append-only · <strong>last updated 2026-12-02</strong> · last journal entry 2026-11-29 (No. 010) ·
+     <a href="../seo.html">SEO/GEO</a> · <a href="../llms.txt">llms.txt</a> · <a href="../sitemap.xml">sitemap</a></p>
+</footer>
+</body>
+</html>

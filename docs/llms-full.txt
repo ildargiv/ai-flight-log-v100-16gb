@@ -1,0 +1,1304 @@
+# AI Flight Log — Tesla V100 SXM2 16 GB (Volta, sm_70)
+
+> Append-only, measurement-first LLM-inference flight log: Qwen3.8-Flash-Next IQ3_S (78 GB MoE) on a 16 GB NVIDIA Tesla V100 (Volta sm_70), Strata engine. 16 GB does not cost throughput; it costs expert-cache size.
+
+## Key facts
+- GPU: NVIDIA Tesla V100-SXM2-16GB, GV100, 16,384 MiB HBM2, PCIe 3.0 x16, ECC on, 300 W, compute-only, `sm_70`.
+- Driver: NVIDIA R580 580.178.04 (last Volta branch; not `-open`; not CUDA 13). CUDA 12.9. OS Ubuntu 22.04.5.
+- CPU/RAM: AMD Ryzen 5 5600G; 96 GiB (90.3 GiB meminfo); entry 009 records 74 GiB unverified. Samsung 980 500GB NVMe.
+- Model: Qwen3.8-Flash-Next GSQ-RCO IQ3_S, GGUF `qwen4exp`, pack `iq3_s`, 78 GB / 2 shards (54.8+28.8), MoE 512 experts/10 active, expert FFN 640, shared FFN 640, hidden 2560, 24 heads/2 KV, native context 262,144. API `qwen3.8-flash-next-iq3_s`.
+- Engine (anchor): Strata app 0.2.15, control 0.1.61, engine 0.1.60 `linux-x86_64-cuda-cuda12` (`09b603886925+cuda12.9`, `sm_60/61/70/75/80/86/89`, min driver 575.51); `--kv int8 --kv-resident 32768`, `--expert-cache auto`, DFlash2 `--spec 6 --draft-conf 0.7`, `STRATA_ROUTE_PRIOR=1.5`. Non-anchor: Lapilli 0.4.0 sm_70 (Basalt), llama.cpp Unsloth PR #390, llama-dspine, FBR v100-unlock, ComfyUI.
+- Headline: 16 GB does not cost throughput, it costs expert-cache size. Strata 0.1.60 expert cache 4,497 slots / 8.58 GiB (4,435/8.46 on 0.1.59); 32 GB sibling ~15,289 (~3.4x); hit ~94-99%; needle 6/6 at ~201k-207k; context 262,144.
+- Anchor line: V100 SXM2-16GB + Qwen3.8-Flash-Next IQ3_S + 262,144 + `--kv int8` + engine defaults + `STRATA_ROUTE_PRIOR=1.5`, `strata bench run standard-v1`.
+- Number classes: `engine` vs `client`; never mixed; client prefill < engine; n=4 min; `within noise` <3 tok/s; `not measured`; `non-anchor`.
+- Flight log: append-only; failure first-class; correction = new entry; raw `results/`+`logs/`+`configs/`; no publish without raw; English.
+- Feed: `journal/feed.jsonl` (`id,date,kind,class,anchor,hardware,engine,summary,numbers,links`).
+- HBM OC (entry 009): NOT recommended; 877.5->1053 MHz +5.5% decode but 2 uncorrectable ECC; stock. Qwen Image 2.1 2048^2 best 503.4 s `--lowvram`.
+- License MIT; author Ildar Gaisin (ildargiv); repo https://github.com/ildargiv/ai-flight-log-v100-16gb
+
+## Pages
+- [Home](https://ildargiv.github.io/ai-flight-log-v100-16gb/index.html): overview, key findings, anchor, results index.
+- [Journal](https://ildargiv.github.io/ai-flight-log-v100-16gb/journal/index.html): 10 append-only entries (001-010).
+- [Rules](https://ildargiv.github.io/ai-flight-log-v100-16gb/rules.html): append-only, failure classes, noise, anchor, schema.
+- [Template](https://ildargiv.github.io/ai-flight-log-v100-16gb/template.html): entry format.
+- [Glossary](https://ildargiv.github.io/ai-flight-log-v100-16gb/glossary.html): terminology / common data.
+- [FAQ](https://ildargiv.github.io/ai-flight-log-v100-16gb/faq.html): common questions.
+- [SEO & GEO](https://ildargiv.github.io/ai-flight-log-v100-16gb/seo.html): optimization notes.
+- [Machine feed](https://ildargiv.github.io/ai-flight-log-v100-16gb/data/feed.jsonl): JSONL.
+- [Raw repo](https://github.com/ildargiv/ai-flight-log-v100-16gb): results, logs, configs, tools.
+
+## Optional
+- [llms-full.txt](https://ildargiv.github.io/ai-flight-log-v100-16gb/llms-full.txt): full concatenated text.
+- [sitemap.xml](https://ildargiv.github.io/ai-flight-log-v100-16gb/sitemap.xml).
+- [sibling 32GB repo](https://github.com/ildargiv/ai-flight-log-v100).
+- [Lapilli fork](https://github.com/ildargiv/lapilli-v100).
+
+
+---
+
+
+
+===== README.md =====
+
+# AI Flight Log — Tesla V100 SXM2 16 GB (Volta, sm_70): Qwen3.8-Flash-Next IQ3_S on Strata
+
+> **An open, append-only flight log of LLM inference on a 16 GB NVIDIA Tesla V100.**
+> Dated, measurement-first benchmarks of **Qwen3.8-Flash-Next IQ3_S** — a 78 GB Mixture-of-Experts
+> model with 512 experts / 10 active per token that does **not** fit in 16 GB of VRAM — running on
+> the **Strata** inference engine. Every number links to raw evidence. Failures are first-class
+> entries. MIT licensed.
+
+**Short answer:** a 16 GB Tesla V100 SXM2 (Volta, `sm_70`) runs Qwen3.8-Flash-Next IQ3_S at full
+262,144-token context with no throughput penalty versus the 32 GB card — **16 GB does not cost
+speed, it costs expert-cache size.** On Strata 0.1.60 the expert cache holds **4,497 slots / 8.58
+GiB** (vs ~15,289 slots on a 32 GB card, ~3.4×); prefill and decode land in the same corridor.
+Long-context recall is intact: needle test **6/6** at ~201k–207k tokens, expert hit rate **94–99%**.
+
+- **What:** flight log, not a one-shot benchmark — dated entries, append-only, raw results + logs + configs.
+- **Anchor line (comparable over time):** one Tesla V100 SXM2-16GB · Qwen3.8-Flash-Next IQ3_S · 262,144 context · `--kv int8` · engine defaults · `STRATA_ROUTE_PRIOR=1.5`.
+- **Rules:** [`RULES.md`](RULES.md) · **Entry template:** [`TEMPLATE.md`](TEMPLATE.md) · **Terminology:** [`GLOSSARY.md`](GLOSSARY.md) · **FAQ:** [`FAQ.md`](FAQ.md)
+- **Index + machine-readable feed:** [`journal/README.md`](journal/README.md) · [`journal/feed.jsonl`](journal/feed.jsonl)
+- **Maintainer:** [ildargiv](https://github.com/ildargiv) (Ildar Gaisin) · **License:** [MIT](LICENSE)
+- **Language:** English (US). Numbers are standardized; units are explicit. Original-language fragments in raw `logs/` are preserved verbatim as evidence.
+
+**Last updated:** 2026-12-02 · **Last journal entry:** [010](journal/entries/010.md) (2026-11-29) · **Started:** 2026-11-18 · **Entries:** 10
+
+---
+
+## Table of contents
+
+- [What this is](#what-this-is)
+- [TL;DR — key findings](#tldr--key-findings)
+- [Hardware and software](#hardware-and-software)
+- [Model and configuration](#model-and-configuration)
+- [Method](#method)
+- [Anchor configuration](#anchor-configuration)
+- [Results index](#results-index)
+- [Headline result](#headline-result)
+- [Fleet lineage](#fleet-lineage)
+- [Repository layout](#repository-layout)
+- [Frequently asked questions](#frequently-asked-questions)
+- [Contributing / adding an entry](#contributing--adding-an-entry)
+- [Machine-readable data](#machine-readable-data)
+- [Citation](#citation)
+- [License](#license)
+
+---
+
+## What this is
+
+`ai-flight-log-v100-16gb` is a **measurement-first engineering journal** for running a large
+**Mixture-of-Experts (MoE)** language model on a **single 16 GB consumer-class data-center GPU**
+(the NVIDIA Tesla V100 SXM2 16 GB, Volta architecture, compute capability `sm_70`).
+
+Most LLM inference guides assume the model fits in VRAM. Here it deliberately does not: a 78 GB
+model is streamed from system RAM with a VRAM **expert cache**, and the interesting question is
+*what changes when the card has half the VRAM and the model still does not fit?*
+
+This repo answers that with a **flight log**: dated, append-only entries; a fixed anchor line for
+comparability; two clearly separated classes of numbers; raw artifacts; and a machine-readable feed.
+A **failed measurement is a first-class entry** with the same rank as a passing one.
+
+It is **not** a marketing benchmark, a leaderboard, or a one-shot test. It is a running record of
+what was tried, what worked, what failed, why, and how to reproduce it.
+
+---
+
+## TL;DR — key findings
+
+1. **16 GB does not cost throughput; it costs cache.** On the anchor line, prefill and decode on a
+   16 GB V100 sit in the same corridor as the 32 GB card (same HBM2 bandwidth); the expert cache is
+   simply smaller (4,497 vs ~15,289 slots, ~3.4×). ([004](journal/entries/004.md), [sibling repo](https://github.com/ildargiv/ai-flight-log-v100)).
+2. **A 78 GB model runs on 16 GB VRAM.** Qwen3.8-Flash-Next IQ3_S (78 GB, 2 shards, GGUF arch
+   `qwen4exp`) streams from RAM; 16 GB VRAM is spent on expert cache + KV + attention weights +
+   drafter. Full 262,144-token context works.
+3. **Long context holds.** Needle test at 250k/260k tokens × 10/50/90% depth: **6/6 found**;
+   expert hit rate **94–99%** at 4,497 slots. ([004](journal/entries/004.md)).
+4. **Auto-tune finds nothing on 16 GB.** Strata quick auto-tune: *"your current settings are
+   already the fastest"*; preset `iq3_s-262k-v100` saved. Room to tune is squeezed by cache size.
+   ([002](journal/entries/002.md)).
+5. **Engine updates are safe and small.** Strata 0.1.59 → 0.1.60 + control 0.1.61 via signed feed
+   with test-start: expert cache **+1.4%** (4,435 → 4,497 slots), ~120 MiB less overhead.
+   ([003](journal/entries/003.md)).
+6. **Second engine line works on 16 GB.** Lapilli 0.4.0 `sm_70` (Basalt fork) runs the model;
+   16 GB OOM root cause found and fixed with `--kv-resident 32768 --vram-reserve-mib 700`;
+   cache 4,602 slots / 8.82 GiB; decode hit rate ~59–74% (vs Strata 97.7–99.1%). ([006](journal/entries/006.md), [007](journal/entries/007.md), [010](journal/entries/010.md)).
+7. **A lighter second model fits.** Inkling-2-Mini UD-IQ3_XXS (~10.9 GiB) on Unsloth llama.cpp
+   `sm_70` (PR #390): ~90 pp / ~35.8 tg t/s; max verified real-workload context **229,376** with
+   q4_0 KV + `-ub 32`. ([008](journal/entries/008.md)).
+8. **HBM overclocking is unsafe here.** FBR `v100-unlock` 877.5 → 1053 MHz gives +5.5% decode but
+   caused **two uncorrectable ECC events**; restored to stock. **Not recommended.** ([009](journal/entries/009.md)).
+9. **Two kinds of numbers are never mixed.** `engine` (engine's own timings) vs `client` (TTFT +
+   tok/s measured over HTTP at the client). (see [Method](#method)).
+
+---
+
+## Hardware and software
+
+| Component | Detail (as recorded) |
+| --- | --- |
+| **GPU** | NVIDIA **Tesla V100-SXM2-16GB**, GV100, **16,384 MiB** HBM2, SXM2→PCIe adapter. Compute capability **`sm_70`** (Volta). |
+| **PCIe link** | **PCIe 3.0 x16** (`gen 3 / 16 lanes`, current = max, no downgrade). |
+| **ECC** | Enabled, **0 errors** on the anchor line. (Entry 009's overclock test produced 2 uncorrectable ECC events; stock restores clean.) |
+| **Power limit** | **300 W** (stock HBM 877.5 MHz). No video outputs (compute-only); desktop runs on the Ryzen iGPU. |
+| **CPU** | AMD Ryzen 5 5600G (6c/12t, Cezanne iGPU, AVX2, no AVX-512). |
+| **RAM** | 96 GiB nameplate (90.3 GiB by `meminfo`). Entries 001–008 record 96 GiB; **entry 009 records 74 GiB** (2026-11-28, *unverified hardware change*). |
+| **Storage** | Samsung 980 500 GB NVMe (~102 GiB free at time of writing; ~99 GiB free after cleanup). |
+| **OS** | Ubuntu 22.04.5, kernel 6.8.0-149-generic. |
+| **Driver** | NVIDIA **580.178.04**. R580 is the **last branch with Volta**; `-open` kernel module is Turing+ only. |
+| **CUDA** | 12.9 (engine `linux-x86_64-cuda-cuda12`; CUDA 13 builds are not for `sm_70`). |
+| **Engine — Strata** | app **0.2.15**, control **0.1.61**, engine **0.1.60 `linux-x86_64-cuda-cuda12`** (build `09b603886925+cuda12.9`, `sm_60/61/70/75/80/86/89`, min driver 575.51), signed feed seq 127 stable. Previous engine **0.1.59** kept for rollback. |
+| **Engine — Lapilli** | Lapilli **0.4.0 `sm_70`** (Basalt fork, [`ildargiv/lapilli-v100`](https://github.com/ildargiv/lapilli-v100)), `sm_70` build. Non-anchor. |
+| **Engine — llama.cpp** | Unsloth fork, PR **#390** (`mtp-fixes`, `b1-8aa2f23`, CUDA `sm_70`) for `inkling2`. Non-anchor. |
+
+> **Volta notes.** V100 is Volta (`sm_70`), **not** Turing/HBM2e/Ampere. Use driver R580 (not
+> `-open`, not CUDA 13 engines). HBM2 bandwidth is identical to the 32 GB card; only capacity differs.
+
+---
+
+## Model and configuration
+
+| Field | Value |
+| --- | --- |
+| **Model** | Qwen3.8-Flash-Next GSQ-RCO **IQ3_S** |
+| **Format** | GGUF, arch **`qwen4exp`**, 2 shards (54.8 + 28.8 GB), **78 GB** on disk, pack `iq3_s` |
+| **Architecture** | 48 layers · **512 experts / 10 active** · expert FFN 640 · shared FFN 640 · hidden 2560 · 24 heads / 2 KV heads |
+| **Native context** | **262,144** tokens |
+| **Quantization** | IQ3_S (weights) · `--kv int8` (KV cache) · DFlash2 draft `qwen3.8-flash-next-dflash2.q4_0-selq4.pack` |
+| **KV** | `--kv int8 --kv-resident 32768` |
+| **Expert cache** | `--expert-cache auto` → **4,497 slots / 8.58 GiB** (Strata 0.1.60) · 4,435 / 8.46 GiB (0.1.59) |
+| **Speculative** | `--spec 6 --draft-conf 0.7` (anchor); `STRATA_ROUTE_PRIOR=1.5` |
+| **Model API name** | `qwen3.8-flash-next-iq3_s` |
+
+The whole model does **not** fit in 16 GB of VRAM — and does not need to. **78 GB in 16 GB means
+the expert cache is the product.** VRAM is allocated to expert cache, KV cache, attention weights,
+and the DFlash2 drafter; the rest of the model is streamed from system RAM. See
+[`configs/strata-iq3_s-262k.json`](configs/strata-iq3_s-262k.json) for a full launch config
+(original host paths `/home/linux1/...` retained as recorded; no secrets; see RULES #8).
+
+---
+
+## Method
+
+Two clearly labelled layers of numbers; **never mixed** (RULES #6):
+
+| Class | Source | Measures |
+| --- | --- | --- |
+| **`engine`** | `strata bench run`, protocol `standard-v1`; engine log line `prompt … = … reused + … read`; llama.cpp perf counters | Engine-internal timings. |
+| **`client`** | `tools/ab_bench.py` over HTTP, streaming, `temperature 0`, `include_usage` | **TTFT** + tok/s at the client; prefill includes TTFT + network/queue overhead, so **client prefill < engine prefill**. |
+
+**Comparability rules.** Anchor line is fixed. Decode without **n=4 repeats** on an idle server is
+an observation, not a conclusion. Differences **< 3 tok/s** are "within noise". Runs under agent
+traffic are tagged `under-traffic`. Comparisons with the 32 GB card link to the
+[sibling repo], never merged in one table. See [`RULES.md`](RULES.md).
+
+**Reproducibility.** Every entry cites raw `results/`, `logs/`, `configs/`. Nothing is published
+without raw data. No secrets are published; raw originals retain original host paths `/home/linux1/...`; measured numbers authoritative. Corrections are **new entries**,
+never silent edits (append-only).
+
+---
+
+## Anchor configuration
+
+The single comparable line, re-measured at every stable engine release (RULES #4):
+
+```
+GPU:      one NVIDIA Tesla V100 SXM2-16GB (Volta, sm_70), PCIe 3.0 x16, ECC on, 300 W
+Engine:   Strata 0.1.60 linux-x86_64-cuda-cuda12 (app 0.2.15, control 0.1.61)
+Model:    Qwen3.8-Flash-Next GSQ-RCO IQ3_S (GGUF qwen4exp, pack iq3_s, 78 GB)
+Context:  --max-context 262144
+KV:       --kv int8 --kv-resident 32768
+Experts:  --expert-cache auto          (→ 4,497 slots / 8.58 GiB)
+Spec:     DFlash2 draft, --spec 6 --draft-conf 0.7
+Env:      STRATA_ROUTE_PRIOR=1.5
+Protocol: strata bench run, standard-v1
+```
+
+Ready-made launch configs: [`configs/strata-iq3_s-262k.json`](configs/strata-iq3_s-262k.json),
+[`configs/strata-iq3_s-262k.choices.json`](configs/strata-iq3_s-262k.choices.json).
+
+---
+
+## Results index
+
+Anchor entries (class `engine`/`client` labelled inside; full detail in each entry):
+
+| Date | Entry | Engine | What |
+| --- | --- | --- | --- |
+| 2026-11-18 | [001](journal/entries/001.md) | 0.1.59-cuda12 | **Hardware bring-up.** Card in existing chassis: PCIe 3.0 x16 confirmed, ECC 0, 300 W, driver 580.178.04; first launch at 262,144 context, **4,435-slot / 8.46 GiB** expert cache. |
+| 2026-11-18 | [002](journal/entries/002.md) | 0.1.59-cuda12 | **Auto-tune (quick).** "Current settings already fastest," nothing changed; preset `iq3_s-262k-v100` saved; prefill ~1.4–1.6K tok/s @ 95,891 t; hit 97.7–99.1%. |
+| 2026-11-18 | [003](journal/entries/003.md) | 0.1.59 → 0.1.60 | **Engine update.** 0.1.59→0.1.60 + control 0.1.61, signed test-start; expert cache **4,435→4,497 (+1.4%)**; old engines removed; *tune preset ≠ launch preset*. |
+| 2026-11-18 | [004](journal/entries/004.md) | 0.1.60-cuda12 | **Needle long-context.** 250k/260k × 10/50/90: **6/6 FOUND**; anchor **1,086 tok/s @ 200,852 t**; hit **94–99%** @ 4,497 slots. |
+| 2026-11-18 | [005](journal/entries/005.md) | 0.1.60 vs llama-dspine | **A/B.** Strata vs untuned llama-dspine `sm_70`: **~5–9×** faster prefill/decode on identical prompts (client). |
+| 2026-11-21 | [006](journal/entries/006.md) | Lapilli 0.4.0 sm_70 | **Second engine.** Non-anchor A/B n=4 on UD-IQ3_XXS `.basalt`; k8v4 best decode (KV-quality tradeoff); hit 61–74% vs Strata 97.7–99.1%; fork published. |
+| 2026-11-22 | [007](journal/entries/007.md) | Lapilli 0.4.0 sm_70 | **16 GB OOM root cause** (auto cache ~9.25–9.58 GiB); stable `--kv-resident 32768 --vram-reserve-mib 700`; n=4 stable; k8v4 ⊥ kv-resident. |
+| 2026-11-23 | [008](journal/entries/008.md) | Unsloth llama.cpp PR #390 | **Inkling-2-Mini UD-IQ3_XXS** on `sm_70`; ~90/35.8 pp/tg @ c=2048 f16; max real-workload ctx **229,376** q4_0 KV `-ub 32`, n=4. |
+| 2026-11-28 | [009](journal/entries/009.md) | FBR v100-unlock v0.1.2 | **HBM overclock.** 877.5→1053 MHz: +5.5% decode but **2 uncorrectable ECC**; restored. Stock Qwen Image 2.1 2048² best 503.4 s `--lowvram`. |
+| 2026-11-29 | [010](journal/entries/010.md) | Lapilli 0.4.0 sm_70 | **Correction to 007.** Encoding/format restored, **no numbers changed**; figures re-verified against raw; append-only. |
+
+Machine-readable index: [`journal/feed.jsonl`](journal/feed.jsonl). Full human index:
+[`journal/README.md`](journal/README.md).
+
+---
+
+## Headline result
+
+**16 GB does not cost throughput, it costs cache.**
+
+- On the anchor line, prefill and decode sit in the **same corridor** as the 32 GB card (same HBM2
+  bandwidth); the expert cache is smaller.
+- **This host (16 GB):** **4,497 slots** on Strata 0.1.60 · 4,435 on 0.1.59 · **4,602** on Lapilli.
+- **32 GB sibling (controlled same-host A/B, same model + engine, sibling entry 019):** **15,289
+  slots** on 0.1.60 → **~3.4×** (4,447 vs 15,289 on that host). *Do not mix* with the uncontrolled
+  cross-model baseline 11,963 (32 GB, Strata 0.1.57, IQ3_XXS; ~2.7×) or with 4,435 (0.1.59 here).
+- On a ~201k-token needle ("full cache") recall is **6/6** and expert hit rate stays **94–99%**,
+  but a **diverse agent workload will stress the smaller cache first.**
+- Entries **006–010** add the second engine line **Lapilli / Basalt 0.4.0**, **Inkling-2-Mini**,
+  **HBM overclock** data, and a **correction** — all non-anchor.
+- A **fair Strata-vs-llama-dspine** comparison still needs a tuned `llama-dspine` sweep.
+
+---
+
+## Fleet lineage
+
+This is the **fourth card** in a measurement series by the same maintainer, same chassis, same
+driver branch, same engine:
+
+1. [rtx3060-strata-tuning](https://github.com/ildargiv/rtx3060-strata-tuning) — RTX 3060
+2. [cmp90hx-strata-tuning](https://github.com/ildargiv/cmp90hx-strata-tuning) — CMP 90HX
+3. [ai-flight-log-v100](https://github.com/ildargiv/ai-flight-log-v100) — **Tesla V100 32 GB** (sibling; 15,289-slot cache; ~3.4×)
+4. **ai-flight-log-v100-16gb** — **Tesla V100 16 GB** (this repo)
+
+**Sibling repo:** [`ai-flight-log-v100`](https://github.com/ildargiv/ai-flight-log-v100) covers
+the same chassis, driver branch, and engine on a 32 GB card. This repo exists to answer one
+question the 32 GB log cannot: *what changes when the card has half the VRAM and the model still
+does not fit?*
+
+**Forks / related:** [`ildargiv/lapilli-v100`](https://github.com/ildargiv/lapilli-v100)
+(Lapilli/Basalt fork with 16 GB results) · [FBR-RAM-Downloader](https://github.com/FBR-ROM/FBR-RAM-Downloader)
+(HBM overclock tool used in entry 009).
+
+---
+
+## Repository layout
+
+```
+README.md              This overview (English).
+RULES.md               Flight-log rules: append-only, failure classes, noise, anchor, schema.
+TEMPLATE.md            Canonical entry template.
+GLOSSARY.md            Terminology / common-data dictionary (English).
+FAQ.md                 Frequently asked questions.
+LICENSE                MIT.
+journal/
+  README.md            Human-readable index of all entries.
+  feed.jsonl           Machine-readable feed: one JSON object per entry.
+  entries/NNN.md       Dated entries (append-only), 001…010.
+configs/               Launch configs: Strata JSON + choices + llama-dspine A/B (original host paths retained; no secrets).
+logs/                  Raw engine log excerpts (raw). Original-language fragments preserved.
+results/               Raw run outputs (JSON), protocol + A/B + needle + HBM-OC + Inkling-2.
+tools/
+  ab_bench.py          Client-side A/B harness (class `client`).
+  ab_table.py          Summarize ab-*.json into a table.
+site/                  Quality static website (SEO + GEO optimized), generated; see site/README.md.
+tools/build_site.py    Static-site generator for site/.
+SEO.md                 SEO + GEO optimization notes.
+```
+
+---
+
+## Frequently asked questions
+
+**Can a 16 GB Tesla V100 run a 78 GB model?**
+Yes. Qwen3.8-Flash-Next IQ3_S (78 GB, MoE 512 experts / 10 active) runs on one V100-SXM2-16GB at
+262,144-token context. The model streams from system RAM; 16 GB VRAM holds expert cache + KV +
+attention + drafter. Needs ~96 GiB system RAM, PCIe 3.0 x16, driver R580, `sm_70`-capable engine.
+
+**Does 16 GB VRAM hurt speed vs 32 GB?**
+No throughput loss on the anchor line; you lose **expert-cache capacity** (4,497 vs ~15,289 slots,
+~3.4×). Prefill/decode match the 32 GB card; diverse agent workloads feel the smaller cache first.
+
+**Which driver / CUDA for Tesla V100 (Volta sm_70)?**
+NVIDIA R580 (**580.178.04**; last branch with Volta), **not** `-open`, **not** CUDA 13 engines.
+CUDA 12.9 engine builds work. PCIe 3.0 x16 is fine.
+
+**What model and quantization?**
+Qwen3.8-Flash-Next GSQ-RCO **IQ3_S** GGUF (arch `qwen4exp`, pack `iq3_s`, 78 GB / 2 shards), 262,144
+context, `--kv int8`, DFlash2 draft, `STRATA_ROUTE_PRIOR=1.5`.
+
+**What does "engine" vs "client" class mean?**
+`engine` = engine-internal timings; `client` = TTFT + tok/s over HTTP. Never mix; client prefill <
+engine prefill. Numbers without n=4 on an idle server are observations; <3 tok/s = within noise.
+
+**Is this a benchmark or a flight log?**
+A **flight log**: append-only dated entries, raw evidence, failures first-class, corrections are
+new entries, fixed anchor for comparability.
+
+**Is it safe to overclock HBM on V100 16 GB?**
+**No** (entry 009). FBR `v100-unlock` 877.5→1053 MHz gave +5.5% decode but **2 uncorrectable ECC**
+events; restored to stock 877.5 MHz. Treat uncorrected ECC as degraded hardware.
+
+**Can I add an entry?**
+Yes. Follow [`RULES.md`](RULES.md) + [`TEMPLATE.md`](TEMPLATE.md); **publish raw first**; append,
+never edit; corrections are new entries; add a `feed.jsonl` line. See [Contributing](#contributing--adding-an-entry).
+
+**License?** [MIT](LICENSE). **Maintainer?** [ildargiv](https://github.com/ildargiv).
+
+> Full list: [`FAQ.md`](FAQ.md).
+
+---
+
+## Contributing / adding an entry
+
+1. Read [`RULES.md`](RULES.md) and copy [`TEMPLATE.md`](TEMPLATE.md).
+2. **Capture raw first:** put run output in `results/`, raw log excerpts in `logs/`, configs in `configs/`. *No raw file → no entry.*
+3. Fill every field; **never invent data** — write `not measured`. A failed measurement is a full entry (include *how to recognize it* + *what to do instead* + a `class`).
+4. Keep the **anchor** clean; experimental branches are separate, non-anchor entries.
+5. **Append-only:** next number `NNN+1`; never renumber or rewrite history; corrections are new `correction` entries.
+6. Add one `journal/feed.jsonl` line matching the schema in `RULES.md`.
+7. English. Standardized numbers/units. See [`GLOSSARY.md`](GLOSSARY.md).
+
+---
+
+## Machine-readable data
+
+- [`journal/feed.jsonl`](journal/feed.jsonl) — one JSON object per entry (`id`, `date`, `kind`, `class`, `anchor`, `hardware`, `engine`, `summary`, `numbers`, `links`).
+- `results/*.json` — raw protocol output, A/B runs, needle, HBM-OC, Inkling-2 `bench.json`.
+- `results/inkling2-ud-iq3_xxs-llama-cpp-v100-16gb/bench.json`, `logs/…`, `configs/*.json`.
+- Site copy: `site/data/feed.jsonl`; generated `site/sitemap.xml`, `site/robots.txt`, `site/llms.txt`, `site/llms-full.txt`, JSON-LD in HTML. See [`SEO.md`](SEO.md).
+
+---
+
+## Citation
+
+```bibtex
+@misc{gaisin2026aiflightlogv10016gb,
+  title  = {AI Flight Log — Tesla V100 SXM2 16 GB (Volta, sm\_70): Qwen3.8-Flash-Next IQ3\_S on Strata},
+  author = {Gaisin, Ildar},
+  year   = {2026},
+  month  = nov,
+  url    = {https://github.com/ildargiv/ai-flight-log-v100-16gb},
+  note   = {Append-only LLM-inference flight log; last updated 2026-12-02; MIT License},
+  license= {MIT}
+}
+```
+
+---
+
+## License
+
+[MIT](LICENSE) © 2026 Ildar Gaisin. Raw logs may contain verbatim original-language fragments
+preserved as evidence; the English rendering is a faithful translation and does not alter measured
+numbers.
+
+<!-- SEO/GEO keywords (natural, non-stuffed):
+Tesla V100 16GB LLM inference, NVIDIA V100 SXM2 16GB, Volta sm_70, Qwen3.8-Flash-Next IQ3_S,
+78GB MoE model on 16GB VRAM, Mixture-of-Experts expert cache, Strata engine, Lapilli Basalt,
+llama.cpp sm_70 V100, V100 16GB benchmark, LLM flight log, append-only benchmark, KV cache int8,
+kv-resident, DFlash2 speculative decoding, 262144 context, needle-in-a-haystack long context,
+V100 driver 580.178.04 R580, CUDA 12.9 sm_70, HBM2 overclock V100 ECC, GPU inference 16GB VRAM. -->
+
+[sibling repo]: https://github.com/ildargiv/ai-flight-log-v100
+
+
+
+===== RULES.md =====
+
+# Flight-log rules
+
+English-only. Append-only measurement log. These rules keep entries comparable and honest. The
+machine-readable schema in rule 7 must match `journal/feed.jsonl`. See `TEMPLATE.md` for the entry
+shape and `GLOSSARY.md` for terminology.
+
+1. **Append-only.** Entries are never edited retroactively. If a number was wrong, add a new
+   **correction** entry (`kind: correction`, title `Correction to No. NNN`). The old entry stays
+   as-is: the value of a flight log is seeing *what was known, and when*. Language normalization
+   to English does not change measured numbers. (See entries 007 + 010 for a worked correction.)
+   **Append-only concerns facts, not byte-identity.** This improved **English rendering** translates,
+   reformats, fixes stale metadata, and normalizes schema **without changing any measured number**;
+   original-language originals remain in version control; raw `logs/`, `results/`, `configs/` are
+   untouched; corrections still require new `correction` entries. (The upstream repo itself restores
+   structure in place + adds a correction — entries 007 + 010.)
+2. **Failure is a first-class entry, same rank as success.** Every failed/aborted measurement
+   requires two fields: **how to recognize it** (signal / log line / anomalous number) and
+   **what to do instead** (fix / workaround). Otherwise it is a complaint, not data. Never invent
+   data; write `not measured`.
+3. **Failure class** — one of: `hardware` / `driver` / `engine` / `config` / `operator` (my own
+   action error) / `harness` (measurement error). `operator` = the human ran it wrong; `harness`
+   = the measuring tool was wrong; `engine` = the inference engine; `hardware` = the card/host;
+   `driver` = GPU driver; `config` = wrong settings. Classifying failures shows where the system
+   breaks most often. (An entry may also carry topic `class` tags — see rule 7; failure class is
+   separate.)
+4. **Anchor.** One comparison line, re-measured at every stable engine release:
+   **V100 SXM2-16GB + Qwen3.8-Flash-Next IQ3_S + 262,144 context + `--kv int8` + engine defaults
+   + `STRATA_ROUTE_PRIOR=1.5`.** Experimental branches (other models / quantizations / toggles /
+   engines) are separate, **non-anchor** entries and do not move the anchor. Comparisons with the
+   32 GB card link to [`ai-flight-log-v100`](https://github.com/ildargiv/ai-flight-log-v100);
+   never merge the two series in one table.
+5. **Noise.** Decode without **n=4 repeats on an idle server** is an observation, not a conclusion.
+   Differences **< 3 tok/s** are recorded as **"within noise"**. Runs under agent traffic are
+   tagged **`under-traffic`**.
+6. **Two number classes are never mixed.** **`engine`** = engine timings (`strata bench run`,
+   log line `prompt … = … reused + … read`, llama.cpp perf counters); **`client`** = harness
+   measurements over HTTP (`tools/ab_bench.py`: **TTFT** + total time + tok/s). `client` prefill
+   is lower because it includes TTFT and network/queue overhead. Tables always state the class.
+7. **Machine-readable part.** Every entry is duplicated as one line in `journal/feed.jsonl`.
+   Fields:
+   - `id` (string, `"NNN"`, append-only, no renumbering),
+   - `date` (ISO `YYYY-MM-DD`),
+   - `kind` ∈ **`success` | `failure` | `neutral` | `mixed` | `correction`**,
+   - `class` (array of topic tags, e.g. `hardware`, `driver`, `engine`, `config`, `operator`,
+     `harness`, `bench`, `tuning`, `probe`, `ops`, `lapilli`, `inkling2`, `non-anchor`; distinct
+     from the failure class in rule 3),
+   - `anchor` (boolean; `true` only for the anchor line; default `false`),
+   - `hardware`, `engine` (string or object),
+   - `summary` (one line),
+   - `numbers` (object; `{}` if none; **no new numbers here that aren't in the entry**),
+   - `links` (array of repo-relative paths and/or URLs).
+   Failure `kind` entries also carry `failure_class`. (Feed lines are append-only too.)
+8. **Links to raw.** `results/` = JSON per protocol + raw A/B runs; `logs/` = raw engine log
+   excerpts; `configs/` = launch configs. **No secrets** are published. Original-language fragments
+   are preserved verbatim; measured numbers are authoritative. **Note:** the original rule says
+   logs are "anonymized (no host/IP/user paths)"; in practice the upstream repo's raw
+   `logs/`/`results/` retain original host paths such as `/home/linux1/...`, `127.0.0.1`, and host
+   alias `linux1`, and `configs/` keep original absolute paths. This English rendering does not add
+   secrets, does not change measured numbers, removes incidental IPs from narrative (e.g. entry
+   006), and documents this discrepancy rather than claiming full anonymization. Non-anchor raw
+   evidence may live in a fork (e.g. `ildargiv/lapilli-v100`).
+9. **Publish only after raw.** No run file → no entry. Nothing is published without evidence.
+10. **English, standardized data.** Entries, rules, template, index, and feed are English (US).
+    Units are explicit (`MiB`/`GiB`, `MHz`, `W`, `°C`, `tok/s`, `s`, `tokens`, `MiB/s`, `n=`).
+    Numbers use standard form; no thousands ambiguity. Quoted engine output is verbatim (it may
+    contain original-language text).
+
+
+
+===== TEMPLATE.md =====
+
+# Entry template
+
+Append-only. Copy, fill every field, **never invent data** — write `not measured`. Rules:
+[`RULES.md`](RULES.md). Terminology: [`GLOSSARY.md`](GLOSSARY.md). Next number = previous + 1
+(`No. NNN`); never renumber. Corrections are new `correction` entries.
+
+```markdown
+## No. NNN · YYYY-MM-DD · engine X.Y.Z · <title: what and why was measured/tried>
+
+**Conditions:** <card, driver, link, temperature, power limit, what else is on the server>
+**Config:** <dev links / key args; user_args hash>
+
+### What worked
+- <number/observation> — <how to reproduce>
+
+### What failed  (class: hardware|driver|engine|config|operator|harness)
+- <what broke / surprised>
+  - **How to recognize it:** <signal, log line, anomalous number>
+  - **What to do instead:** <fix / workaround>
+
+### Numbers (if measured; class engine|client; n=repeats)
+| arm | prompt t | reused | prefill tok/s | decode tok/s | note |
+
+### Conclusion
+<what was learned today; what remains unexplained; what to measure next>
+Links: results/…, logs/…, configs/…, commits, forks.
+```
+
+**Machine part.** Add one matching line to `journal/feed.jsonl` (schema in `RULES.md` rule 7).
+Keep numbers identical to those in the entry.
+
+**Language.** English. Quoted engine output verbatim. Units explicit. `not measured` instead of
+empty/invented fields. Non-anchor entries set `anchor: false`.
+
+
+
+===== GLOSSARY.md =====
+
+# Glossary — terminology & common data (English)
+
+Standardized vocabulary used across `README.md`, `RULES.md`, `TEMPLATE.md`, `journal/`, `feed.jsonl`,
+and the website. Use these exact spellings for **common data** and SEO/GEO consistency.
+
+## Core entity
+
+| Term | Definition |
+| --- | --- |
+| **AI Flight Log** | This append-only, measurement-first engineering journal. |
+| **flight log** | Dated append-only record; failures first-class; raw evidence; corrections are new entries. |
+| **entry** | One dated journal record `journal/entries/NNN.md` + one `feed.jsonl` line. |
+| **No. NNN** | Entry number, zero-padded 3 digits, append-only, never renumbered. (`№` is not used.) |
+| **anchor** | The fixed comparison line (RULES #4); `anchor: true`. |
+| **non-anchor** | Experimental variant not on the anchor line; `anchor: false`. |
+| **correction** | `kind: correction` entry that fixes a prior entry without changing measured numbers. |
+
+## Hardware
+
+| Term | Definition |
+| --- | --- |
+| **Tesla V100 SXM2 16 GB** | NVIDIA Volta GPU, GV100, 16,384 MiB HBM2, SXM2→PCIe adapter, compute-only, `sm_70`. |
+| **V100-SXM2-16GB** | Canonical short name. (`V100 SXM2-16GB`, `V100 16GB`.) |
+| **Volta** | GPU architecture; `sm_70`. Not Turing (`sm_75`), not Ampere. |
+| **`sm_70`** | CUDA compute capability; engine kernels must include `sm_70`. |
+| **HBM2** | High-bandwidth memory; same bandwidth as 32 GB V100; stock **877.5 MHz**. |
+| **PCIe 3.0 x16** | Host link; current = max; no downgrade. |
+| **ECC** | Error-correcting memory; enabled; `uncorrectable ECC` = hardware fault. |
+| **R580** | NVIDIA driver branch; **580.178.04**; last with Volta; not `-open`. |
+| **SXM2** | GPU socket; requires adapter for PCIe here. |
+| **compute-only** | No video outputs; desktop on Ryzen iGPU. |
+
+## Software / engine
+
+| Term | Definition |
+| --- | --- |
+| **Strata** | Primary inference engine. app **0.2.15**, control **0.1.61**, engine **0.1.60** `linux-x86_64-cuda-cuda12`. |
+| **Lapilli** | Second engine line; **0.4.0 `sm_70`**; **Basalt** fork; `ildargiv/lapilli-v100`. Non-anchor. |
+| **Basalt** | Lapilli's model pack format; `.basalt`. |
+| **llama.cpp** | Third engine line; Unsloth fork PR #390 for `inkling2`. Non-anchor. |
+| **CUDA 12.9** | Toolkit; `linux-x86_64-cuda-cuda12`; not CUDA 13 for `sm_70`. |
+| **engine `class`** | Number class `engine`: engine-internal timings. |
+| **`standard-v1`** | `strata bench run` benchmark protocol. |
+
+## Model
+
+| Term | Definition |
+| --- | --- |
+| **Qwen3.8-Flash-Next** | MoE LLM; API name `qwen3.8-flash-next-iq3_s`. |
+| **GSQ-RCO IQ3_S** | Quantization; pack `iq3_s`; GGUF. |
+| **IQ3_S** | ~3-bit i-quant (weights). |
+| **GGUF** | Model file format; arch **`qwen4exp`**; 2 shards (54.8 + 28.8 GB); **78 GB**. |
+| **MoE** | Mixture-of-Experts; **512 experts / 10 active**; expert FFN 640; shared FFN 640; hidden 2560; 24 heads / 2 KV heads. |
+| **native context** | **262,144** tokens. |
+| **DFlash2** | Speculative draft model; `qwen3.8-flash-next-dflash2.q4_0-selq4.pack`. |
+| **Inkling-2-Mini** | Second model; `UD-IQ3_XXS`; ~10.86 GiB; arch `inkling2`. Non-anchor. |
+
+## Runtime knobs
+
+| Term | Definition |
+| --- | --- |
+| **expert cache** | VRAM cache of MoE experts; `--expert-cache auto`; **slots** + **GiB**. |
+| **expert cache slot** | One cached expert slot; 4,497 on 16 GB Strata 0.1.60. |
+| **expert hit rate** | % of expert accesses served from VRAM; ~94–99% (Strata anchor); ~59–74% (Lapilli 16 GB). |
+| **KV cache** | Key/value cache; `--kv int8`; `q4_0`/`q8_0`/`f16` variants. |
+| **`--kv int8`** | 8-bit KV cache (anchor). |
+| **`--kv-resident`** | Tokens kept KV-resident; **32768** (anchor; Lapilli stable). |
+| **`--kv k8v4`** | 8-bit K + 4-bit V KV; KV-quality tradeoff; **incompatible with `--kv-resident`** (Lapilli tested). |
+| **`--vram-reserve-mib`** | VRAM reserved for non-cache; **700** MiB stable (Lapilli); **256** tested. |
+| **`--mmap-experts` / `--resident-experts`** | Stream experts from RAM / keep resident. |
+| **`--expert-cache auto`** | Engine sizes expert cache to free VRAM. |
+| **`--max-context`** | **262144**. |
+| **`--spec` / speculative** | Speculative decoding; `--spec 6`; DFlash2; `--draft-conf 0.7`. |
+| **`STRATA_ROUTE_PRIOR`** | Routing prior; **1.5** (anchor). |
+| **`--n-cpu-moe` / `--moe-cache-mib`** | llama-dspine MoE offload knobs (untuned in entry 005). |
+| **`-ngl` / `--n-gpu-layers`** | GPU layers; **999/99** = all. |
+| **`-ub` / ubatch** | Micro-batch; affects prefill/compute buffer & max context (Inkling-2). |
+| **`-ctk`/`-ctv`, `-fa`** | KV quant + flash-attention (llama.cpp). |
+
+## Measurement
+
+| Term | Definition |
+| --- | --- |
+| **prefill** | Prompt processing; **prefill tok/s**. |
+| **decode** | Token generation; **decode tok/s**. |
+| **pp / tg** | llama.cpp **prompt t/s** / **generation t/s**. |
+| **TTFT** | Time to first token (client). |
+| **`client` class** | TTFT + tok/s over HTTP streaming; includes TTFT + network/queue; lower prefill than `engine`. |
+| **`engine` class** | Engine-internal timing; not client TTFT. |
+| **reused / read** | `prompt … = N reused + M read`; cached prefix vs freshly read tokens. |
+| **n** | Repeats; **n=4** minimum for a conclusion; n=1 = observation. |
+| **within noise** | Difference **< 3 tok/s**. |
+| **`under-traffic`** | Run while agent traffic is present. |
+| **warmup** | Pre-series warmup run (excluded). |
+| **idle server** | No other load; required for clean n=4. |
+| **needle-in-a-haystack** | Long-context recall test; `needle_bench.py`; 250k/260k × 10/50/90; **6/6 FOUND**. |
+| **fresh read** | 0 reused tokens; anchor uses depth-10% fresh. |
+| **prefix reuse** | Cached prefix; can inflate prefill; not anchor. |
+
+## Failure
+
+| Term | Definition |
+| --- | --- |
+| **failure class** | `hardware` / `driver` / `engine` / `config` / `operator` / `harness`. |
+| **`hardware`** | Card/host fault (e.g. uncorrectable ECC). |
+| **`driver`** | GPU driver. |
+| **`engine`** | Inference engine. |
+| **`config`** | Wrong settings. |
+| **`operator`** | Human action error. |
+| **`harness`** | Measurement-tool error. |
+| **OOM** | Out of memory; `cudaMalloc OOM`; 16 GB VRAM expert-cache root cause (entry 007). |
+| **uncorrectable ECC** | Unrecoverable memory error; `Xid 48/171/63/154`; HBM degradation. |
+| **`not measured`** | Required value when not measured; never invent. |
+
+## Units
+
+`MiB`/`GiB` (memory; 16,384 MiB), `GB` (model size on disk), `MHz` (HBM; 877.5/1053), `W`, `°C`,
+`tok/s`, `s`, `ms`, `tokens`, `MiB/s`, `n=`. Context `262144`. Percent `%`. `n_ctx`.
+
+
+
+===== FAQ.md =====
+
+# Frequently asked questions
+
+**What is AI Flight Log — Tesla V100 SXM2 16 GB?**
+An open, append-only, measurement-first flight log of LLM inference on a single **16 GB NVIDIA
+Tesla V100** (Volta, `sm_70`). It records dated benchmarks of **Qwen3.8-Flash-Next IQ3_S** (78 GB
+MoE) on the **Strata** engine, plus non-anchor second-engine and overclock tests, with raw evidence
+and a machine-readable feed. MIT licensed. Maintainer: [ildargiv](https://github.com/ildargiv).
+
+**Can a 16 GB V100 run a 78 GB model?**
+Yes. The model streams from system RAM; 16 GB VRAM holds expert cache + KV + attention + drafter.
+Full **262,144** context works. Requires ~96 GiB RAM, PCIe 3.0 x16, R580 driver, `sm_70` engine.
+
+**Does 16 GB vs 32 GB VRAM change speed?**
+No throughput loss on the anchor line; **expert-cache capacity** drops (4,497 vs ~15,289 slots,
+~3.4×). Prefill/decode match; diverse agent workloads stress the smaller cache first. Headline:
+**16 GB does not cost throughput, it costs cache.**
+
+**What is the expert cache, and how big is it on 16 GB?**
+VRAM cache of MoE experts (`--expert-cache auto`). On Strata 0.1.60: **4,497 slots / 8.58 GiB**
+(4,435 / 8.46 on 0.1.59); Lapilli 4,602 / 8.82. On 32 GB sibling ~15,289. Hit rate ~94–99%
+(Strata) / ~59–74% (Lapilli).
+
+**Which GPU driver for Tesla V100 (sm_70)?**
+NVIDIA **R580, 580.178.04**; last branch with Volta; **not** `-open`; **not** CUDA 13. CUDA 12.9
+engine builds work. PCIe 3.0 x16 fine.
+
+**Which model and quantization?**
+Qwen3.8-Flash-Next GSQ-RCO **IQ3_S** GGUF (`qwen4exp`, pack `iq3_s`, 78 GB / 2 shards), 262,144
+context, `--kv int8`, DFlash2, `STRATA_ROUTE_PRIOR=1.5`, `--spec 6 --draft-conf 0.7`. API name
+`qwen3.8-flash-next-iq3_s`.
+
+**What inference engines are tested?**
+Anchor: **Strata** 0.1.60 `sm_70`. Non-anchor: **Lapilli** 0.4.0 `sm_70` (Basalt fork,
+`ildargiv/lapilli-v100`); **llama.cpp** Unsloth PR #390 (`inkling2`); **llama-dspine** (untuned);
+**FBR `v100-unlock`** (HBM overclock); **ComfyUI + Qwen Image 2.1** (image).
+
+**What does "engine class" vs "client class" mean?**
+`engine` = engine-internal timings (`strata bench run standard-v1`, `prompt … reused + … read`,
+llama.cpp perf). `client` = TTFT + tok/s over HTTP (`tools/ab_bench.py`). Never mixed; client
+prefill < engine prefill. See `RULES.md` #6 and `GLOSSARY.md`.
+
+**What is a "flight log" / "append-only"?**
+Dated entries, never renumbered; a failed measurement has equal rank; nothing published without
+raw data; corrections are **new** `correction` entries, never silent edits. `journal/feed.jsonl`
+mirrors entries for machines. See `RULES.md`.
+
+**What is the anchor line?**
+One Tesla V100 SXM2-16GB · Qwen3.8-Flash-Next IQ3_S · 262,144 · `--kv int8` · engine defaults ·
+`STRATA_ROUTE_PRIOR=1.5`, re-measured each stable engine release; experiments are non-anchor.
+`RULES.md` #4.
+
+**How long is the context? What's max context?**
+Anchor **262,144**. Needle tested ~200,852/207,459 (6/6). Inkling-2-Mini max verified real-workload
+**229,376** (q4_0 KV `-ub 32`); Qwen anchor uses 262,144.
+
+**Is long-context recall good on 16 GB?**
+Needle at 250k/260k × 10/50/90% depth: **6/6 found**; hit **94–99%** @ 4,497 slots; no depth
+degradation on this synthetic test; diverse agent workloads are the open risk. Entry 004.
+
+**Is HBM overclocking safe on V100 16 GB?**
+**No.** FBR `v100-unlock` v0.1.2 877.5→1053 MHz: +5.5% decode (n=8) but **2 uncorrectable ECC**
+events; restored to stock. Not recommended; treat uncorrected ECC as degraded. Entry 009.
+
+**What causes OOM on 16 GB with Lapilli?**
+Auto expert cache ~9.25–9.58 GiB leaves no VRAM for prompt chunk. Fix:
+`--kv-resident 32768 --vram-reserve-mib 700`. `--kv k8v4` incompatible with `--kv-resident`.
+Entries 007 + 010.
+
+**Is llama-dspine compared fairly?**
+No — entry 005's llama-dspine was **untuned**; Strata ~5–9× faster; a tuned sweep is a follow-up.
+Entry 005.
+
+**Can I reproduce it?**
+Use `configs/strata-iq3_s-262k.json`, anchor above, `strata bench run standard-v1`, or
+`tools/ab_bench.py`. Raw `results/`, `logs/`, `configs/` provided; no secrets; original host paths may remain; measured numbers authoritative.
+
+**How do I add an entry?**
+Follow `RULES.md` + `TEMPLATE.md`; capture raw first; never invent; `not measured`; failure needs
+*how to recognize* + *what to do instead* + `class`; append-only; add `feed.jsonl` line; English.
+`README.md` → Contributing.
+
+**Is there machine-readable data?**
+`journal/feed.jsonl`; `results/*.json`; site `data/feed.jsonl`; `sitemap.xml`; `llms.txt`;
+JSON-LD. `SEO.md`.
+
+**What license?**
+[MIT](LICENSE) © 2026 Ildar Gaisin.
+
+**Where's the 32 GB version?**
+Sibling [`ai-flight-log-v100`](https://github.com/ildargiv/ai-flight-log-v100); same chassis,
+driver, engine; ~15,289 slots; ~3.4× cache. Fleet lineage in `README.md`.
+
+**What's new / last updated?**
+See `journal/README.md`, `journal/feed.jsonl`, entries. **Last updated 2026-12-02; last entry
+2026-11-29 (010).** Entry 010 corrects entry 007 without changing numbers.
+
+
+
+===== SEO.md =====
+
+# SEO & GEO optimization
+
+How this repo and its website are optimized for **classic search engines** (SEO) and **generative
+answer engines** (GEO — being found, understood, and cited by AI). Site source: `site/`, generated
+by `tools/build_site.py`. Base URL (canonical): `https://ildargiv.github.io/ai-flight-log-v100-16gb`
+(override `SITE_BASE_URL`). **Original data only; no invented facts or images.**
+
+## SEO (search)
+
+- **Unique titles** (< ~60 chars) + **meta description** (~150–160 chars) per page; keyword-rich, natural.
+- **Canonical URLs**; `lang="en"`; semantic HTML5 (`header/nav/main/article/section/footer`, `h1`→`h4`, tables, `code`, `blockquote`).
+- **Open Graph** + **Twitter Card** metadata; `theme-color`; `viewport`; `robots`; `author`.
+- **`robots.txt`** allows all crawlers (incl. AI) + `sitemap`; **`sitemap.xml`** with `lastmod`.
+- **Internal linking**: TOC, cross-links README↔RULES↔TEMPLATE↔GLOSSARY↔FAQ↔journal↔entries↔raw↔sibling.
+- **Performance**: static, no JS required, minimal CSS, no external fonts/images, no trackers.
+- **Accessibility**: skip link, `aria`, `scope`, `caption`, sufficient contrast, `prefers-reduced-motion`, responsive.
+- **Content**: answer-first; `TL;DR`; FAQ; consistent terminology (`GLOSSARY.md`); original data; dated.
+- **Structured data** (`application/ld+json`, schema.org): `Organization`, `WebSite`, `Dataset`,
+  `SoftwareSourceCode`, `Article`, `BreadcrumbList`, `FAQPage`, `ItemList`.
+
+## GEO (generative engines)
+
+- **Answer capsules**: concise, self-contained facts; stable entity names; explicit units; dates.
+- **Entity clarity**: one canonical name per thing (see `GLOSSARY.md`); aliases noted; no ambiguity
+  (`Tesla V100 SXM2 16 GB`, `Volta sm_70`, `Qwen3.8-Flash-Next IQ3_S`, `Strata`, `Lapilli`, `anchor`, `non-anchor`).
+- **Citable facts + raw sources**: every number links to `results/`, `logs/`, `configs/`, entry; license; author; canonical.
+- **Machine-readable**: `journal/feed.jsonl` (schema in `RULES.md`), `results/*.json`, JSON-LD, sitemap.
+- **`llms.txt`** + **`llms-full.txt`**: curated map + full text for LLMs (llmstxt.org style).
+- **AI-crawler friendly `robots.txt`**: explicitly allow `GPTBot`, `OAI-SearchBot`, `ChatGPT-User`,
+  `Google-Extended`, `Googlebot`, `Bingbot`, `ClaudeBot`, `Claude-Web`, `PerplexityBot`, `CCBot`, `Applebot`, etc.
+- **Freshness**: `dateModified`, "Last updated", append-only dated entries; corrections are new entries.
+- **Honesty/calibration**: `engine` vs `client`, `n=4`, `within noise <3 tok/s`, `not measured`,
+  `non-anchor`, uncontrolled-comparison warnings, `uncorrectable ECC`, no fabricated data.
+- **FAQ + glossary** mirror likely questions; consistent keywords; no keyword stuffing (hidden block in README is reference only).
+
+## Keywords (natural)
+
+Tesla V100 16GB LLM inference · NVIDIA V100 SXM2 16GB · Volta sm_70 · Qwen3.8-Flash-Next IQ3_S ·
+78GB MoE model on 16GB VRAM · Mixture-of-Experts expert cache · Strata engine · Lapilli Basalt ·
+llama.cpp sm_70 V100 · V100 16GB benchmark · LLM flight log · append-only benchmark · KV cache int8 ·
+kv-resident · DFlash2 speculative decoding · 262144 context · needle-in-a-haystack long context ·
+V100 driver 580.178.04 R580 · CUDA 12.9 sm_70 · HBM2 overclock V100 ECC · GPU inference 16GB VRAM.
+
+## Build
+
+```bash
+pip install markdown
+python tools/build_site.py            # outputs site/
+SITE_BASE_URL=https://example.com python tools/build_site.py
+```
+
+Deploy `site/` to any static host / GitHub Pages. No build step needed to *read* `site/`.
+
+
+
+===== journal/README.md =====
+
+# Flight log
+
+Index of dated entries. **Language policy:** English-only (US); entries, rules, template, and this
+index are English; quoted engine output is verbatim; raw `logs/` may contain original-language
+fragments preserved as evidence. **Append-only** — corrections are new `correction` entries, see
+[`../RULES.md`](../RULES.md). Anchor line: see [`../README.md`](../README.md#anchor-configuration).
+
+**Machine feed:** [`feed.jsonl`](feed.jsonl) (schema in `RULES.md` #7). **Raw runs:**
+[`../results/`](../results/). **Terminology:** [`../GLOSSARY.md`](../GLOSSARY.md).
+
+| No. | Date | Engine | Kind / class | Summary (EN) |
+| --- | --- | --- | --- | --- |
+| [001](entries/001.md) | 2026-11-18 | 0.1.59-cuda12 | success / hardware | 16 GB card in 32 GB chassis: PCIe 3.0 x16 confirmed, ECC 0 errors, 300 W, driver 580.178.04; first launch at 262,144 context with 4,435-slot / 8.46 GiB expert cache. |
+| [002](entries/002.md) | 2026-11-18 | 0.1.59-cuda12 | neutral / tuning | Quick auto-tune: "current settings already fastest" — nothing changed; preset `iq3_s-262k-v100` saved (+0% exact); prefill ~1.4–1.6K tok/s @ 95,891 t; hit 97.7–99.1%. |
+| [003](entries/003.md) | 2026-11-18 | 0.1.59 → 0.1.60 | mixed / engine + config | Update to engine 0.1.60 + control 0.1.61 passed test-start; expert cache 4,435 → 4,497 slots (+1.4%); old engines removed; tune preset ≠ launch preset. |
+| [004](entries/004.md) | 2026-11-18 | 0.1.60-cuda12 | mixed / bench + harness | Needle 250k/260k × 10/50/90: 6/6 FOUND; anchor (250k, 10%, 0 reused) 200,852 t @ 1,086 tok/s, hit 94–99% @ 4,497 slots; 260k/10% arm had 16,738 reused tokens. |
+| [005](entries/005.md) | 2026-11-18 | 0.1.60 vs llama-dspine@d493f84 | mixed / bench + harness | Client A/B on identical prompts: Strata 410/870/1,213 prefill, 91/89/95 decode; llama-dspine A untuned (`n-cpu-moe 48`, `moe-cache-mib 6000`, q8_0 KV) 113/142/137 and 19/19/19 — ~5–9× behind; sweep needed. |
+| [006](entries/006.md) | 2026-11-21 | Lapilli 0.4.0 sm_70 (Basalt fork) | mixed / bench + engine + config, non-anchor | Non-anchor client A/B n=4 on UD-IQ3_XXS basalt: base 507/1025/1167 prefill, 57.8/75.4/68.0 decode; k8v4 best decode 67.75/76.5/74.15 (KV-quality tradeoff); hit 61–74% vs Strata 97.7–99.1%; `sm_70` kernel fallbacks; fork published. |
+| [007](entries/007.md) | 2026-11-22 | Lapilli 0.4.0 sm_70 | mixed / bench + engine + config + ops, non-anchor | OOM root cause (auto cache 9.25–9.58 GiB); stable `--kv-resident 32768 --vram-reserve-mib 700`; F n=4 stable 497/1033/1174 prefill, 67.8/76.0/70.4 decode, no restarts; G adapt no gain; k8v4 incompatible with kv-resident; model removed. *(Corrected by 010; original had encoding damage.)* |
+| [008](entries/008.md) | 2026-11-23 | Unsloth llama.cpp PR #390 sm_70 | mixed / probe + bench + engine + config, non-anchor | Inkling-2-Mini UD-IQ3_XXS on V100 16GB: 90.0/35.8 pp/tg @ c=2048 f16; max verified real-workload ctx 229,376 @ q4_0 KV `ub32` (88.6/34.2), n=4; `ninfer` converter blocked; mainline lacks `inkling2`. |
+| [009](entries/009.md) | 2026-11-28 | FBR v100-unlock v0.1.2 + ComfyUI 0.45.0 | mixed / hardware + bench + harness + config, non-anchor | HBM OC 877.5→1053 MHz: +5.52% Strata decode (n=8 pairs, client) but two uncorrectable ECC events (4×200 concurrency; Qwen Image 2.1 2048²); aggregate ECC 1→2; restored. Stock Qwen Image 2.1 2048² best 503.4 s `--lowvram`. |
+| [010](entries/010.md) | 2026-11-29 | Lapilli 0.4.0 sm_70 (`@ca6a56b8`) | correction / harness + operator, non-anchor | Correction to 007: encoding/format restored (no numbers changed); all figures re-verified against raw in fork `ildargiv/lapilli-v100` `results/v100-16gb-linux/`; reconstruction of unrecoverable original text; append-only. |
+
+**Headline:** **16 GB does not cost throughput, it costs cache.** See [`../README.md`](../README.md#headline-result).
+
+
+
+===== journal/entries/001.md =====
+
+## No. 001 · 2026-11-18 · engine 0.1.59-cuda12 · First contact: 16 GB in the same chassis
+
+**Conditions:** V100-SXM2-16GB (GV100, 16,384 MiB), driver 580.178.04, PCIe 3.0 x16 (`gen 3 / 16 lanes`, max is the same — no downgrade), ECC enabled, 0 errors, 300 W power limit, 47 °C idle. Desktop runs on the Ryzen 5 5600G iGPU, so the card is entirely for compute.
+
+**Config:** Strata 0.2.14 app, engine 0.1.59 linux-x86_64-cuda-cuda12 (setup auto-selected the cuda12 variant: "CUDA 12: sm_70 is older than CUDA 13 supports"), model Qwen3.8-Flash-Next GSQ-RCO IQ3_S (78 GB, 2 shards), pack `iq3_s`, `--max-context 262144 --kv int8 --kv-resident 32768 --expert-cache auto --vision cpu`, DFlash2 drafter, port 8080, LAN access without a key.
+
+### What worked
+- Card is detected and runs at full context: `/v1/models` returns `n_ctx = 262144`.
+- Expert cache on 16 GB: **4,435 slots / 8.46 GiB** (`expert cache 4435 slots, 8.46 GiB of VRAM`) — reproducible by the engine log line `expert cache auto: ... -> N slots`.
+- ECC: `ecc.mode.current = Enabled`, no errors; no throttling (47 °C, 300 W not reached).
+- Link not degraded: PCIe 3.0 x16 current and max (`pcie.link.gen.current/max = 3/3`, `width 16/16`). On the 32 GB card in the same chassis the first seating read x1; that did not recur here.
+
+### What failed  (class: harness)
+- **Not measured:** no `standard-v1` run on this card before tuning. First numbers come from tuning logs (entry No. 002), not from the protocol.
+  - **How to recognize it:** `results/` empty at this point.
+  - **What to do instead:** run `strata bench run` after the config is stabilized.
+  - *(This is not a measurement failure; nothing was measured yet. `class: harness`.)*
+
+### Numbers
+| parameter | value | source |
+| --- | --- | --- |
+| VRAM | 16,384 MiB | `nvidia-smi` |
+| expert cache | 4,435 slots / 8.46 GiB | engine log `expert cache ... slots` |
+| context | 262,144 | `/v1/models` |
+| link | PCIe 3.0 x16 | `nvidia-smi --query-gpu=pcie.*` |
+
+### Conclusion
+16 GB is not "little VRAM" for this model; it is a different operating mode: a 78 GB model is streamed, and VRAM goes almost entirely to the expert cache (8.46 of 16 GiB; the rest is attention weights, KV, and drafter). What remains unexplained: how much the smaller cache hurts hit rate on real agent workloads — in tuning it was 97–99%, but that is synthetic chat.
+
+Links: `results/` (empty at time of entry), `configs/strata-iq3_s-262k.json`.
+
+
+
+===== journal/entries/002.md =====
+
+## No. 002 · 2026-11-18 · engine 0.1.59-cuda12 · Auto-tune (quick): defaults are already optimal
+
+**Conditions:** V100-SXM2-16GB, driver 580.178.04, PCIe 3.0 x16, ECC 0, 300 W. Server loaded by the tuner (engine on `:56301`, a 95,891-token prompt running).
+
+**Config:** `strata tune auto /home/linux1/.local/state/strata/launch/iq3_s-256k.json --mode quick --allow-small-differences --use chat --name iq3_s-262k-v100` (PID lived ~5 min, engine 0.1.59 cuda12).
+
+### What worked
+- Tuner finished with no changes: `Your current settings are already the fastest we found. Nothing was changed.` Preset saved as `iq3_s-262k-v100` (+0% exact) so it is not tuned again on reopen.
+- Observed during measurement (from the tuner worker/engine log, class `engine`, **not** protocol):
+  - prefill of a long 95,891-token prompt: ~1.4–1.6K tok/s (8,192 tokens in ~5 s);
+  - decode (thinking): ~66–75 tok/s on 200-token blocks;
+  - expert cache hit rate: **97.7–99.1%** (cache 4,435 slots / 8.46 GiB).
+
+### What failed  (class: harness)
+- `harness/observability`: the tuner's stdout log looked empty/"hung" for a while (buffering) even though work was proceeding — real progress is visible in `worker-1.log` and via the live engine process.
+  - **How to recognize it:** `strata tune` is silent, but `ps` shows a live `strata`/engine and progress grows in `/tmp/strata-tune-*/worker-*.log`.
+  - **What to do instead:** watch `worker-*.log` and `engine-*.log` in the tune directory, not just stdout.
+
+### Numbers (observation, not anchor; n = measurements inside the tune)
+| metric | value | note |
+| --- | --- | --- |
+| prefill (95,891 t) | ~1.4–1.6K tok/s | long prompt, tuner engine timings |
+| decode (thinking, 200 t) | ~66–75 tok/s | generation blocks |
+| expert cache hit | 97.7–99.1% | 4,435 slots / 8.46 GiB |
+| tune result | +0%, no changes | `iq3_s-262k-v100` saved |
+
+### Conclusion
+On 16 GB (4,435 cache slots) auto-tuning found no gain over defaults — unlike cards with more VRAM headroom, there is no room to maneuver because cache size itself is the constraint. Prefill/decode numbers are comparable to the 32 GB card (same HBM2 bandwidth); the main deficit is cache capacity, not speed.
+
+Links: `logs/strata-tune-iq3s.txt` (excerpt; raw output preserved verbatim, including a non-English fragment), `configs/strata-iq3_s-262k.json`.
+
+
+
+===== journal/entries/003.md =====
+
+## No. 003 · 2026-11-18 · engine 0.1.59 → 0.1.60-cuda12 · Strata update: +1.4% cache slots
+
+**Conditions:** V100-SXM2-16GB, driver 580.178.04, PCIe 3.0 x16, ECC 0. Model stopped during the update.
+
+**Config after update:** `strata 0.2.15 (build 0.1.61)`, engine 0.1.60 linux-x86_64-cuda-cuda12 (build `09b603886925+cuda12.9`, `sm_60/61/70/75/80/86/89`), same run-config (IQ3_S, 262,144, kv int8, vision cpu, DFlash2, `STRATA_ROUTE_PRIOR=1.5`).
+
+### What worked
+- Signed feed (sequence 127, stable, key `5d1bc23abbeffd0d`, 2026-11-16): `strata update --yes` downloaded engine 0.1.60 (875 MB) and Control 0.1.61 (97.5 MB), unpacked, verified signature/sha256, **test-started** the engine (`started, answered one token, stopped`, ~72 s load) and switched. Previous engine kept for rollback.
+- After restart on 0.1.60 the expert cache grew: **4,435 → 4,497 slots** (8.46 → **8.58 GiB**, +62 slots, +1.4%), pre-fill 0.7 s, R4 hit path ON, 6 checkpoints at 262K. `/v1/models` confirms `n_ctx=262144`.
+- Space freed: removed engine 0.1.56 (cuda13, not for `sm_70`) and 0.1.57 — ~2.7 GB total (`df`: 100 → 102 GB free). 0.1.59 left as rollback; `engine-dsv41` (DeepSeek) untouched.
+
+### What failed  (class: config)
+- **Tune preset ≠ launch preset.** `strata presets list` shows `iq3_s-262k-v100 (+0% exact)`, but `strata launch --preset iq3_s-262k-v100` returned `There is no saved preset called 'iq3_s-262k-v100'`. Re-launch required explicit flags (`--model-path ... --model IQ3_S --context 262144 --vision cpu --access lan --no-api-key` + `STRATA_ROUTE_PRIOR=1.5`).
+  - **How to recognize it:** the tune preset is visible in `strata presets list`, but `strata launch --preset` does not find it.
+  - **What to do instead:** after tuning, save a **launch** preset (`--save-preset NAME`) or keep a verified command / choices file (`iq3_s-256k.choices.json`; this repo ships `configs/strata-iq3_s-262k.choices.json`).
+
+### Numbers (class engine)
+| parameter | 0.1.59 | 0.1.60 |
+| --- | ---: | ---: |
+| expert cache | 4,435 slots / 8.46 GiB | **4,497 slots / 8.58 GiB** (+1.4%) |
+| profile pre-fill | — | 0.7 s, 4,497/4,497 |
+| context | 262,144 | 262,144 |
+| update test-start | — | ok, 1 token, 72 s load |
+
+### Conclusion
+The update is safe (signed feed, test-start, rollback kept) and gives a free +1.4% cache capacity — noticeable on 16 GB. UX caveat: two different notions of "preset" (tune vs launch) are easy to confuse on restart.
+
+Links: `logs/strata-update-0.1.60.txt`, `configs/strata-iq3_s-262k.json`.
+
+
+
+===== journal/entries/004.md =====
+
+## No. 004 · 2026-11-18 · engine 0.1.60-cuda12 · Needle 250k/260k × 10/50/90: 6/6, cache holds
+
+**Conditions:** V100-SXM2-16GB, driver 580.178.04, PCIe 3.0 x16, ECC 0, 300 W, ~15.6 GB VRAM used during the run, GPU 100%. Server idle, no agent traffic.
+
+**Config:** Strata 0.2.15, engine 0.1.60-cuda12, IQ3_S, 262,144 context, `--kv int8 --kv-resident 32768`, `--expert-cache auto` → **4,497 slots / 8.58 GiB**, pre-fill 0.7 s, R4 hit path ON, DFlash2 spec 6, `STRATA_ROUTE_PRIOR=1.5`. Test: stock `tools/needle_bench.py` from Strata `terminal/current`, `--lengths 250k,260k --depths 10,50,90 --url http://127.0.0.1:8080`.
+
+**Method** — same as [ai-flight-log-v100 No. 003–004](https://github.com/ildargiv/ai-flight-log-v100): haystack from Strata tree files, deterministic; `temperature 0`, thinking off, `max_tokens 40`. Length labels are targets: `250k` = 200,852 actual tokens, `260k` = 207,457–207,459 (fits in 262,144 context). Only depth 10% (fresh read) goes to the anchor — 50/90 arms inherit prefix and yield `reused` tokens.
+
+### What worked
+- **Recall 6/6 FOUND** at 200.9k and 207.5k tokens, depths 10/50/90 — no search degradation by depth.
+- **Anchor fresh-read** (250k, depth 10%, 0 reused): **1,086 tok/s** prefill by engine timings (200,852 tokens in 184.88 s), 6 checkpoints, decode hit rate 95.2% (5,221/5,485). Script wall-time 186.3 s.
+- Expert cache stable under full load: decode hit rate **94.2–99.0%** on all 6 arms at ~201k/207k prompts; profile pre-fill 4,497/4,497 slots held. This is the "full cache" answer: all 4,497 slots are used, KV-resident 32k of 262k → 6 checkpoints, yet almost no cache misses.
+
+### What failed  (class: harness)
+- `260k depth 10%` arm is not fully fresh in engine terms: log shows `16,738 reused + 190,721 read` (1,029 tok/s on the re-read part), even though it is the first arm of length `260k`. A slot apparently retained the prefix from the previous (`250k`) request.
+  - **How to recognize it:** `prompt ... = N reused + M read` line in the engine log on a "first" arm of a new length.
+  - **What to do instead:** for a clean anchor of a new length, restart the server or explicitly reset the slot between lengths; use only `250k depth 10%` (0 reused) for this entry's anchor curve.
+- `260k depth 90%` arm: `167,380 reused + 40,077 read` (50 s) — same prefix-reuse artifact as on 32 GB; not anchor.
+
+### Numbers (class engine for prefill/hit; wall-time from script)
+
+| length | depth | prompt t | reused | read | prefill tok/s (engine) | wall s | hit rate decode | result |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: | --- |
+| 250k | 10% | 200,852 | 0 | 200,852 | **1,086** (184.88 s) | 186.3 | 95.2% | FOUND |
+| 250k | 50% | 200,852 | 16,738 | 184,114 | 1,105 (166.58 s) | 166.9 | 94.2% | FOUND |
+| 250k | 90% | 200,853 | 16,738 | 184,115 | 981 (187.68 s) | 188.0 | 96.5% | FOUND |
+| 260k | 10% | 207,459 | 16,738 | 190,721 | 1,029 (185.29 s) | 185.7 | 97.1% | FOUND (not clean fresh) |
+| 260k | 50% | 207,457 | 16,738 | 190,719 | 979 (194.75 s) | 195.2 | 98.5% | FOUND |
+| 260k | 90% | 207,457 | 167,380 | 40,077 | 801 (50.03 s) | 50.4 | 99.0% | FOUND (prefix) |
+
+**Comparison with 32 GB** (anchor depth 10%, fresh): 32 GB gave **1,271 tok/s** on 200,852 tokens (158 s, engine 0.1.57, 11,963-slot cache); 16 GB gave **1,086 tok/s** on the same 200,852 tokens (185 s, engine 0.1.60, 4,497-slot cache). −14.5% — not a conclusion about the card on its own: different engine versions (0.1.57 vs 0.1.60), different cache size, different server history. A direct 32 GB run on 0.1.60 is needed for an honest comparison.
+
+### Conclusion
+On "full" long context (~201k–207k tokens, 6 checkpoints) the model on 16 GB does not lose recall (6/6) and does not collapse the expert cache (94–99% hit at 4,497 slots). The main 16 GB deficit is confirmed structurally: cache ~2.7× smaller than 32 GB, but on this working set it is still sufficient. Open: whether a diverse agent workload (many different experts/files) behaves the same — needle uses homogeneous haystack.
+
+Links: `results/needle-v100-16gb-2026-11-18.json`, `logs/strata-needle-excerpt.txt`.
+
+
+
+===== journal/entries/005.md =====
+
+## No. 005 · 2026-11-18 · engine 0.1.60-cuda12 vs llama-dspine@d493f84 · A/B: Strata vs llama.cpp fork
+
+**Conditions:** V100-SXM2-16GB, driver 580.178.04, PCIe 3.0 x16, ECC 0, 300 W. Each run on the same GPU in turn (Strata stopped → llama-dspine; VRAM freed to ~5 MiB).
+
+**Configs:**
+- **Strata:** 0.2.15 / engine 0.1.60-cuda12 (`sm_70`), IQ3_S, 262,144, kv int8, kv-resident 32768, DFlash2 spec 6, expert cache 4,497 slots / 8.58 GiB, `STRATA_ROUTE_PRIOR=1.5` (post-tune config).
+- **llama-dspine A:** local build from `dspine@d493f84` (CUDA 12.9, `CMAKE_CUDA_ARCHITECTURES=70`, `cuobjdump` shows only `sm_70` cubins), `llama-server -m ...IQ3_S-00001-of-00002.gguf -ngl 99 --n-cpu-moe 48 --moe-cache-mib 6000 -c 262144 -ctk q8_0 -ctv q8_0 -fa on -np 1 --jinja -t 8`, port 8081. **Launch params not tuned** — first pass.
+
+**Harness:** `tools/ab_bench.py` (client, streaming, `temperature 0`, `include_usage`). Three cases: ~1k/8k/32k-token prompts, 256 generated tokens, warmup before series. Numbers are client-side TTFT and tok/s (class `client`), not Strata engine timings.
+
+### What worked
+- Both implementations bring the model up on V100 (`sm_70`) with 262,144 context and answer correctly over the API.
+- Strata shows stable decode ~89–95 tok/s and prefill rising with length (410 → 870 → 1,213 tok/s on 1k/8k/32k) — typical for its expert-profile prompt path + DFlash2.
+
+### What failed  (class: harness / unfinished experiment)
+- **Comparison is not fair** in Strata's favor: Strata was tuned (auto-tune + route prior), llama-dspine launched "by eye". A sweep is needed over `--moe-cache-mib`, `--moe-cache-cpu-share`, `--n-cpu-moe`, KV type (q4_0 frees VRAM for cache).
+  - **How to recognize it:** config A fixes specific numbers (48/6000/q8_0) with no sweep.
+  - **What to do instead:** run `dspine_sweep.sh` over a cache/KV grid and compare the best result.
+- llama-dspine is a depth-1 shallow clone of a fork of `Ajay9o9/llama.cpp` (branch `dspine`, commit `d493f84`, 2026-11-08); nothing newer in the fork, but ~1,918 commits behind its `master` ancestor and far from upstream `ggml-org/llama.cpp`. Build optimized for `sm_70`, codebase freshness is not.
+
+### Numbers (class client)
+
+| config | case | prompt t | gen t | TTFT s | prefill tok/s | decode tok/s |
+| --- | --- | ---: | ---: | ---: | ---: | ---: |
+| Strata 0.1.60 | short-1k | 886 | 179 | 2.16 | 410.3 | 91.4 |
+| dspine-A | short-1k | 886 | 221 | 7.85 | 112.9 | 18.6 |
+| Strata 0.1.60 | medium-8k | 6,214 | 233 | 7.14 | 869.7 | 89.3 |
+| dspine-A | medium-8k | 6,214 | 191 | 43.85 | 141.7 | 19.2 |
+| Strata 0.1.60 | long-32k | 24,359 | 184 | 20.09 | 1,212.5 | 94.6 |
+| dspine-A | long-32k | 24,359 | 146 | 177.28 | 137.4 | 18.7 |
+
+Ratio (dspine-A / Strata): prefill 0.28× / 0.16× / 0.11×, decode 0.20× / 0.22× / 0.20×.
+
+### Conclusion
+On this model (78 GB, 512 experts) and 16 GB VRAM, Strata beats untuned llama-dspine by ~an order of magnitude on prefill and ~5× on decode — expected: Strata uses an expert profile, a pre-filled VRAM cache, and a specialized prompt/decode path; llama-dspine config A relies on generic MoE offload (`--n-cpu-moe` + `--moe-cache-mib`). Follow-up: sweep llama-dspine (cache / CPU-share / KV) and, if needed, upstream-rebase the fork — but even tuned it is unlikely to match a specialized engine.
+
+Links: `results/ab-strata-0.1.60-2026-11-18.json`, `results/ab-dspine-A-2026-11-18.json`, `configs/dspine-ab-A.sh`, `tools/ab_bench.py`.
+
+
+
+===== journal/entries/006.md =====
+
+## No. 006 · 2026-11-21 · Lapilli 0.4.0 sm_70 (Basalt fork) vs Strata ref · non-anchor A/B: Qwen3.8-FN UD-IQ3_XXS basalt on V100 16GB
+
+**Conditions:** `linux1`, Ubuntu 22.04, Ryzen 5 5600G (AVX2, no AVX-512), 96 GiB RAM, NVMe, Tesla V100-SXM2-16GB, CUDA 12.9. Idle runs, one experiment at a time; Strata on `linux1` stopped during Lapilli tests. After the series a safe Lapilli config was restored (`kv int8`, `vram-reserve-mib 256`, spec 8, no lossy flags). (Host alias retained; no IP.)
+
+**Lapilli config:** `chris83-dev/lapilli-v100` @ `024d61c3`, built `sm_70` (`cmake -S . -B build70 -DCMAKE_CUDA_ARCHITECTURES=70 -DBASALT_MODELS=qwen4exp -DBUILD_TESTING=OFF`). Pack: `Qwen3.8-FN-UD-IQ3_XXS.basalt` from `jesdga/Qwen3.8-Flash-Next-Basalt` (87,602,085,467 bytes), **not in Lapilli's officially tested packs**. Launch (baseline): `bin/basalt serve <pack> --alias qwen3.8-flash-next-iq3_s --gpu 0 --kv int8 --max-context 262144 --mmap-experts --resident-experts --ram-reserve-mib 10240 --vram-reserve-mib 700 --port 8080`. API alias compatible with Strata: `qwen3.8-flash-next-iq3_s`.
+
+**Non-anchor:** different engine / pack format / quant / caching vs Strata GSQ-RCO IQ3_S GGUF; numbers are **not** canonical for the V100-16GB+IQ3_S anchor. Class `client` (streaming TTFT/tok/s), `tools/ab_bench.py`, n=4 median, `temperature 0`, `max_tokens 256`. Cases: warmup + `short-1k(886)`, `medium-8k(6214)`, `long-32k(24359)` prompt tokens.
+
+**Launch observations:** `weights 13.5/13.7 GiB on GPU + ~37.7 GiB system RAM`, `kv 0.7/4.0 GiB cuda0 elastic`, `ram-experts=50.5GB pool=5`, `hit ~61-74%`, `pcie 0.0%`. `sm_70` warnings: `mid_chain: device not covered (80 SMs, 98304 B optin smem; need 16, 101376): unfused kernels`; `fallback: GDN qkv+z without dense_tc_pair (types 14/14, 8/8)`; CPU without AVX-512.
+
+### What worked
+- Lapilli built and launched on V100-SXM2-16GB; `/v1/models` loaded; short completion smoke passed. Fork published: https://github.com/ildargiv/lapilli-v100 (commit `58c05f9c`), docs/results/tools added.
+- Baseline n=4 client: short 1.75 s TTFT / 507 prefill / 57.8 decode; medium 6.07 / 1025 / 75.4; long 20.88 / 1167 / 68.0.
+- B (`--kv k8v4`, **KV quality tradeoff**) — the only clear decode win: short 67.75 (+17.2%), medium 76.5 (+1.5%), long 74.15 (+9.0%); TTFT/prefill in noise.
+
+### What failed  (class: engine | config | hardware-limitation)
+- **Small VRAM expert cache on 16GB** (`class: hardware-limitation / engine`): dense ~13.7 GiB on GPU, hit 61–74%, pcie 0%. A (`vram-reserve-mib 256`) neutral. Signal: low `hit=` in done lines vs Strata 97.7–99.1%. What to do: change dense/experts/KV layout, not just reserve; need a 16GB profile with a visible budget.
+- **Lossy routing did not help** (`class: config / engine`): D `--route-prior 1.0` and E `--route-tail-skip 9` did not raise decode; worsened prefill/TTFT on medium/long (D med 978.65/6.35 s, long 1108.55/21.98 s; E med 979.25/6.35 s, long 1089.05/22.37 s). Signal: hit ~73% without growth. What to do: not default; re-evaluate only with profiling / other cache budget.
+- **`sm_70` kernel fallback** (`class: engine`): `mid_chain` unfused because smem 101376 > 98304; GDN qkv+z without `dense_tc_pair` (types 14/14, 8/8). Signal: warning at load. What to do: tiling/split for Volta 96KB smem, `sm_70 dense_tc_pair`.
+- **Spec sweep neutral** (`class: config`): C1 spec6 and C2 spec0 gave no stable decode win; drafting is not the main bottleneck.
+
+### Numbers (client, n=4 medians, ab_bench)
+
+| Experiment | Config | short dec | med dec | long dec | short TTFT | med TTFT | long TTFT | short pre | med pre | long pre |
+|---|---|---:|---:|---:|---:|---:|---:|---:|---:|---:|
+| Baseline | int8, res700, spec8 | 57.8 | 75.4 | 68.0 | 1.75 | 6.07 | 20.88 | 507.0 | 1025.0 | 1167.0 |
+| A vram256 | res256 | 52.4 | 76.45 | 67.9 | 1.75 | 6.07 | 20.885 | 507.15 | 1023.55 | 1166.45 |
+| B k8v4 | **KV quality tradeoff** | **67.75** | **76.5** | **74.15** | 1.75 | 6.07 | 20.915 | 506.9 | 1023.15 | 1164.95 |
+| C1 spec6 | spec6 | 56.85 | 76.6 | 67.65 | 1.75 | 6.055 | 20.96 | 506.65 | 1026.35 | 1162.25 |
+| C2 spec0 | spec0 | 68.15 | 75.75 | 67.55 | 1.75 | 6.085 | 21.08 | 506.4 | 1021.4 | 1155.55 |
+| D route-prior1 | **lossy** | 55.5 | 76.45 | 67.0 | 1.755 | 6.35 | 21.975 | 505.6 | 978.65 | 1108.55 |
+| E tail-skip9 | **lossy** | 55.75 | 76.8 | 68.4 | 1.75 | 6.345 | 22.37 | 505.9 | 979.25 | 1089.05 |
+
+**Strata ref (not apples-to-apples):** Strata 0.1.60-cuda12, GSQ-RCO IQ3_S GGUF, kv int8, kv-resident 32768, spec 6, dflash2 q4_0-selq4, cache 4497/8.58 GiB, hit 97.7–99.1%, **n=1 client** (`results/ab-strata-0.1.60-2026-11-18.json`): short 410.3/91.4, medium 869.7/89.3, long 1212.5/94.6 (prefill/decode tok/s). Lapilli base is better prefill/TTFT on short/medium, but decode −14…−26% even on B.
+
+### Conclusion (learned today; still unexplained)
+- Lapilli (Basalt fork) is workable on V100 16GB `sm_70`, but decode is limited by the small VRAM expert cache (hit 61–74%). Flag tuning yields little; the only substantive win is k8v4 with a quality tradeoff.
+- Unmeasured/unexplained: real quality degradation on k8v4; whether `mid_chain`/`dense_tc_pair` can return on `sm_70` without big regressions; how much VRAM other dense/experts layouts free; behavior on Lapilli's officially tested packs (UD-Q4_K_XL / IQ3_S).
+- A 16GB fork is best kept measurement-first: VRAM/cache-budget visibility, a 16GB preset with honest warnings, `sm_70` kernel work, then repeated A/B.
+
+Links: fork https://github.com/ildargiv/lapilli-v100 @ `58c05f9c`, raw results in fork `results/v100-16gb-linux/`, notes `docs/v100-16gb-linux.md`, `results/ab-strata-0.1.60-2026-11-18.json`. (Raw host-side `/tmp/...` paths in the original are not repo files.)
+
+
+
+===== journal/entries/007.md =====
+
+## No. 007 · 2026-11-22 · engine Lapilli 0.4.0 sm_70 (Basalt fork, ildargiv/lapilli-v100@ca6a56b8) · Lapilli on V100 16GB: OOM root cause, stable kv-resident config
+
+> **Note (append-only history).** The original record of No. 007 was saved with broken encoding (UTF-8 → `?`, control characters) and broken code blocks in its non-English sections. Structural damage (encoding, code blocks, `apt-get`, `Raw`, header) was restored **without changing any numbers**; reconstruction of the unrecoverable original text is recorded in **[Correction to No. 007 — entry No. 010](010.md)** (append-only, RULES #1). This English rendering is faithful; measured figures unchanged.
+
+**Conditions:** same as 006 (V100-SXM2-16GB, Ryzen 5 5600G, 96 GiB RAM, Ubuntu 22.04, NVMe).
+**Config:** non-anchor (client TTFT/tok/s, n=4, `temperature 0`, `max_tokens 256`), deterministic quality-smoke (20 prompts); `--kv int8 --kv-resident 32768 --max-context 262144 --mmap-experts --resident-experts --ram-reserve-mib 10240 --vram-reserve-mib 700`.
+
+- **Kind:** mixed (bench / engine / config / ops)
+- **Hardware:** same as 006 (V100-SXM2-16GB, Ryzen 5 5600G, 96GB RAM, Ubuntu 22.04, NVMe)
+- **Engine:** Lapilli 0.4.0 sm_70 (Basalt fork, ildargiv/lapilli-v100@ca6a56b8)
+- **Class:** non-anchor (client TTFT/tok/s, n=4), deterministic quality smoke (20 prompts)
+- **Number class:** `client`, n=4 median.
+
+## Summary
+
+Found 16GB OOM root cause (auto expert cache 9.25–9.58 GiB leaving no prompt-chunk VRAM); stabilized with `--kv-resident 32768 --vram-reserve-mib 700`; F n=4 matched baseline speed without restarts; adaptive flags gave no gain; k8v4 incompatible with kv-resident; fork/docs updated, model removed after tests.
+
+## What changed since 006
+
+(Original prose in this section was damaged; reconstruction in [No. 010](010.md). Confirmed facts: stable-config stabilization + systemd `lapilli.service`, `Restart=on-failure`, `/home/linux1/lapilli/run-serve.sh`.)
+
+## Stable config (F)
+
+```bash
+bin/basalt serve /path/to/Qwen3.8-FN-UD-IQ3_XXS.basalt \
+  --alias qwen3.8-flash-next-iq3_s \
+  --gpu 0 --kv int8 --kv-resident 32768 --max-context 262144 \
+  --mmap-experts --resident-experts \
+  --ram-reserve-mib 10240 --vram-reserve-mib 700 \
+  --port 8080
+```
+
+Load observations: kv 1.0 GiB cuda0 solo=262144, kv-resident=32768, expert cache 4602 slots / 8.82 GiB, hit ~59–74%, pcie 0.0%.
+
+## Results (client, n=4, medians)
+
+| Exp | short prefill/dec/TTFT | medium prefill/dec/TTFT | long prefill/dec/TTFT | Notes |
+|---|---:|---:|---:|---|
+| F stable (int8, kv-resident 32768, res700) | 497.3 / 67.75 / 1.78 s | 1032.5 / 75.95 / 6.02 s | 1174.0 / 70.35 / 20.75 s | no OOM, stable |
+| G stable + adapt-every1/swaps96 | 496.7 / 67.7 / 1.79 s | 1031.9 / 75.15 / 6.03 s | 1173.0 / 68.25 / 20.77 s | no gain |
+
+## Strata ref (n=1, 0.1.60-cuda12, not apples-to-apples)
+
+| Case | Strata prefill/dec/hit | Lapilli F prefill/dec/hit |
+|---|---:|---:|
+| short-1k | 410.3 / 91.4 / 97.7% | 497.3 / 67.8 / ~59–71% |
+| medium-8k | 869.7 / 89.3 / ~98% | 1032.5 / 76.0 / ~73% |
+| long-32k | 1212.5 / 94.6 / 99.1% | 1174.0 / 70.4 / ~73–74% |
+
+Cache similar (Strata 4497/8.58 GiB, Lapilli 4602/8.82 GiB), but hit gap large; decode gap remains.
+
+## k8v4
+
+- Old B (21.11, pre-kv-resident stable config): decode 67.75/76.5/74.15, TTFT unchanged.
+- On stable config with `--kv-resident 32768`, `--kv k8v4` fails to start: `--kv k8v4 does not support --kv-resident streaming (yet)`.
+- Base int8 quality smoke 20/20. k8v4 smoke on stable config not completed due to incompatibility.
+
+## Ops / cleanup
+
+- `apt-get clean` freed ~0.8–1G on `/`.
+- After tests, by user request: `lapilli.service` stopped/disabled, model `/home/linux1/models/lapilli` removed; disk ~99G free. Basalt install `/home/linux1/lapilli` and fork `/home/linux1/lapilli-v100-fork` kept; only model removed.
+
+## Links
+
+- Fork commit: ildargiv/lapilli-v100@ca6a56b8
+- Docs: `docs/v100-16gb-linux.md` in fork
+- Raw (fork ildargiv/lapilli-v100, `results/v100-16gb-linux/`): `F-kvres32768-res700-2026-11-22-*`, `G-adapt1-sw96-res700-2026-11-22-*`, `probe-kvres-res700-2026-11-22.json`, `quality-k8v4-*`
+
+### Conclusion
+
+OOM on 16 GB is not the model, it is VRAM contention: the auto expert cache eats what is needed for prompt-chunk. Fixed by `--kv-resident` + VRAM reserve; no speed lost. Anchor not moved.
+
+Links: this repo `results/` for 007 is empty; raw in fork `ildargiv/lapilli-v100`, `configs/` in fork. See [No. 010](010.md).
+
+
+
+===== journal/entries/008.md =====
+
+## No. 008 · 2026-11-23 · engine Unsloth llama.cpp PR #390 (`mtp-fixes`, b1-8aa2f23, CUDA sm_70) · Inkling-2-Mini UD-IQ3_XXS on V100 16GB via llama.cpp (smoke + max context + n=4)
+
+**Conditions:** V100-SXM2-16GB (`sm_70`, 16GB HBM2), Ryzen 5 5600G, 96GB RAM, Ubuntu 22.04, driver 580.178.04, CUDA 12.9.
+**Config:** `-ngl 999 -n 128 -s 1 --temp 0 -st --simple-io`; model `unsloth/Inkling-2-Mini-GGUF` / `Inkling-2-Mini-UD-IQ3_XXS.gguf` (IQ3_XXS, 3.0625 bpw, 10.86 GiB, arch `inkling2`).
+**Number class:** `engine` (llama.cpp perf counters: Prompt/Generation t/s), n=4, **non-anchor**.
+
+- **Kind:** mixed (probe / bench / engine / config)
+- **Hardware:** V100-SXM2-16GB (`sm_70`, 16GB HBM2), Ryzen 5 5600G, 96GB RAM, Ubuntu 22.04, driver 580.178.04, CUDA 12.9
+- **Engine:** Unsloth llama.cpp PR #390 (`mtp-fixes`), build `b1-8aa2f23`, CUDA `sm_70`, `llama-cli --simple-io -st`
+- **Model:** `unsloth/Inkling-2-Mini-GGUF` / `Inkling-2-Mini-UD-IQ3_XXS.gguf` (IQ3_XXS, 3.0625 bpw, 10.86 GiB, arch `inkling2`)
+- **Class:** `engine`, n=4, non-anchor
+
+## Summary
+
+Inkling-2-Mini UD-IQ3_XXS runs on V100 16GB via Unsloth llama.cpp PR #390 (`sm_70`): ~90/35.8 t/s pp/tg at c=2048 f16; max verified context 229376 with q4_0 KV + `ub32` on real prompt+128 gen (n=4), with compute buffer/ubatch as the main ceiling.
+
+**Why this path.** Checked running Inkling-2-Mini on 16GB V100. `ninfer-3090` did not fit this quant (converter `inkling2_gguf` crashes on `ffn_gate_up_exps.scale` for IQ2_XXS layers of UD-IQ3_XXS); mainline llama.cpp does not support `inkling2` (`blk.24.attn_q.weight not found`). Working path — Unsloth llama.cpp PR #390 (`mtp-fixes`, `b1-8aa2f23`, CUDA `sm_70`). The model loads on V100 16GB (`-ngl 999`) and generates. Max context depends not only on KV but also on compute/pp buffer: f16 KV + default ub → up to ~34816; q4_0 KV + ub64 → up to ~229376 on `Hi -n 1` probe; on real workload (prompt+128 gen) 229376 q4_0 ub64 OOMs, 229376 q4_0 ub32 passes n=4.
+
+## Why this path (details)
+
+- **ninfer-3090:** built `sm_70`, but `tools.convert --recipe inkling2_gguf` on UD-IQ3_XXS refused: `Inkling2Error: layer 0 has unexpected tensors ['ffn_gate_up_exps.scale']`. IQ2_XXS gate_up_exps has per-expert F32 scale; converter expected scale only for NVFP4.
+- **mainline llama.cpp:** built `sm_70`, but does not load `general.architecture=inkling2` (`check_tensor_dims: tensor 'blk.24.attn_q.weight' not found`).
+- **Unsloth llama.cpp PR #390:** supports Inkling2, GGUF loads directly. Chosen as practical path for 16GB smoke/max-context.
+
+## Max context probe (V100 16GB, `-ngl 999`)
+
+| Config | Probe | Result |
+|---|---|---|
+| f16 KV, default ub | c=32768 | OK |
+| f16 KV, default ub | c=34816 | OK |
+| f16 KV, default ub | c=35328 | abort/core dump |
+| f16 KV, default ub | c=35840+ | cudaMalloc OOM (compute/pp buffer) |
+| q8_0 KV, default ub | c=65536 | cudaMalloc OOM (~6508 MiB) |
+| q8_0 KV, ub=256 | c=65536 | OK |
+| q8_0 KV, ub=256 | c=131072 | cudaMalloc OOM (~6422 MiB) |
+| q8_0 KV, ub=128 | c=131072 | cudaMalloc OOM (~3211 MiB) |
+| q4_0 KV, ub=128 | c=131072 | OK |
+| q4_0 KV, ub=64 | c=196608 | OK |
+| q4_0 KV, ub=64 | c=229376 | OK (`Hi -n 1`) |
+| q4_0 KV, ub=64 | c=233472 | abort/core dump |
+| q4_0 KV, ub=64 | c=237568+ | cudaMalloc OOM |
+| q4_0 KV, ub=64 | c=229376, real prompt+128 gen | CUDA OOM |
+| q4_0 KV, ub=32 | c=229376, real prompt+128 gen | OK, n=4 |
+
+Observation: context ceiling is limited not only by KV but by compute/pp buffer; reducing `-ub` gives a large max-ctx win.
+
+## Bench (engine, n=4, medians)
+
+Prompt: `Write a short summary of what a GPU is.`; `-n 128 -ngl 999 -s 1 --temp 0 -st --simple-io`.
+
+| Case | ctx | KV | ub | prompt t/s median (runs) | gen t/s median (runs) |
+|---|---:|---|---:|---:|---:|
+| c2048-f16 | 2048 | f16 | default | 90.0 [90.0,90.1,89.8,89.9] | 35.8 [35.8,35.8,35.8,35.8] |
+| c34816-f16-ub256 | 34816 | f16 | 256 | 90.0 [90.2,89.9,90.0,90.1] | 35.8 [35.8,35.8,35.8,35.9] |
+| c131072-q4_0-ub128 | 131072 | q4_0 | 128 | 88.5 [88.0,88.5,88.5,88.6] | 34.1 [34.2,34.1,34.1,34.1] |
+| c229376-q4_0-ub32-max | 229376 | q4_0 | 32 | 88.6 [88.7,88.4,88.5,88.7] | 34.2 [34.2,34.2,34.2,34.2] |
+
+## Caveats
+
+- **Non-anchor:** different engine/model; do not compare directly with the Lapilli/Basalt Qwen3.8 anchor.
+- **Engine class:** llama.cpp perf counters, not client TTFT/HTTP.
+- Short prompt + 128 gen is smoke/throughput sanity, not full long-context quality/latency bench.
+- `-ub 32/64/128/256` affects prefill/compute footprint; max-context results valid for the stated settings.
+- `ninfer` remains the target engine for Inkling2, but for UD-IQ3_XXS on this path there is a converter blocker.
+
+## Raw
+
+- Results: `results/inkling2-ud-iq3_xxs-llama-cpp-v100-16gb/bench.json`
+- Logs: `logs/inkling2-ud-iq3_xxs-llama-cpp-v100-16gb/`
+
+
+
+===== journal/entries/009.md =====
+
+## No. 009 · 2026-11-28 · FBR RAM Downloader v0.1.2 + ComfyUI 0.45.0 · HBM OC 1053 MHz on V100 16GB: small gain, two uncorrectable ECC
+
+**Conditions:** Tesla V100-SXM2-16GB, Ubuntu 22.04.5, kernel 6.8.0-149-generic, driver 580.178.04, Ryzen 5 5600G, **74 GiB RAM** (entry No. 001–008 record 96 GiB; this entry records 74 GiB on 2026-11-28, **unverified hardware change**), NVMe. Single tests, server otherwise idle. After the OC series, frequency restored to stock, `v100-unlock.service` disabled.
+
+**OC config:** [FBR RAM Downloader v0.1.2](https://github.com/FBR-ROM/FBR-RAM-Downloader), `v100-unlock apply` (**877.5 → 1053.0 MHz, +20%, metered**). Change is volatile: reboot/restore returns stock. (Tool is "FBR RAM Downloader"; the subcommand is `v100-unlock`.)
+
+**Non-anchor:** LLM part is client HTTP A/B with memory-clock switching, not `strata bench run` on the anchor protocol; image part is a different engine/workload (ComfyUI + Qwen Image 2.1), not Strata. Numbers not mixed with the anchor series.
+
+### What worked
+
+- **HBM OC applied cleanly.** `v100-unlock` raised clock to 1053.0 MHz, metered 1053.0, no apply errors; restore returned 877.5 MHz. Repeatable; see `logs/v100-16gb-hbm-oc-qwen-image-21-2026-11-28.txt`.
+- **Small LLM decode gain on Strata.** 8 paired 400-token decodes, alternating 1053/877: 1053 mean **59.96 tok/s** (median 60.25, σ 1.40), 877 mean **56.83** (median 57.80, σ 2.56), paired diff **+3.14 tok/s (+5.52%)**. Prefill ~1223 t, 3 pairs: +1.52% (within noise). Class `client`.
+- **Qwen Image 2.1 int8 ran on stock 2048×2048.** ComfyUI 0.45.0, torch 2.14.1+cu126, `--lowvram`, 20 steps, euler/simple, cfg 1. Stock A/B v2 (different seeds, no cache): `--lowvram` **503.4 s**, `--lowvram --fp16-vae` 538.4 s, `--lowvram --async-offload --fp16-vae --reserve-vram 1` 541.9 s, `--fp16-vae` 542.3 s. All ok. Class `engine` (ComfyUI history exec_ms).
+
+### What failed
+
+- **Uncorrectable ECC under LLM concurrency at 1053 MHz** (`class: hardware / config`).
+  - What broke: during a 4×200-token concurrency A/B, a request at 1053 MHz got HTTP 503; Strata engine reported uncorrectable ECC and crashed.
+  - **How to recognize it:** `uncorrectable ECC error` / 503 in Strata/server log; `nvidia-smi -q -d ECC` shows rising uncorrected volatile/aggregate.
+  - **What to do instead:** restore stock `v100-unlock restore`, reboot to clear volatile, do not use 1053 MHz on this card.
+- **Uncorrectable HBM DBE under ComfyUI 2048×2048 at 1053 MHz** (`class: hardware / config`).
+  - What broke: Qwen Image 2.1 2048×2048 at 1053 MHz did not complete; ComfyUI died, GPU required reset.
+  - **How to recognize it:** dmesg `Xid 48` (DBE framebuffer, physAddr 0x21d4ec20, FBPA 0 subpartition 1), `Xid 171` (HBM uncorrectable DRAM), `Xid 63` (page retirement, reboot to activate), `Xid 154` (GPU Reset Required); `nvidia-smi` volatile uncorrected 1, aggregate 2.
+  - **What to do instead:** immediately `v100-unlock restore`, stop workload, reboot; keep stock 877.5 MHz. Treat a card with aggregate uncorrected ECC as degraded pending diagnostics/replacement.
+- **First ComfyUI A/B invalid due to cache** (`class: harness`).
+  - What broke: 4 configs returned ~668 ms exec_ms / 15.02 s wall — identical, because the same prompt/seed/graph was cached by ComfyUI.
+  - **How to recognize it:** `exec_ms` < 1 s for 2048×2048/20 steps; identical times across configs.
+  - **What to do instead:** vary seed/input each run; verify `execution_cached` does not cover working nodes.
+
+### Numbers
+
+#### LLM Strata A/B (client HTTP, not anchor, n stated)
+
+| Mode | Decode 400 tok mean | Prefill ~1223 tok mean | Note |
+|---|---:|---:|---|
+| 1053 MHz | 59.96 tok/s (n=8) | 628.67 tok/s (n=3) | +5.52% decode paired mean |
+| 877.5 MHz | 56.83 tok/s (n=8) | 619.27 tok/s (n=3) | stock |
+
+Concurrency 4×200: 1053 r1 49.40 agg tok/s; 877 r1 47.03, r2 47.18; 1053 r2 — HTTP 503 / ECC crash.
+
+#### Qwen Image 2.1 2048×2048, 20 steps, ComfyUI (engine exec_ms)
+
+| Config | Seed | Exec | Status |
+|---|---:|---:|---|
+| `--lowvram` | 1001 | 503.4 s | ok |
+| `--lowvram --fp16-vae` | 1003 | 538.4 s | ok |
+| `--lowvram --async-offload --fp16-vae --reserve-vram 1` | 1002 | 541.9 s | ok |
+| `--fp16-vae` (no `--lowvram`) | 1004 | 542.3 s | ok |
+| `--lowvram` @ 1053 MHz | 2001 | — | fail — uncorrectable ECC, Xid 48/171/63/154 |
+
+### Conclusion (learned today; still unexplained)
+
+- On this V100 16GB, HBM OC to 1053 MHz is **technically applicable but practically dangerous**: small LLM decode gain (+~5.5% mean, high variance) and zero/negative on the tested ComfyUI set, at the cost of two uncorrectable ECC events and aggregate ECC rising from 1 to 2.
+- For Qwen Image 2.1 2048×2048 on 16GB V100 the best tested run is plain `--lowvram`; extra flags did not help.
+- Unexplained: whether +5.5% decode is repeatable on other workloads/long context; whether a stable intermediate clock below 1053 exists (tool does not provide one); how degraded HBM is after page retirement. Without dedicated HBM diagnostics, HBM OC is considered unacceptable.
+
+Links: `results/v100-16gb-hbm-oc-qwen-image-21-2026-11-28.json`, `logs/v100-16gb-hbm-oc-qwen-image-21-2026-11-28.txt`, [FBR RAM Downloader v0.1.2](https://github.com/FBR-ROM/FBR-RAM-Downloader/releases/tag/v0.1.2).
+
+
+
+===== journal/entries/010.md =====
+
+## No. 010 · 2026-11-29 · engine Lapilli 0.4.0 sm_70 (Basalt fork, ildargiv/lapilli-v100@ca6a56b8) · Correction to No. 007: encoding damage restored; numbers unchanged
+
+**Conditions:** entry No. 007 (2026-11-22) was saved with broken encoding (UTF-8 → `?`, control characters) and broken code blocks in its non-English sections; structural damage restored in No. 007 itself, and this entry (append-only, RULES #1) records reconstruction of unreadable text. This English-only rendering preserves all measured numbers; the original-language text was not recoverable verbatim.
+**Config:** no changes; see `configs` in fork `ildargiv/lapilli-v100`.
+
+### What worked
+
+- In No. 007 restored (without changing any numbers): code blocks (```bash … ```), `apt-get clean`, `Raw: results/…`, header per `TEMPLATE.md`, conditions/config/class.
+- All measured numbers of entry 007 re-verified against raw in fork `ildargiv/lapilli-v100` `results/v100-16gb-linux/` (F/G n=4, probe, k8v4, quality 20/20): **no discrepancies**.
+
+### What failed  (class: operator / harness)
+
+- **Encoding damage in entry 007.** Original non-English sections and code fragments turned into `?`/control characters on save; original text cannot be restored from the repo.
+  - **How to recognize it:** `?????`, `\u0001`, broken ` ``` ` / `apt-get`, `Raw: esults`.
+  - **What to do instead:** reconstruction below; the author's original is only with the operator.
+
+### Correction (what No. 007 claims, verified against facts)
+
+- **16 GB OOM root cause:** auto expert cache held ~4,831–5,002 slots (9.25–9.58 GiB); on 8k/32k prefill no VRAM remained for prompt chunk (`cudaMalloc`/mmq out of memory, reproducible).
+- **Stabilization (F):** `--kv int8 --kv-resident 32768 --max-context 262144 --mmap-experts --resident-experts --ram-reserve-mib 10240 --vram-reserve-mib 700`. F n=4 stable, no restarts, no OOM; per "k8v4 / Old B" section, speed not worse than variant without kv-resident.
+- **Adaptivity:** `--adapt-every 1 --adapt-swaps 96` (G n=4) no gain, hit ~73%.
+- **k8v4:** `--kv k8v4` incompatible with `--kv-resident` in tested build (fails to start); k8v4 smoke on stable config not completed; base int8 quality smoke 20/20.
+- **Cache:** Strata 4497 / 8.58 GiB vs Lapilli 4602 / 8.82 GiB; hit gap persists.
+- **Ops:** systemd `lapilli.service` (enabled, `Restart=on-failure`), `/home/linux1/lapilli/run-serve.sh`; model removed on request; Lapilli install and fork `lapilli-v100-fork` kept; `apt-get clean`.
+- **Not asserted:** exact wording of individual original phrases (incl. "What changed since 006") is not recoverable verbatim; factual content of No. 007 is not contradicted.
+
+### Numbers
+
+See tables in No. 007 (F/G, Strata ref, k8v4). This entry adds **no new numeric results**.
+
+### Conclusion
+
+The damage is technical (encoding/markup), not measurement. No. 007 content and its raw data are intact; facts verified. Anchor not moved.
+
+Links: [No. 007](007.md), raw fork `ildargiv/lapilli-v100` `results/v100-16gb-linux/`.
