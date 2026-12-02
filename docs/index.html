@@ -62,7 +62,7 @@ Long-context recall is intact: needle test <strong>6/6</strong> at ~201k–207k 
 <li><strong>Maintainer:</strong> <a href="https://github.com/ildargiv">ildargiv</a> (Ildar Gaisin) · <strong>License:</strong> <a href="https://github.com/ildargiv/ai-flight-log-v100-16gb/blob/main/LICENSE">MIT</a></li>
 <li><strong>Language:</strong> English (US). Numbers are standardized; units are explicit. Original-language fragments in raw <code>logs/</code> are preserved verbatim as evidence.</li>
 </ul>
-<p><strong>Last updated:</strong> 2026-12-02 · <strong>Last journal entry:</strong> <a href="journal/012.html">012</a> (2026-12-02) · <strong>Started:</strong> 2026-11-18 · <strong>Entries:</strong> 12 · <strong>Last correction:</strong> <a href="journal/010.html">010</a> (2026-11-29)</p>
+<p><strong>Last updated:</strong> 2026-12-02 · <strong>Last journal entry:</strong> <a href="journal/013.html">013</a> (2026-11-23, ported 2026-12-02) · <strong>Started:</strong> 2026-11-18 · <strong>Entries:</strong> 13 · <strong>Last correction:</strong> <a href="journal/010.html">010</a> (2026-11-29)</p>
 <hr>
 <h2 id="table-of-contents">Table of contents</h2>
 <ul>
@@ -447,6 +447,12 @@ Protocol: strata bench run, standard-v1
 <td><a href="journal/012.html">012</a></td>
 <td>Lapilli v0.8.0-v100.1 sm_70</td>
 <td><strong>Inkling 2 Mini ctx ladder.</strong> 262k/384k servers load but long needle prefill <strong>stalls</strong> (~713–715 s, 0 layers served, no OOM/disk); 262k 3/3 HTTP 503; 384k incomplete; 512k+ not run.</td>
+</tr>
+<tr>
+<td>2026-11-23</td>
+<td><a href="journal/013.html">013</a></td>
+<td>0.1.60-cuda12 (Control 0.1.61)</td>
+<td><strong>Ported from the 32 GB log (No. 019).</strong> 16 GB SXM2 on the anchor host: 78 GB IQ3_S at 262,144 still serves; expert cache <strong>4,447 slots / 8.48 GiB</strong> (vs 15,289 / 24.4 GiB), hit <strong>62–79%</strong>; prefill 624/670 (4k), 1274 (17k), decode 53.0/66.2/64.4; <code>under-traffic</code>, non-anchor.</td>
 </tr>
 </tbody>
 </table>

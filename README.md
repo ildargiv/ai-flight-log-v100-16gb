@@ -19,7 +19,7 @@ Long-context recall is intact: needle test **6/6** at ~201k–207k tokens, exper
 - **Maintainer:** [ildargiv](https://github.com/ildargiv) (Ildar Gaisin) · **License:** [MIT](LICENSE)
 - **Language:** English (US). Numbers are standardized; units are explicit. Original-language fragments in raw `logs/` are preserved verbatim as evidence.
 
-**Last updated:** 2026-12-02 · **Last journal entry:** [012](journal/entries/012.md) (2026-12-02) · **Started:** 2026-11-18 · **Entries:** 12 · **Last correction:** [010](journal/entries/010.md) (2026-11-29)
+**Last updated:** 2026-12-02 · **Last journal entry:** [013](journal/entries/013.md) (2026-11-23, ported 2026-12-02) · **Started:** 2026-11-18 · **Entries:** 13 · **Last correction:** [010](journal/entries/010.md) (2026-11-29)
 
 ---
 
@@ -224,6 +224,7 @@ Anchor entries (class `engine`/`client` labelled inside; full detail in each ent
 | 2026-11-29 | [010](journal/entries/010.md) | Lapilli 0.4.0 sm_70 | **Correction to 007.** Encoding/format restored, **no numbers changed**; figures re-verified against raw; append-only. |
 | 2026-12-02 | [011](journal/entries/011.md) | Lapilli v0.8.0-v100.1 sm_70 | **Inkling 2 Mini NVFP4-DQ8 quality.** 10×2 auto-check battery **20/20**, greedy seed 1, reasoning off; 17.1 GiB weights (6.1 VRAM + 11.0 RAM); short sanity check, not full quality. |
 | 2026-12-02 | [012](journal/entries/012.md) | Lapilli v0.8.0-v100.1 sm_70 | **Inkling 2 Mini ctx ladder.** 262k/384k servers load but long needle prefill **stalls** (~713–715 s, 0 layers served, no OOM/disk); 262k 3/3 HTTP 503; 384k incomplete; 512k+ not run. |
+| 2026-11-23 | [013](journal/entries/013.md) | 0.1.60-cuda12 (Control 0.1.61) | **Ported from the 32 GB log (No. 019).** 16 GB SXM2 on the anchor host: 78 GB IQ3_S at 262,144 still serves; expert cache **4,447 slots / 8.48 GiB** (vs 15,289 / 24.4 GiB), hit **62–79%**; prefill 624/670 (4k), 1274 (17k), decode 53.0/66.2/64.4; `under-traffic`, non-anchor. |
 
 Machine-readable index: [`journal/feed.jsonl`](journal/feed.jsonl). Full human index:
 [`journal/README.md`](journal/README.md).

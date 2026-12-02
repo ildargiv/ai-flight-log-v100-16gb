@@ -143,6 +143,13 @@ fragments preserved as evidence. <strong>Append-only</strong> — corrections ar
 <td>failure / bench + engine, non-anchor</td>
 <td>Inkling 2 Mini ctx ladder 262k/384k: servers load but long needle prefill stalls (~713–715s, 0 layers served, no OOM/disk wait); 262k 3/3 HTTP 503, 384k incomplete; 512k+ not run.</td>
 </tr>
+<tr>
+<td><a href="013.html">013</a></td>
+<td>2026-11-23</td>
+<td>0.1.60-cuda12 (Control 0.1.61)</td>
+<td>mixed / bench + config + hardware + harness, non-anchor</td>
+<td>Ported from the 32 GB log No. 019: 16 GB SXM2 in the anchor host; 78 GB IQ3_S at 262,144 serves; expert cache 4,447 slots / 8.48 GiB (32 GB: 15,289 / 24.4 GiB), hit 62–79%; prefill 624/670 (4k), 1274 (17k), decode 53.0/66.2/64.4; <code>under-traffic</code>.</td>
+</tr>
 </tbody>
 </table>
 <p><strong>Headline:</strong> <strong>16 GB does not cost throughput, it costs cache.</strong> See <a href="../index.html#headline-result"><code>../README.md</code></a>.</p>

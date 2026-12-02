@@ -1,0 +1,290 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>No. 013 · 2026-11-23 · engine 0.1.60-linux-x86_64-cuda-cuda12 (Control 0.1.61) · 32 GB card swapped for a 16 GB SXM2 on the anchor host: expert cache 3.4× smaller, 4k prefill half the anchor, decode holds</title>
+<meta name="description" content="No. 013 · 2026-11-23 · engine 0.1.60-linux-x8664-cuda-cuda12 Control 0.1.61 · 32 GB card swapped for a 16 GB SXM2 on the anchor host: expert cache 3.4× sma…">
+<meta name="keywords" content="Tesla V100 SXM2 16GB, NVIDIA V100 16GB, Tesla V100 16GB, Volta sm_70, CUDA sm_70, LLM inference, Qwen3.8-Flash-Next, Qwen3.8-Flash-Next IQ3_S, Qwen3.8-FN UD-IQ3_XXS, qwen4exp, GGUF, IQ3_S, UD-IQ3_XXS, Mixture-of-Experts, MoE, 512 experts, expert cache, Strata engine, Strata 0.1.60, Lapilli, Basalt, Lapilli 0.4.0 sm_70, llama.cpp sm_70, Unsloth llama.cpp PR 390, llama-dspine, Inkling-2-Mini, Qwen Image 2.1, ComfyUI, FBR v100-unlock, HBM2, HBM overclock, uncorrectable ECC, V100 16GB benchmark, KV cache int8, kv-resident, k8v4, q4_0, f16, mmap-experts, DFlash2 speculative decoding, STRATA_ROUTE_PRIOR, 262144 context, needle-in-a-haystack, long context, standard-v1, n=4, engine class, client class, append-only flight log, GPU benchmark, V100 driver 580.178.04, CUDA 12.9, sm_70">
+<meta name="author" content="Ildar Gaisin">
+<meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1">
+<meta name="theme-color" content="#0b3d91">
+<meta name="color-scheme" content="light dark">
+<meta name="generator" content="build_site.py">
+<link rel="canonical" href="https://ildargiv.github.io/ai-flight-log-v100-16gb/journal/013.html">
+<link rel="stylesheet" href="../assets/style.css">
+<link rel="alternate" type="application/feed+json" title="Flight-log JSONL feed" href="../data/feed.jsonl">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="AI Flight Log V100 16GB">
+<meta property="og:title" content="No. 013 · 2026-11-23 · engine 0.1.60-linux-x86_64-cuda-cuda12 (Control 0.1.61) · 32 GB card swapped for a 16 GB SXM2 on the anchor host: expert cache 3.4× smaller, 4k prefill half the anchor, decode holds">
+<meta property="og:description" content="No. 013 · 2026-11-23 · engine 0.1.60-linux-x8664-cuda-cuda12 Control 0.1.61 · 32 GB card swapped for a 16 GB SXM2 on the anchor host: expert cache 3.4× sma…">
+<meta property="og:url" content="https://ildargiv.github.io/ai-flight-log-v100-16gb/journal/013.html">
+<meta property="og:locale" content="en_US">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="No. 013 · 2026-11-23 · engine 0.1.60-linux-x86_64-cuda-cuda12 (Control 0.1.61) · 32 GB card swapped for a 16 GB SXM2 on the anchor host: expert cache 3.4× smaller, 4k prefill half the anchor, decode holds">
+<meta name="twitter:description" content="No. 013 · 2026-11-23 · engine 0.1.60-linux-x8664-cuda-cuda12 Control 0.1.61 · 32 GB card swapped for a 16 GB SXM2 on the anchor host: expert cache 3.4× sma…">
+
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "Article", "headline": "No. 013 · 2026-11-23 · engine 0.1.60-linux-x86_64-cuda-cuda12 (Control 0.1.61) · 32 GB card swapped for a 16 GB SXM2 on the anchor host: expert cache 3.4× smaller, 4k prefill half the anchor, decode holds", "name": "No. 013 · 2026-11-23 · engine 0.1.60-linux-x86_64-cuda-cuda12 (Control 0.1.61) · 32 GB card swapped for a 16 GB SXM2 on the anchor host: expert cache 3.4× smaller, 4k prefill half the anchor, decode holds", "datePublished": "2026-11-23", "dateModified": "2026-11-23", "inLanguage": "en", "author": {"@id": "https://ildargiv.github.io/ai-flight-log-v100-16gb/#org"}, "publisher": {"@id": "https://ildargiv.github.io/ai-flight-log-v100-16gb/#org"}, "isPartOf": {"@id": "https://ildargiv.github.io/ai-flight-log-v100-16gb/#dataset"}, "license": "https://github.com/ildargiv/ai-flight-log-v100-16gb/blob/main/LICENSE", "url": "https://ildargiv.github.io/ai-flight-log-v100-16gb/journal/013.html", "isBasedOn": "https://github.com/ildargiv/ai-flight-log-v100-16gb/blob/main/journal/entries/013.md", "keywords": ["Tesla V100 SXM2 16GB", "NVIDIA V100 16GB", "Tesla V100 16GB", "Volta sm_70", "CUDA sm_70", "LLM inference", "Qwen3.8-Flash-Next", "Qwen3.8-Flash-Next IQ3_S", "Qwen3.8-FN UD-IQ3_XXS", "qwen4exp", "GGUF", "IQ3_S", "UD-IQ3_XXS", "Mixture-of-Experts", "MoE", "512 experts", "expert cache", "Strata engine", "Strata 0.1.60", "Lapilli", "Basalt", "Lapilli 0.4.0 sm_70", "llama.cpp sm_70", "Unsloth llama.cpp PR 390", "llama-dspine", "Inkling-2-Mini", "Qwen Image 2.1", "ComfyUI", "FBR v100-unlock", "HBM2", "HBM overclock", "uncorrectable ECC", "V100 16GB benchmark", "KV cache int8", "kv-resident", "k8v4", "q4_0", "f16", "mmap-experts", "DFlash2 speculative decoding", "STRATA_ROUTE_PRIOR", "262144 context", "needle-in-a-haystack", "long context", "standard-v1", "n=4", "engine class", "client class", "append-only flight log", "GPU benchmark", "V100 driver 580.178.04", "CUDA 12.9", "sm_70"], "articleSection": "Flight log"}</script><script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Home", "item": "https://ildargiv.github.io/ai-flight-log-v100-16gb/"}, {"@type": "ListItem", "position": 2, "name": "Journal", "item": "https://ildargiv.github.io/ai-flight-log-v100-16gb/journal/index.html"}, {"@type": "ListItem", "position": 3, "name": "No. 013", "item": "https://ildargiv.github.io/ai-flight-log-v100-16gb/journal/013.html"}]}</script>
+</head>
+<body class="">
+<a class="skip" href="#main">Skip to content</a>
+<header class="site-header">
+  <a class="brand" href="../index.html">AI Flight Log V100 16GB</a>
+  <nav aria-label="Primary">
+    <a href="../index.html" >Home</a>
+    <a href="../journal/index.html" aria-current="page">Journal</a>
+    <a href="../rules.html" >Rules</a>
+    <a href="../glossary.html" >Glossary</a>
+    <a href="../faq.html" >FAQ</a>
+    <a href="https://github.com/ildargiv/ai-flight-log-v100-16gb">GitHub</a>
+    <a href="../data/feed.jsonl">JSONL feed</a>
+  </nav>
+</header>
+<main id="main">
+<h2 id="no-013-2026-11-23-engine-0160-linux-x86_64-cuda-cuda12-control-0161-32-gb-card-swapped-for-a-16-gb-sxm2-on-the-anchor-host-expert-cache-34-smaller-4k-prefill-half-the-anchor-decode-holds">No. 013 · 2026-11-23 · engine 0.1.60-linux-x86_64-cuda-cuda12 (Control 0.1.61) · 32 GB card swapped for a 16 GB SXM2 on the anchor host: expert cache 3.4× smaller, 4k prefill half the anchor, decode holds</h2>
+<p><strong>Provenance:</strong> measured on the <strong>16 GB card</strong> and originally published in the sibling
+<a href="https://github.com/ildargiv/ai-flight-log-v100/blob/main/journal/entries/019.md">32 GB log as No. 019</a>.
+Ported here on 2026-12-02, numbers unchanged; the canonical copy now lives in this repository.
+Cross-references to the 32 GB anchor below mean that log's entries No. 002/005/009/015/017/018.</p>
+<p>Search axes:
+Card: <strong>Tesla V100 SXM2 16 GB (PCI <code>10de:1db1</code>)</strong> | VRAM: <strong>16 GB</strong> | RAM: <strong>96 GB (90.3 GiB by meminfo)</strong>
+Model: <strong>Qwen3.8-Flash-Next GSQ-RCO IQ3_S, 78 GB, 2 shards</strong> | Context: <strong>262144</strong> | KV: <strong>int8, resident 32768</strong>
+Result: <strong>prefill 624/670 (4.3k) and 1274 (17k) tok/s, decode 53.0/66.2/64.4; expert cache 4,447 slots / 8.48 GiB</strong></p>
+<p><strong>This is not the anchor</strong> (RULES #4): different card (16 GB instead of 32 GB) and different quant
+(IQ3_S instead of IQ3_XXS). A separate entry; it does not move the anchor line. But it records the
+hardware change <strong>on the same host</strong> that the first 18 entries of the 32 GB log described.</p>
+<h3 id="conditions">Conditions</h3>
+<p>Fleet host No. 1: Ryzen 5 5600G (6c/12t), 96 GB RAM, Ubuntu 22.04, driver <code>580.178.04-server</code>.
+Card: <strong>Tesla V100-SXM2-16GB</strong>, PCI ID <code>10de:1db1</code> (GV100GL), subsystem also <code>10de:1db1</code>.
+<code>LnkCap: 8GT/s x16</code>, <code>LnkSta: 8GT/s (ok), Width x16 (ok)</code> — the link did not degrade (checked after
+the x1 incident in the 32 GB log's No. 001). Limit <strong>300 W</strong> (54 W idle draw), 54 °C,
+<code>clocks.sm 1530 / max 1530 MHz</code>. RAM at measurement: 90 GiB total, buff/cache 31 GiB,
+<strong>available 27 GiB</strong>. Swap 25 GiB (1.8 in use).</p>
+<p><strong>What changed since the 32 GB log's No. 001–018:</strong> in that profile's log dated 2026-11-16 the engine
+reported <code>GPU 0: Tesla V100-SXM2-32GB</code>. Today the same profile comes up on a <code>Tesla V100-SXM2-16GB</code>.
+The 32 GB SXM2 card now lives in the fleet's second host (Xeon E5-2673 v3 / 125 GB, that log's
+No. 018).</p>
+<h3 id="launch-config-live">Launch config (live)</h3>
+<p>Profile <code>launch-iq3_s-256k</code>: <code>--max-context 262144 --kv int8 --kv-resident 32768 --expert-cache auto
+--prefill auto --vision --draft dflash2 --draft-fallback none --spec 6 --draft-conf 0.7</code>,
+DFlash2 <code>q4_0-selq4</code> pack. Started as a background runtime (<code>strata runtime start</code>), not through the
+starter with <code>ulimit -l</code>.</p>
+<p>Proof from the live engine's <code>environ</code> (RULES #9) — <code>tr '\0' '\n' &lt; /proc/$(pgrep -x strata)/environ | grep '^STRATA_'</code>:</p>
+<pre><code>STRATA_HANDOVER=1
+STRATA_NO_ACQUIRE=1
+STRATA_RUNTIME_PROFILE=launch-iq3_s-256k
+</code></pre>
+<p>None of the five sm_70 toggles (32 GB log No. 013/015/017) is present in the process.</p>
+<h3 id="what-worked">What worked</h3>
+<ul>
+<li><strong>A 78 GB model with a 262,144 context starts on 16 GB of VRAM and answers.</strong> Full cycle: health ok,
+  chat with tool format, images (<code>strata-vision</code> on CPU, 6 threads). Nothing was cut:
+  <code>--kv int8 --kv-resident 32768</code>, DFlash2 on, <code>max-context 262144</code>.</li>
+<li><strong>VRAM fills to the brim identically on both cards</strong>: 790 MiB free after loading everything
+  (792–798 MiB on 32 GB). The engine shrinks the expert cache to fit the card — 4,447 slots /
+  8.48 GiB instead of 15,289 slots / 24.4 GiB. That is the whole difference; the rest of the
+  hardware is unaffected.</li>
+<li><strong>Decode barely collapsed</strong>: 53.0 / 66.2 / 64.4 tok/s against the 70–91 anchor. Draft acceptance
+  45/56, 47/56, 36/48 — DFlash2 works as it should.</li>
+<li><strong>Prefill on a long prompt holds up decently</strong>: 1,274 tok/s at 16,991 tokens against the anchor's
+  1,584 at 16k = <strong>−19.6%</strong>. The drop comes from the CPU share of experts, not from VRAM.</li>
+<li><strong>PCIe traffic is small</strong>: 961 expert fetches out of 33,429 (2.9%) loaded over PCIe; KV streaming
+  96.03% of reads hit VRAM. The bottleneck is not the link (x16 ok, 13.4 GB/s by probe).</li>
+<li><strong>Host memory carries the 78 GB model with 90 GiB RAM</strong>: <code>memory guard: limit 90.3 GiB,
+  available 84.2 GiB</code>, expert arena 46.84 GiB loaded in ~28 s (1.64 GiB/s), PLE table 26.8 GiB
+  raised in 20.6 s. Start to <code>session is up</code> takes several minutes — not a hang.</li>
+</ul>
+<h3 id="what-failed-class-config">What failed (class: config)</h3>
+<ul>
+<li><strong>The sm_70 recipe is not applied.</strong> The live <code>environ</code> has neither <code>STRATA_SM70_TABLE</code>,
+  <code>STRATA_FUSE_DECODE</code>, <code>STRATA_ARGMAX_ROWS_SM70</code>, <code>STRATA_GR_NORM_FAST</code> nor <code>STRATA_PF_WMMA</code> —
+  while the profile's run config contains only <code>STRATA_ROUTE_TAIL_SKIP=0</code> and
+  <code>STRATA_PREFILL_CPU_SHARE=0</code>.</li>
+<li><strong>How to recognize it:</strong> the <code>environ</code> proof is empty for all five keys, while the engine log
+    starts with the full correct command line (<code>--spec 6 --draft-conf 0.7</code> present). This is exactly
+    the lesson from the 32 GB log's No. 015.</li>
+<li><strong>What to do instead:</strong> fresh start with explicit keys and proof <strong>before</strong> the first
+    measurement: <code>strata runtime stop --profile launch-iq3_s-256k</code>, then
+    <code>strata launch --model … --set STRATA_PF_WMMA=1 --set STRATA_SM70_TABLE=1 …</code> (or edit <code>env</code> +
+    a fresh start, not a migration-restart). Per the 32 GB log's No. 015/017 this is
+    <strong>+5.5…+10% prefill</strong> and <strong>+5…7% decode</strong> on IQ3_S — an unused gain sitting on this machine.</li>
+<li><strong>Why it was not done in this entry:</strong> a restart is 2–3 minutes of service downtime, and the
+    server was serving agent traffic at measurement time (see below). The fix was postponed
+    deliberately, not forgotten.</li>
+</ul>
+<h3 id="what-failed-class-hardwareconfig">What failed (class: hardware/config)</h3>
+<ul>
+<li><strong>The expert cache shrank 3.4×, and the engine numbers show it.</strong> 4,447 slots / 8.48 GiB VRAM
+  (auto policy: <code>9.79 GiB free, 700 MiB reserved → 3422 slots</code>, then 4,447). Decode
+  <code>expert cache hit rate</code>: <strong>62–79%</strong> in normal traffic, <strong>83.3%</strong> right after the benchmark run.
+  On 32 GB the same model gave <strong>96.2–99.0%</strong> (32 GB log No. 009/015).</li>
+<li><strong>How to recognize it:</strong> the lines <code>expert cache auto: … -&gt; 3422 slots</code> and <code>expert cache 4447 slots,
+    8.48 GiB of VRAM</code> at session start + hit rate &lt;85% at runtime.</li>
+<li><strong>What to do instead:</strong> on 16 GB give VRAM to the expert cache — lower <code>--kv-resident</code>
+    (32768 → 16384/8192) and/or lower <code>--max-context</code>. <strong>This is a hypothesis, not a result:</strong> no
+    separate A/B was measured, it does not enter the anchor. A candidate for a separate entry.</li>
+<li><strong>The host is tight on RAM for a 78 GB model.</strong> <code>MAP_HUGETLB unavailable (needed 23983 2 MiB pages,
+  vm.nr_hugepages=0)</code>, and about the engine: <code>transparent huge pages NOT requested: only 19 GiB of free 2 MiB
+  blocks for a 46 GiB arena</code>. The conversation cache default shrank to <strong>8192 MiB / 4 slots</strong> instead of
+  16 GiB / 12 slots on the 96 GB host with the 32 GB card.</li>
+<li><strong>How to recognize it:</strong> these two lines at session start; then the first round after idle is slow
+    (the same mechanism as the 32 GB log's No. 017: 78 GB do not fit in cache, the first round loses it all).</li>
+<li><strong>What to do instead:</strong> treat the first round after idle as warm-up; with RAM ≤96 GB do not try to
+    keep 12 parked conversations — the default already chose that.</li>
+<li><strong>The PLE table is not locked at all</strong>: <code>the PLE table (26.8 GiB) was not locked in RAM: this program
+  may lock only 0.0 GiB (RLIMIT_MEMLOCK)</code>. On the anchor machine the cap was 11.3 GiB (also unlocked,
+  see that log's No. 002). The measured difference is up to 6% decode; on this card 6% drowns in the
+  spread, so it was left as is.</li>
+<li><strong>How to recognize it:</strong> the line <code>not locked in RAM … may lock only 0.0 GiB</code>.</li>
+<li><strong>What to do instead:</strong> only after an A/B with <code>ulimit -l</code> (otherwise it is the same cold-cache
+    race as the 32 GB log's No. 017).</li>
+</ul>
+<h3 id="what-failed-class-harness">What failed (class: harness)</h3>
+<ul>
+<li><strong>All numbers in this entry were taken <code>under-traffic</code></strong> (RULES #5): the server was serving an agent
+  session on the same profile during the measurements. Repeats: 2 on 4k, 1 on 17k; decode within an
+  arm swings 53.0 → 66.2 tok/s.</li>
+<li><strong>How to recognize it:</strong> foreign <code>prompt N tokens = reused + read</code> agent-traffic lines between
+    benchmark requests in the log; decode spread of 13 tok/s within one arm.</li>
+<li><strong>What to do instead:</strong> a clean re-measurement <strong>from another machine</strong> on an idle server, n≥4
+    alternating rounds; only then does comparison with the 32 GB anchor become legitimate. Here the
+    numbers are a guide, not a measurement.</li>
+<li><strong>The verbatim log line <code>prompt N = reused + read</code> was not captured for these arms</strong> — the <code>timings</code>
+  block from the API response was used (these are engine timings in substance, RULES #7 not violated,
+  but the line in <code>results/…</code> was reconstructed by recalculation, and that is marked in the file).</li>
+<li><strong>How to recognize it:</strong> the note "restored from <code>timings</code>" in <code>engine-log-excerpt.txt</code>.</li>
+<li><strong>What to do instead:</strong> on an idle measurement capture both <code>timings</code> and the log line of the same request.</li>
+</ul>
+<h3 id="numbers-engine-timings-not-http-stream-cache_n-0-on-all-arms-nonce-in-the-prompt">Numbers (engine timings, not HTTP stream; <code>cache_n = 0</code> on all arms, nonce in the prompt)</h3>
+<table>
+<thead>
+<tr>
+<th>arm</th>
+<th style="text-align: right;">prompt tok</th>
+<th style="text-align: right;">reused</th>
+<th style="text-align: right;">prefill tok/s</th>
+<th style="text-align: right;">decode tok/s</th>
+<th style="text-align: right;">drafts accepted</th>
+<th style="text-align: right;">hit rate</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>4k-a</td>
+<td style="text-align: right;">4263</td>
+<td style="text-align: right;">0</td>
+<td style="text-align: right;">624.0</td>
+<td style="text-align: right;">53.0</td>
+<td style="text-align: right;">45/56</td>
+<td style="text-align: right;">83.3% (after the run)</td>
+</tr>
+<tr>
+<td>4k-b</td>
+<td style="text-align: right;">4263</td>
+<td style="text-align: right;">0</td>
+<td style="text-align: right;">670.3</td>
+<td style="text-align: right;">66.2</td>
+<td style="text-align: right;">47/56</td>
+<td style="text-align: right;">—</td>
+</tr>
+<tr>
+<td>16k-a</td>
+<td style="text-align: right;">16991</td>
+<td style="text-align: right;">0</td>
+<td style="text-align: right;">1274.2</td>
+<td style="text-align: right;">64.4</td>
+<td style="text-align: right;">36/48</td>
+<td style="text-align: right;">—</td>
+</tr>
+</tbody>
+</table>
+<p>Comparison with the 32 GB anchor line (same model family, one quant class heavier, half the VRAM):</p>
+<table>
+<thead>
+<tr>
+<th>Metric</th>
+<th>V100 SXM2 <strong>32 GB</strong> + IQ3_XXS, 262k (32 GB log No. 002/005)</th>
+<th>V100 SXM2 <strong>16 GB</strong> + IQ3_S, 262k (this entry)</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>prefill 4k</td>
+<td>1280</td>
+<td>624 / 670</td>
+</tr>
+<tr>
+<td>prefill 16k</td>
+<td>1584</td>
+<td>1274</td>
+</tr>
+<tr>
+<td>decode</td>
+<td>72.8 / 71.9, short 90.8</td>
+<td>53.0 / 66.2 / 64.4</td>
+</tr>
+<tr>
+<td>expert cache</td>
+<td>15,289 slots, 24.4 GiB VRAM</td>
+<td><strong>4,447 slots, 8.48 GiB VRAM</strong></td>
+</tr>
+<tr>
+<td>hit rate</td>
+<td>96.2–99.0%</td>
+<td><strong>62–79%</strong> (83.3% right after the run)</td>
+</tr>
+<tr>
+<td>KV streaming to VRAM</td>
+<td>97.9–99.0%</td>
+<td>96.0%</td>
+</tr>
+<tr>
+<td>conversation cache</td>
+<td>16 GiB / 12 slots (user_args)</td>
+<td>8 GiB / 4 slots (default by free RAM)</td>
+</tr>
+<tr>
+<td>VRAM free after load</td>
+<td>792–798 MiB</td>
+<td>790 MiB</td>
+</tr>
+</tbody>
+</table>
+<h3 id="conclusion">Conclusion</h3>
+<ol>
+<li><strong>16 GB of VRAM is not a death sentence for a 78 GB model at 262k context</strong>: the service starts,
+   answers, images work, decode stays in the ~53–66 tok/s range. The price is paid in the
+   <strong>expert cache</strong> (3.4× smaller, hit 62–79% instead of 96–99%) and in <strong>prefill on short prompts</strong>
+   (×0.5 at 4k); at 16k the drop is already "only" −19.6%.</li>
+<li><strong>The main loss on this machine is not the card but the unapplied sm_70 recipe</strong>: the <code>environ</code>
+   proof is empty for all five keys. Per the 32 GB log's No. 015/017 that is +5.5…+10% prefill and
+   +5…7% decode for free. Apply it at the next fresh start with proof before measuring.</li>
+<li><strong>The anchor line can no longer be measured on that host</strong>: the <code>10de:1db5</code> (32 GB) card is out,
+   <code>10de:1db1</code> (16 GB) is in. Either put the 32 GB back into host No. 1 or move the anchor to host
+   No. 2 (which already has an SXM2-32GB, that log's No. 018) — both require physical work, not config.</li>
+<li>Nothing is unexplained: the whole difference is explained by expert-cache size and the CPU share
+   of experts; link, power limit and throttling are excluded by measurement (x16 ok, 300 W, 54 °C,
+   1530/1530 MHz).</li>
+</ol>
+<h3 id="links">Links</h3>
+<ul>
+<li>Live profile and its plan: <code>strata runtime start --profile launch-iq3_s-256k --plan</code></li>
+<li>Raw engine log of the session (anonymized excerpt + arms restored from <code>timings</code>):
+  <code>results/2026-11-23-v100-sxm2-16gb-iq3s/</code></li>
+<li>Measurement method: nonce prompts, <code>temperature 0</code>, engine <code>timings</code>, <code>cache_n=0</code></li>
+<li>Background: 32 GB log No. 015 (the toggle does not reach the engine), No. 017 (IQ3_S on 32 GB PCIe,
+  cold round after idle), No. 009 (normal hit rate on 32 GB), No. 018 (second host with an SXM2-32GB)</li>
+</ul>
+</main>
+<footer class="site-footer">
+  <p><strong>AI Flight Log V100 16GB</strong> · Append-only, measurement-first LLM-inference flight log: Qwen3.8-Flash-Next IQ3_S (78 GB MoE) on a 16 GB NVIDIA Tesla V100 (Volta sm_70), Strata engine. 16 GB does not cost throughput; it costs expert-cache size.</p>
+  <p>Author: <a href="https://github.com/ildargiv">Ildar Gaisin</a> ·
+     Source: <a href="https://github.com/ildargiv/ai-flight-log-v100-16gb">GitHub repo</a> ·
+     License: <a href="https://github.com/ildargiv/ai-flight-log-v100-16gb/blob/main/LICENSE">MIT</a> ·
+     Raw data: <a href="https://github.com/ildargiv/ai-flight-log-v100-16gb/tree/main/results">results</a> · <a href="https://github.com/ildargiv/ai-flight-log-v100-16gb/tree/main/logs">logs</a> · <a href="https://github.com/ildargiv/ai-flight-log-v100-16gb/tree/main/configs">configs</a> ·
+     <a href="../data/feed.jsonl">feed.jsonl</a></p>
+  <p>English-only · measured numbers preserved · append-only · <strong>last updated 2026-12-02</strong> · last journal entry 2026-12-02 (No. 012); last correction 2026-11-29 (No. 010) ·
+     <a href="../seo.html">SEO/GEO</a> · <a href="../llms.txt">llms.txt</a> · <a href="../sitemap.xml">sitemap</a></p>
+</footer>
+</body>
+</html>

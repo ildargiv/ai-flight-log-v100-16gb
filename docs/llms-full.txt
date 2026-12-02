@@ -61,7 +61,7 @@ Long-context recall is intact: needle test **6/6** at ~201k–207k tokens, exper
 - **Maintainer:** [ildargiv](https://github.com/ildargiv) (Ildar Gaisin) · **License:** [MIT](LICENSE)
 - **Language:** English (US). Numbers are standardized; units are explicit. Original-language fragments in raw `logs/` are preserved verbatim as evidence.
 
-**Last updated:** 2026-12-02 · **Last journal entry:** [012](journal/entries/012.md) (2026-12-02) · **Started:** 2026-11-18 · **Entries:** 12 · **Last correction:** [010](journal/entries/010.md) (2026-11-29)
+**Last updated:** 2026-12-02 · **Last journal entry:** [013](journal/entries/013.md) (2026-11-23, ported 2026-12-02) · **Started:** 2026-11-18 · **Entries:** 13 · **Last correction:** [010](journal/entries/010.md) (2026-11-29)
 
 ---
 
@@ -266,6 +266,7 @@ Anchor entries (class `engine`/`client` labelled inside; full detail in each ent
 | 2026-11-29 | [010](journal/entries/010.md) | Lapilli 0.4.0 sm_70 | **Correction to 007.** Encoding/format restored, **no numbers changed**; figures re-verified against raw; append-only. |
 | 2026-12-02 | [011](journal/entries/011.md) | Lapilli v0.8.0-v100.1 sm_70 | **Inkling 2 Mini NVFP4-DQ8 quality.** 10×2 auto-check battery **20/20**, greedy seed 1, reasoning off; 17.1 GiB weights (6.1 VRAM + 11.0 RAM); short sanity check, not full quality. |
 | 2026-12-02 | [012](journal/entries/012.md) | Lapilli v0.8.0-v100.1 sm_70 | **Inkling 2 Mini ctx ladder.** 262k/384k servers load but long needle prefill **stalls** (~713–715 s, 0 layers served, no OOM/disk); 262k 3/3 HTTP 503; 384k incomplete; 512k+ not run. |
+| 2026-11-23 | [013](journal/entries/013.md) | 0.1.60-cuda12 (Control 0.1.61) | **Ported from the 32 GB log (No. 019).** 16 GB SXM2 on the anchor host: 78 GB IQ3_S at 262,144 still serves; expert cache **4,447 slots / 8.48 GiB** (vs 15,289 / 24.4 GiB), hit **62–79%**; prefill 624/670 (4k), 1274 (17k), decode 53.0/66.2/64.4; `under-traffic`, non-anchor. |
 
 Machine-readable index: [`journal/feed.jsonl`](journal/feed.jsonl). Full human index:
 [`journal/README.md`](journal/README.md).
@@ -853,6 +854,7 @@ fragments preserved as evidence. **Append-only** — corrections are new `correc
 | [010](entries/010.md) | 2026-11-29 | Lapilli 0.4.0 sm_70 (`@ca6a56b8`) | correction / harness + operator, non-anchor | Correction to 007: encoding/format restored (no numbers changed); all figures re-verified against raw in fork `ildargiv/lapilli-v100` `results/v100-16gb-linux/`; reconstruction of unrecoverable original text; append-only. |
 | [011](entries/011.md) | 2026-12-02 | Lapilli v0.8.0-v100.1 sm_70 | mixed / bench + harness + env, non-anchor | Inkling 2 Mini NVFP4-DQ8 on V100 16GB: 10×2 auto-check quality battery 20/20 (greedy, seed 1, reasoning off); 17.1 GiB weights (6.1 VRAM + 11.0 RAM). Short sanity check, not full quality eval. |
 | [012](entries/012.md) | 2026-12-02 | Lapilli v0.8.0-v100.1 sm_70 | failure / bench + engine, non-anchor | Inkling 2 Mini ctx ladder 262k/384k: servers load but long needle prefill stalls (~713–715s, 0 layers served, no OOM/disk wait); 262k 3/3 HTTP 503, 384k incomplete; 512k+ not run. |
+| [013](entries/013.md) | 2026-11-23 | 0.1.60-cuda12 (Control 0.1.61) | mixed / bench + config + hardware + harness, non-anchor | Ported from the 32 GB log No. 019: 16 GB SXM2 in the anchor host; 78 GB IQ3_S at 262,144 serves; expert cache 4,447 slots / 8.48 GiB (32 GB: 15,289 / 24.4 GiB), hit 62–79%; prefill 624/670 (4k), 1274 (17k), decode 53.0/66.2/64.4; `under-traffic`. |
 
 **Headline:** **16 GB does not cost throughput, it costs cache.** See [`../README.md`](../README.md#headline-result).
 
@@ -1465,3 +1467,180 @@ A context ladder for Inkling 2 Mini NVFP4-DQ8 on V100 16GB was attempted at 262k
 - 262k serve/meta logs: `bench/inkling2-ctx-sweep-v100-16gb/logs/serve-262k.log`, `bench/inkling2-ctx-sweep-v100-16gb/logs/needle-262k.meta.txt`
 - 384k serve/meta logs: `bench/inkling2-ctx-sweep-v100-16gb/logs/serve-384k.log`, `bench/inkling2-ctx-sweep-v100-16gb/logs/needle-384k.meta.txt`
 - Sweep scripts: `bench/inkling2-ctx-sweep-v100-16gb/run_inkling_ctx_sweep.sh`, `bench/inkling2-ctx-sweep-v100-16gb/needle_bench_lapilli.py`
+
+
+
+===== journal/entries/013.md =====
+
+## No. 013 · 2026-11-23 · engine 0.1.60-linux-x86_64-cuda-cuda12 (Control 0.1.61) · 32 GB card swapped for a 16 GB SXM2 on the anchor host: expert cache 3.4× smaller, 4k prefill half the anchor, decode holds
+
+**Provenance:** measured on the **16 GB card** and originally published in the sibling
+[32 GB log as No. 019](https://github.com/ildargiv/ai-flight-log-v100/blob/main/journal/entries/019.md).
+Ported here on 2026-12-02, numbers unchanged; the canonical copy now lives in this repository.
+Cross-references to the 32 GB anchor below mean that log's entries No. 002/005/009/015/017/018.
+
+Search axes:
+Card: **Tesla V100 SXM2 16 GB (PCI `10de:1db1`)** | VRAM: **16 GB** | RAM: **96 GB (90.3 GiB by meminfo)**
+Model: **Qwen3.8-Flash-Next GSQ-RCO IQ3_S, 78 GB, 2 shards** | Context: **262144** | KV: **int8, resident 32768**
+Result: **prefill 624/670 (4.3k) and 1274 (17k) tok/s, decode 53.0/66.2/64.4; expert cache 4,447 slots / 8.48 GiB**
+
+**This is not the anchor** (RULES #4): different card (16 GB instead of 32 GB) and different quant
+(IQ3_S instead of IQ3_XXS). A separate entry; it does not move the anchor line. But it records the
+hardware change **on the same host** that the first 18 entries of the 32 GB log described.
+
+### Conditions
+
+Fleet host No. 1: Ryzen 5 5600G (6c/12t), 96 GB RAM, Ubuntu 22.04, driver `580.178.04-server`.
+Card: **Tesla V100-SXM2-16GB**, PCI ID `10de:1db1` (GV100GL), subsystem also `10de:1db1`.
+`LnkCap: 8GT/s x16`, `LnkSta: 8GT/s (ok), Width x16 (ok)` — the link did not degrade (checked after
+the x1 incident in the 32 GB log's No. 001). Limit **300 W** (54 W idle draw), 54 °C,
+`clocks.sm 1530 / max 1530 MHz`. RAM at measurement: 90 GiB total, buff/cache 31 GiB,
+**available 27 GiB**. Swap 25 GiB (1.8 in use).
+
+**What changed since the 32 GB log's No. 001–018:** in that profile's log dated 2026-11-16 the engine
+reported `GPU 0: Tesla V100-SXM2-32GB`. Today the same profile comes up on a `Tesla V100-SXM2-16GB`.
+The 32 GB SXM2 card now lives in the fleet's second host (Xeon E5-2673 v3 / 125 GB, that log's
+No. 018).
+
+### Launch config (live)
+
+Profile `launch-iq3_s-256k`: `--max-context 262144 --kv int8 --kv-resident 32768 --expert-cache auto
+--prefill auto --vision --draft dflash2 --draft-fallback none --spec 6 --draft-conf 0.7`,
+DFlash2 `q4_0-selq4` pack. Started as a background runtime (`strata runtime start`), not through the
+starter with `ulimit -l`.
+
+Proof from the live engine's `environ` (RULES #9) — `tr '\0' '\n' < /proc/$(pgrep -x strata)/environ | grep '^STRATA_'`:
+
+```
+STRATA_HANDOVER=1
+STRATA_NO_ACQUIRE=1
+STRATA_RUNTIME_PROFILE=launch-iq3_s-256k
+```
+
+None of the five sm_70 toggles (32 GB log No. 013/015/017) is present in the process.
+
+### What worked
+
+- **A 78 GB model with a 262,144 context starts on 16 GB of VRAM and answers.** Full cycle: health ok,
+  chat with tool format, images (`strata-vision` on CPU, 6 threads). Nothing was cut:
+  `--kv int8 --kv-resident 32768`, DFlash2 on, `max-context 262144`.
+- **VRAM fills to the brim identically on both cards**: 790 MiB free after loading everything
+  (792–798 MiB on 32 GB). The engine shrinks the expert cache to fit the card — 4,447 slots /
+  8.48 GiB instead of 15,289 slots / 24.4 GiB. That is the whole difference; the rest of the
+  hardware is unaffected.
+- **Decode barely collapsed**: 53.0 / 66.2 / 64.4 tok/s against the 70–91 anchor. Draft acceptance
+  45/56, 47/56, 36/48 — DFlash2 works as it should.
+- **Prefill on a long prompt holds up decently**: 1,274 tok/s at 16,991 tokens against the anchor's
+  1,584 at 16k = **−19.6%**. The drop comes from the CPU share of experts, not from VRAM.
+- **PCIe traffic is small**: 961 expert fetches out of 33,429 (2.9%) loaded over PCIe; KV streaming
+  96.03% of reads hit VRAM. The bottleneck is not the link (x16 ok, 13.4 GB/s by probe).
+- **Host memory carries the 78 GB model with 90 GiB RAM**: `memory guard: limit 90.3 GiB,
+  available 84.2 GiB`, expert arena 46.84 GiB loaded in ~28 s (1.64 GiB/s), PLE table 26.8 GiB
+  raised in 20.6 s. Start to `session is up` takes several minutes — not a hang.
+
+### What failed (class: config)
+
+- **The sm_70 recipe is not applied.** The live `environ` has neither `STRATA_SM70_TABLE`,
+  `STRATA_FUSE_DECODE`, `STRATA_ARGMAX_ROWS_SM70`, `STRATA_GR_NORM_FAST` nor `STRATA_PF_WMMA` —
+  while the profile's run config contains only `STRATA_ROUTE_TAIL_SKIP=0` and
+  `STRATA_PREFILL_CPU_SHARE=0`.
+  - **How to recognize it:** the `environ` proof is empty for all five keys, while the engine log
+    starts with the full correct command line (`--spec 6 --draft-conf 0.7` present). This is exactly
+    the lesson from the 32 GB log's No. 015.
+  - **What to do instead:** fresh start with explicit keys and proof **before** the first
+    measurement: `strata runtime stop --profile launch-iq3_s-256k`, then
+    `strata launch --model … --set STRATA_PF_WMMA=1 --set STRATA_SM70_TABLE=1 …` (or edit `env` +
+    a fresh start, not a migration-restart). Per the 32 GB log's No. 015/017 this is
+    **+5.5…+10% prefill** and **+5…7% decode** on IQ3_S — an unused gain sitting on this machine.
+  - **Why it was not done in this entry:** a restart is 2–3 minutes of service downtime, and the
+    server was serving agent traffic at measurement time (see below). The fix was postponed
+    deliberately, not forgotten.
+
+### What failed (class: hardware/config)
+
+- **The expert cache shrank 3.4×, and the engine numbers show it.** 4,447 slots / 8.48 GiB VRAM
+  (auto policy: `9.79 GiB free, 700 MiB reserved → 3422 slots`, then 4,447). Decode
+  `expert cache hit rate`: **62–79%** in normal traffic, **83.3%** right after the benchmark run.
+  On 32 GB the same model gave **96.2–99.0%** (32 GB log No. 009/015).
+  - **How to recognize it:** the lines `expert cache auto: … -> 3422 slots` and `expert cache 4447 slots,
+    8.48 GiB of VRAM` at session start + hit rate <85% at runtime.
+  - **What to do instead:** on 16 GB give VRAM to the expert cache — lower `--kv-resident`
+    (32768 → 16384/8192) and/or lower `--max-context`. **This is a hypothesis, not a result:** no
+    separate A/B was measured, it does not enter the anchor. A candidate for a separate entry.
+- **The host is tight on RAM for a 78 GB model.** `MAP_HUGETLB unavailable (needed 23983 2 MiB pages,
+  vm.nr_hugepages=0)`, and about the engine: `transparent huge pages NOT requested: only 19 GiB of free 2 MiB
+  blocks for a 46 GiB arena`. The conversation cache default shrank to **8192 MiB / 4 slots** instead of
+  16 GiB / 12 slots on the 96 GB host with the 32 GB card.
+  - **How to recognize it:** these two lines at session start; then the first round after idle is slow
+    (the same mechanism as the 32 GB log's No. 017: 78 GB do not fit in cache, the first round loses it all).
+  - **What to do instead:** treat the first round after idle as warm-up; with RAM ≤96 GB do not try to
+    keep 12 parked conversations — the default already chose that.
+- **The PLE table is not locked at all**: `the PLE table (26.8 GiB) was not locked in RAM: this program
+  may lock only 0.0 GiB (RLIMIT_MEMLOCK)`. On the anchor machine the cap was 11.3 GiB (also unlocked,
+  see that log's No. 002). The measured difference is up to 6% decode; on this card 6% drowns in the
+  spread, so it was left as is.
+  - **How to recognize it:** the line `not locked in RAM … may lock only 0.0 GiB`.
+  - **What to do instead:** only after an A/B with `ulimit -l` (otherwise it is the same cold-cache
+    race as the 32 GB log's No. 017).
+
+### What failed (class: harness)
+
+- **All numbers in this entry were taken `under-traffic`** (RULES #5): the server was serving an agent
+  session on the same profile during the measurements. Repeats: 2 on 4k, 1 on 17k; decode within an
+  arm swings 53.0 → 66.2 tok/s.
+  - **How to recognize it:** foreign `prompt N tokens = reused + read` agent-traffic lines between
+    benchmark requests in the log; decode spread of 13 tok/s within one arm.
+  - **What to do instead:** a clean re-measurement **from another machine** on an idle server, n≥4
+    alternating rounds; only then does comparison with the 32 GB anchor become legitimate. Here the
+    numbers are a guide, not a measurement.
+- **The verbatim log line `prompt N = reused + read` was not captured for these arms** — the `timings`
+  block from the API response was used (these are engine timings in substance, RULES #7 not violated,
+  but the line in `results/…` was reconstructed by recalculation, and that is marked in the file).
+  - **How to recognize it:** the note "restored from `timings`" in `engine-log-excerpt.txt`.
+  - **What to do instead:** on an idle measurement capture both `timings` and the log line of the same request.
+
+### Numbers (engine timings, not HTTP stream; `cache_n = 0` on all arms, nonce in the prompt)
+
+| arm | prompt tok | reused | prefill tok/s | decode tok/s | drafts accepted | hit rate |
+|---|---:|---:|---:|---:|---:|---:|
+| 4k-a | 4263 | 0 | 624.0 | 53.0 | 45/56 | 83.3% (after the run) |
+| 4k-b | 4263 | 0 | 670.3 | 66.2 | 47/56 | — |
+| 16k-a | 16991 | 0 | 1274.2 | 64.4 | 36/48 | — |
+
+Comparison with the 32 GB anchor line (same model family, one quant class heavier, half the VRAM):
+
+| Metric | V100 SXM2 **32 GB** + IQ3_XXS, 262k (32 GB log No. 002/005) | V100 SXM2 **16 GB** + IQ3_S, 262k (this entry) |
+|---|---|---|
+| prefill 4k | 1280 | 624 / 670 |
+| prefill 16k | 1584 | 1274 |
+| decode | 72.8 / 71.9, short 90.8 | 53.0 / 66.2 / 64.4 |
+| expert cache | 15,289 slots, 24.4 GiB VRAM | **4,447 slots, 8.48 GiB VRAM** |
+| hit rate | 96.2–99.0% | **62–79%** (83.3% right after the run) |
+| KV streaming to VRAM | 97.9–99.0% | 96.0% |
+| conversation cache | 16 GiB / 12 slots (user_args) | 8 GiB / 4 slots (default by free RAM) |
+| VRAM free after load | 792–798 MiB | 790 MiB |
+
+### Conclusion
+
+1. **16 GB of VRAM is not a death sentence for a 78 GB model at 262k context**: the service starts,
+   answers, images work, decode stays in the ~53–66 tok/s range. The price is paid in the
+   **expert cache** (3.4× smaller, hit 62–79% instead of 96–99%) and in **prefill on short prompts**
+   (×0.5 at 4k); at 16k the drop is already "only" −19.6%.
+2. **The main loss on this machine is not the card but the unapplied sm_70 recipe**: the `environ`
+   proof is empty for all five keys. Per the 32 GB log's No. 015/017 that is +5.5…+10% prefill and
+   +5…7% decode for free. Apply it at the next fresh start with proof before measuring.
+3. **The anchor line can no longer be measured on that host**: the `10de:1db5` (32 GB) card is out,
+   `10de:1db1` (16 GB) is in. Either put the 32 GB back into host No. 1 or move the anchor to host
+   No. 2 (which already has an SXM2-32GB, that log's No. 018) — both require physical work, not config.
+4. Nothing is unexplained: the whole difference is explained by expert-cache size and the CPU share
+   of experts; link, power limit and throttling are excluded by measurement (x16 ok, 300 W, 54 °C,
+   1530/1530 MHz).
+
+### Links
+
+- Live profile and its plan: `strata runtime start --profile launch-iq3_s-256k --plan`
+- Raw engine log of the session (anonymized excerpt + arms restored from `timings`):
+  `results/2026-11-23-v100-sxm2-16gb-iq3s/`
+- Measurement method: nonce prompts, `temperature 0`, engine `timings`, `cache_n=0`
+- Background: 32 GB log No. 015 (the toggle does not reach the engine), No. 017 (IQ3_S on 32 GB PCIe,
+  cold round after idle), No. 009 (normal hit rate on 32 GB), No. 018 (second host with an SXM2-32GB)
