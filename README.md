@@ -106,7 +106,7 @@ what was tried, what worked, what failed, why, and how to reproduce it.
 | **Driver** | NVIDIA **580.178.04**. R580 is the **last branch with Volta**; `-open` kernel module is Turing+ only. |
 | **CUDA** | 12.9 (engine `linux-x86_64-cuda-cuda12`; CUDA 13 builds are not for `sm_70`). |
 | **Engine — Strata** | app **0.2.15**, control **0.1.61**, engine **0.1.60 `linux-x86_64-cuda-cuda12`** (build `09b603886925+cuda12.9`, `sm_60/61/70/75/80/86/89`, min driver 575.51), signed feed seq 127 stable. Previous engine **0.1.59** kept for rollback. |
-| **Engine — Lapilli** | Lapilli **0.4.0 `sm_70`** (Basalt fork, [`ildargiv/lapilli-v100`](https://github.com/ildargiv/lapilli-v100)), `sm_70` build. Non-anchor. |
+| **Engine — Lapilli** | Lapilli **0.4.0 `sm_70`** (entries 006/007/010) **and v0.8.0-v100.1 `sm_70`** (entries 011/012; Inkling NVFP4-DQ8; CUDA 12.9 `sm_70` patches; Python `regex`); Basalt fork [`ildargiv/lapilli-v100`](https://github.com/ildargiv/lapilli-v100). Non-anchor. |
 | **Engine — llama.cpp** | Unsloth fork, PR **#390** (`mtp-fixes`, `b1-8aa2f23`, CUDA `sm_70`) for `inkling2`. Non-anchor. |
 
 > **Volta notes.** V100 is Volta (`sm_70`), **not** Turing/HBM2e/Ampere. Use driver R580 (not
