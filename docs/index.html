@@ -222,9 +222,9 @@ idle</strong> + <strong>number class</strong> (<code>engine</code>/<code>client<
 </tr>
 <tr>
 <td><strong>Lapilli</strong> Basalt fork <code>ildargiv/lapilli-v100</code>, <strong>0.4.0 <code>sm_70</code></strong> (entries 006/007/010; <code>ca6a56b8</code>/<code>@58c05f9c</code>; <code>CMAKE_CUDA_ARCHITECTURES=70</code>, <code>-DBASALT_MODELS=qwen4exp</code>) <strong>and v0.8.0-v100.1 <code>sm_70</code></strong> (entries 011/012; <code>cf43393b</code>, CUDA 12.9 patches, <code>gcc-13</code>, <code>BASALT_CUDA_ARCH_A=70</code>, Python <code>regex</code>)</td>
-<td><strong>Qwen3.8-Flash-Next UD-IQ3_XXS <code>.basalt</code></strong> (<code>jesdga/Qwen3.8-Flash-Next-Basalt</code>, 87.6 GB pack); Qwen3.8-FN</td>
+<td><strong>Qwen3.8-Flash-Next UD-IQ3_XXS <code>.basalt</code></strong> (<code>jesdga/Qwen3.8-Flash-Next-Basalt</code>, 87.6 GB pack; entries 006/007); Qwen3.8-FN; <strong>Inkling 2 Mini NVFP4-DQ8</strong> (<code>jesdga/Inkling-2-Mini-Basalt</code>, ~19.7 GB; entries 011/012)</td>
 <td><code>--kv int8</code>, <code>--kv k8v4</code> (KV-quality tradeoff, ⊥ <code>--kv-resident</code>), <code>--kv-resident 32768</code>, <code>--max-context 262144</code>, <code>--mmap-experts</code>, <code>--resident-experts</code>, <code>--ram-reserve-mib 10240</code>, <code>--vram-reserve-mib 700</code> (stable) / <code>256</code>, <code>--expert-cache auto</code>, spec <code>--spec 8</code>/<code>6</code>/<code>0</code>, <code>--route-prior 1.0</code>, <code>--route-tail-skip 9</code>, <code>--adapt-every 1 --adapt-swaps 96</code>, API <code>qwen3.8-flash-next-iq3_s</code>; systemd <code>Restart=on-failure</code>; cache 4,602 / 8.82 GiB; <code>sm_70</code> kernel fallbacks</td>
-<td>006, 007, 010 (no-anchor)</td>
+<td>006, 007, 010 + 011, 012 (no-anchor)</td>
 </tr>
 <tr>
 <td><strong>llama.cpp</strong> Unsloth fork <strong>PR #390</strong> <code>mtp-fixes</code> <code>b1-8aa2f23</code> CUDA <code>sm_70</code></td>
