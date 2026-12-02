@@ -159,7 +159,7 @@ what was tried, what worked, what failed, why, and how to reproduce it.
 ## Engines & models tested on this card (multi-engine + multi-model)
 
 One card, **many engines, many models** — this flight log is not Strata-only and not one-model-only.
-**"Newest" = latest version *recorded in this append-only log* (to 2026-11-29); it is not a claim
+**"Newest" = latest version *recorded in this append-only log* (to 2026-12-02); it is not a claim
 about external upstream releases.** Anything not measured is `not measured`; experimental branches
 are `non-anchor`; no number is invented. Comparable numbers require the same **anchor** + **`n=4`
 idle** + **number class** (`engine`/`client`); `engine` and `client` are never mixed.
@@ -284,7 +284,7 @@ Machine-readable index: [`journal/feed.jsonl`](journal/feed.jsonl). Full human i
   cross-model baseline 11,963 (32 GB, Strata 0.1.57, IQ3_XXS; ~2.7×) or with 4,435 (0.1.59 here).
 - On a ~201k-token needle ("full cache") recall is **6/6** and expert hit rate stays **94–99%**,
   but a **diverse agent workload will stress the smaller cache first.**
-- Entries **006–010** add the second engine line **Lapilli / Basalt 0.4.0**, **Inkling-2-Mini**,
+- Entries **006–012** add the second engine line **Lapilli / Basalt 0.4.0**, **Inkling-2-Mini**,
   **HBM overclock** data, and a **correction** — all non-anchor.
 - A **fair Strata-vs-llama-dspine** comparison still needs a tuned `llama-dspine` sweep.
 
