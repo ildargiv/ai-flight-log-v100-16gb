@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>SEO &amp; GEO optimization notes</title>
 <meta name="description" content="How this site is optimized for search (SEO) and generative answer engines (GEO): schema.org JSON-LD, llms.txt, sitemap, robots, canonical, entity clarity, citable raw data.">
-<meta name="keywords" content="Tesla V100 SXM2 16GB, NVIDIA V100 16GB, Volta sm_70, LLM inference, Qwen3.8-Flash-Next, IQ3_S, MoE expert cache, Strata engine, Lapilli, Basalt, llama.cpp sm_70, V100 16GB benchmark, KV cache int8, kv-resident, DFlash2, 262144 context, needle-in-a-haystack, long context, append-only flight log, GPU benchmark, V100 driver 580.178.04, CUDA 12.9, HBM2, sm_70">
+<meta name="keywords" content="Tesla V100 SXM2 16GB, NVIDIA V100 16GB, Tesla V100 16GB, Volta sm_70, CUDA sm_70, LLM inference, Qwen3.8-Flash-Next, Qwen3.8-Flash-Next IQ3_S, Qwen3.8-FN UD-IQ3_XXS, qwen4exp, GGUF, IQ3_S, UD-IQ3_XXS, Mixture-of-Experts, MoE, 512 experts, expert cache, Strata engine, Strata 0.1.60, Lapilli, Basalt, Lapilli 0.4.0 sm_70, llama.cpp sm_70, Unsloth llama.cpp PR 390, llama-dspine, Inkling-2-Mini, Qwen Image 2.1, ComfyUI, FBR v100-unlock, HBM2, HBM overclock, uncorrectable ECC, V100 16GB benchmark, KV cache int8, kv-resident, k8v4, q4_0, f16, mmap-experts, DFlash2 speculative decoding, STRATA_ROUTE_PRIOR, 262144 context, needle-in-a-haystack, long context, standard-v1, n=4, engine class, client class, append-only flight log, GPU benchmark, V100 driver 580.178.04, CUDA 12.9, sm_70">
 <meta name="author" content="Ildar Gaisin">
 <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1">
 <meta name="theme-color" content="#0b3d91">
@@ -74,12 +74,17 @@ by <code>tools/build_site.py</code>. Base URL (canonical): <code>https://ildargi
   <code>non-anchor</code>, uncontrolled-comparison warnings, <code>uncorrectable ECC</code>, no fabricated data.</li>
 <li><strong>FAQ + glossary</strong> mirror likely questions; consistent keywords; no keyword stuffing (hidden block in README is reference only).</li>
 </ul>
-<h2 id="keywords-natural">Keywords (natural)</h2>
-<p>Tesla V100 16GB LLM inference · NVIDIA V100 SXM2 16GB · Volta sm_70 · Qwen3.8-Flash-Next IQ3_S ·
-78GB MoE model on 16GB VRAM · Mixture-of-Experts expert cache · Strata engine · Lapilli Basalt ·
-llama.cpp sm_70 V100 · V100 16GB benchmark · LLM flight log · append-only benchmark · KV cache int8 ·
-kv-resident · DFlash2 speculative decoding · 262144 context · needle-in-a-haystack long context ·
-V100 driver 580.178.04 R580 · CUDA 12.9 sm_70 · HBM2 overclock V100 ECC · GPU inference 16GB VRAM.</p>
+<h2 id="keywords-natural-includes-model-engine-names">Keywords (natural; includes model + engine names)</h2>
+<p>Tesla V100 16GB LLM inference · NVIDIA V100 SXM2 16GB · Tesla V100 16GB · Volta sm_70 · CUDA sm_70 ·
+Qwen3.8-Flash-Next IQ3_S · Qwen3.8-Flash-Next · Qwen3.8-FN UD-IQ3_XXS · qwen4exp · GGUF · IQ3_S ·
+UD-IQ3_XXS · 78GB MoE model on 16GB VRAM · Mixture-of-Experts · MoE · 512 experts · expert cache ·
+Strata engine · Strata 0.1.60 · Lapilli · Lapilli 0.4.0 sm_70 · Basalt · llama.cpp sm_70 V100 ·
+Unsloth llama.cpp PR 390 · llama-dspine · Inkling-2-Mini · Qwen Image 2.1 · ComfyUI · FBR v100-unlock ·
+V100 16GB benchmark · LLM flight log · append-only benchmark · KV cache int8 · kv-resident · k8v4 ·
+q4_0 · f16 · mmap-experts · DFlash2 speculative decoding · STRATA_ROUTE_PRIOR · 262144 context ·
+needle-in-a-haystack long context · standard-v1 · n=4 · engine class · client class ·
+V100 driver 580.178.04 R580 · CUDA 12.9 · HBM2 · HBM overclock V100 ECC · uncorrectable ECC ·
+GPU inference 16GB VRAM. <strong>Multi-engine + multi-model tested on V100 16GB.</strong></p>
 <h2 id="build">Build</h2>
 <pre><code class="language-bash">pip install markdown
 python tools/build_site.py            # outputs site/

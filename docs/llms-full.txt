@@ -156,6 +156,35 @@ what was tried, what worked, what failed, why, and how to reproduce it.
 
 ---
 
+## Engines & models tested on this card (multi-engine + multi-model)
+
+One card, **many engines, many models** — this flight log is not Strata-only and not one-model-only.
+**"Newest" = latest version *recorded in this append-only log* (to 2026-11-29); it is not a claim
+about external upstream releases.** Anything not measured is `not measured`; experimental branches
+are `non-anchor`; no number is invented. Comparable numbers require the same **anchor** + **`n=4`
+idle** + **number class** (`engine`/`client`); `engine` and `client` are never mixed.
+
+| Engine (name, version, build) | Models tested on V100-SXM2-16GB | Key settings tested | Entry |
+| --- | --- | --- | --- |
+| **Strata** app 0.2.15 · control 0.1.61 · engine **0.1.60** `linux-x86_64-cuda-cuda12` (`09b603886925+cuda12.9`, `sm_60/61/70/75/80/86/89`, min 575.51) | **Qwen3.8-Flash-Next GSQ-RCO IQ3_S** (78 GB, GGUF `qwen4exp`, pack `iq3_s`, 512 MoE / 10 active, 262,144) | `--kv int8`, `--kv-resident 32768`, `--expert-cache auto`, `--max-context 262144`, DFlash2 `--spec 6 --draft-conf 0.7`, `STRATA_ROUTE_PRIOR=1.5`, engine defaults, `strata bench run standard-v1`, `standard-v1`, `--spec 4` (config), `--vision cpu`, 300 W, R580 580.178.04, CUDA 12.9 `sm_70`, PCIe 3.0 x16, ECC | 001–005 (anchor; 004 needle; 005 vs dspine) |
+| **Strata** engine **0.1.59** `linux-x86_64-cuda-cuda12` | Qwen3.8-Flash-Next IQ3_S | same anchor; cache 4,435 / 8.46 GiB; pre-update baseline; rollback | 001–003 |
+| **Lapilli** **0.4.0 `sm_70`** (Basalt fork `ildargiv/lapilli-v100`, `ca6a56b8` / `@58c05f9c`; built `CMAKE_CUDA_ARCHITECTURES=70`, `-DBASALT_MODELS=qwen4exp`) | **Qwen3.8-Flash-Next UD-IQ3_XXS `.basalt`** (`jesdga/Qwen3.8-Flash-Next-Basalt`, 87.6 GB pack); Qwen3.8-FN | `--kv int8`, `--kv k8v4` (KV-quality tradeoff, ⊥ `--kv-resident`), `--kv-resident 32768`, `--max-context 262144`, `--mmap-experts`, `--resident-experts`, `--ram-reserve-mib 10240`, `--vram-reserve-mib 700` (stable) / `256`, `--expert-cache auto`, spec `--spec 8`/`6`/`0`, `--route-prior 1.0`, `--route-tail-skip 9`, `--adapt-every 1 --adapt-swaps 96`, API `qwen3.8-flash-next-iq3_s`; systemd `Restart=on-failure`; cache 4,602 / 8.82 GiB; `sm_70` kernel fallbacks | 006, 007, 010 (no-anchor) |
+| **llama.cpp** Unsloth fork **PR #390** `mtp-fixes` `b1-8aa2f23` CUDA `sm_70` | **Inkling-2-Mini UD-IQ3_XXS** (`unsloth/Inkling-2-Mini-GGUF`, IQ3_XXS 3.0625 bpw ~10.86 GiB, arch `inkling2`, native ctx 1,048,576) | `-ngl 999`, `-n 128`, `-s 1`, `--temp 0`, `-st`, `--simple-io`, KV `f16`/`q8_0`/`q4_0`, `-ub 32/64/128/256`, `--max-context`, max real ctx 229,376 (q4_0 `ub32`); `ninfer-3090` converter blocked; mainline llama.cpp `inkling2` unsupported | 008 (no-anchor) |
+| **llama-dspine** (`Ajay9o9/llama.cpp` fork branch `dspine` `d493f84`, CUDA 12.9 `CMAKE_CUDA_ARCHITECTURES=70`, `sm_70`-only) | Qwen3.8-Flash-Next IQ3_S (78 GB) | `llama-server`, `-ngl 99`, `--n-cpu-moe 48`, `--moe-cache-mib 6000`, `-c 262144`, `-ctk/-ctv q8_0`, `-fa on`, `-np 1`, `--jinja`, `-t 8`; **untuned**; sweep needed (`--moe-cache-mib`, `--moe-cache-cpu-share`, `--n-cpu-moe`, KV `q4_0`, `dspine_sweep.sh`); `~1,918` commits behind master | 005 (no-anchor) |
+| **FBR RAM Downloader** v0.1.2 · `v100-unlock` (FBR-ROM) + **ComfyUI** **0.45.0** (torch 2.14.1+cu126) | Qwen3.8-Flash-Next IQ3_S (LLM A/B); **Qwen Image 2.1** int8 2048×2048 (image) | HBM OC **877.5→1053 MHz** `v100-unlock apply/restore`, metered; **not recommended** (2 uncorrectable ECC; Xid 48/171/63/154); ComfyUI `--lowvram`, `--fp16-vae`, `--async-offload`, `--reserve-vram 1`, 20 steps euler/simple cfg 1; stock Qwen Image 2048² best 503.4 s `--lowvram`; no-cache re-runs (vary seed); `execution_cached` | 009 (no-anchor) |
+| **ninfer-3090** (`sm_70`) / **mainline llama.cpp** (`sm_70`) | Inkling-2-Mini UD-IQ3_XXS | **negative**: `inkling2_gguf` converter `ffn_gate_up_exps.scale`; `inkling2` arch `blk.24.attn_q.weight not found`; no working path → Unsloth PR #390 | 008 |
+| *(STRATA engine line, control, rollback)* | — | Strata **0.1.59 → 0.1.60**; control **0.1.57 → 0.1.61**; signed feed seq 127 key `5d1bc23abbeffd0d`; test-start; rollback 0.1.59; removed 0.1.56 cuda13 + 0.1.57; `strata update`; `strata presets`; **tune preset ≠ launch preset**; `iq3_s-262k-v100`, `iq3_s-256k`, `--save-preset`; `strata tune auto --mode quick --allow-small-differences` | 002, 003 |
+
+**Engine-agnostic comparable note.** Cross-engine numbers are `client` (`tools/ab_bench.py`, n=4,
+TTFT) and **not** apples-to-apples unless model + quant + KV + cache + protocol match; Lapilli uses
+a different pack/quant; **no-anchor** entries are not canonical. Only the **anchor** line is
+comparable across time. See `RULES.md`, `GLOSSARY.md`, `SEO.md`.
+
+**Improved one-line description (SEO/GEO + About-ready, original data only):**
+*Tesla V100 SXM2 16GB (Volta, sm_70) LLM-inference flight log on 16 GB VRAM: append-only, measurement-first tests of the newest engines & optimal settings across engines & models. Anchor Qwen3.8-Flash-Next IQ3_S 78GB MoE @262,144 + Strata; no-anchor Lapilli/Basalt, llama.cpp sm_70, llama-dspine, HBM-OC; raw results + JSONL feed. MIT.*
+
+---
+
 ## Model and configuration
 
 | Field | Value |
@@ -391,11 +420,12 @@ preserved as evidence; the English rendering is a faithful translation and does 
 numbers.
 
 <!-- SEO/GEO keywords (natural, non-stuffed):
-Tesla V100 16GB LLM inference, NVIDIA V100 SXM2 16GB, Volta sm_70, Qwen3.8-Flash-Next IQ3_S,
-78GB MoE model on 16GB VRAM, Mixture-of-Experts expert cache, Strata engine, Lapilli Basalt,
-llama.cpp sm_70 V100, V100 16GB benchmark, LLM flight log, append-only benchmark, KV cache int8,
-kv-resident, DFlash2 speculative decoding, 262144 context, needle-in-a-haystack long context,
-V100 driver 580.178.04 R580, CUDA 12.9 sm_70, HBM2 overclock V100 ECC, GPU inference 16GB VRAM. -->
+Tesla V100 16GB LLM inference, NVIDIA V100 SXM2 16GB, Volta sm_70, Qwen3.8-Flash-Next IQ3_S, Qwen3.8-FN UD-IQ3_XXS, qwen4exp, GGUF,
+78GB MoE model on 16GB VRAM, Mixture-of-Experts, MoE 512 experts, expert cache, Strata engine Strata 0.1.60, Lapilli Basalt Lapilli 0.4.0 sm_70,
+llama.cpp sm_70 V100, Unsloth llama.cpp PR 390, llama-dspine, Inkling-2-Mini, Qwen Image 2.1, ComfyUI, FBR v100-unlock,
+V100 16GB benchmark, LLM flight log, append-only benchmark, KV cache int8, kv-resident k8v4 q4_0, DFlash2 speculative decoding,
+STRATA_ROUTE_PRIOR, 262144 context, needle-in-a-haystack long context, standard-v1 n=4 engine-class client-class,
+V100 driver 580.178.04 R580, CUDA 12.9 sm_70, HBM2 overclock V100 ECC uncorrectable ECC, GPU inference 16GB VRAM. Multi-engine multi-model. -->
 
 [sibling repo]: https://github.com/ildargiv/ai-flight-log-v100
 
@@ -770,13 +800,18 @@ by `tools/build_site.py`. Base URL (canonical): `https://ildargiv.github.io/ai-f
   `non-anchor`, uncontrolled-comparison warnings, `uncorrectable ECC`, no fabricated data.
 - **FAQ + glossary** mirror likely questions; consistent keywords; no keyword stuffing (hidden block in README is reference only).
 
-## Keywords (natural)
+## Keywords (natural; includes model + engine names)
 
-Tesla V100 16GB LLM inference · NVIDIA V100 SXM2 16GB · Volta sm_70 · Qwen3.8-Flash-Next IQ3_S ·
-78GB MoE model on 16GB VRAM · Mixture-of-Experts expert cache · Strata engine · Lapilli Basalt ·
-llama.cpp sm_70 V100 · V100 16GB benchmark · LLM flight log · append-only benchmark · KV cache int8 ·
-kv-resident · DFlash2 speculative decoding · 262144 context · needle-in-a-haystack long context ·
-V100 driver 580.178.04 R580 · CUDA 12.9 sm_70 · HBM2 overclock V100 ECC · GPU inference 16GB VRAM.
+Tesla V100 16GB LLM inference · NVIDIA V100 SXM2 16GB · Tesla V100 16GB · Volta sm_70 · CUDA sm_70 ·
+Qwen3.8-Flash-Next IQ3_S · Qwen3.8-Flash-Next · Qwen3.8-FN UD-IQ3_XXS · qwen4exp · GGUF · IQ3_S ·
+UD-IQ3_XXS · 78GB MoE model on 16GB VRAM · Mixture-of-Experts · MoE · 512 experts · expert cache ·
+Strata engine · Strata 0.1.60 · Lapilli · Lapilli 0.4.0 sm_70 · Basalt · llama.cpp sm_70 V100 ·
+Unsloth llama.cpp PR 390 · llama-dspine · Inkling-2-Mini · Qwen Image 2.1 · ComfyUI · FBR v100-unlock ·
+V100 16GB benchmark · LLM flight log · append-only benchmark · KV cache int8 · kv-resident · k8v4 ·
+q4_0 · f16 · mmap-experts · DFlash2 speculative decoding · STRATA_ROUTE_PRIOR · 262144 context ·
+needle-in-a-haystack long context · standard-v1 · n=4 · engine class · client class ·
+V100 driver 580.178.04 R580 · CUDA 12.9 · HBM2 · HBM overclock V100 ECC · uncorrectable ECC ·
+GPU inference 16GB VRAM. **Multi-engine + multi-model tested on V100 16GB.**
 
 ## Build
 

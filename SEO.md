@@ -33,13 +33,18 @@ by `tools/build_site.py`. Base URL (canonical): `https://ildargiv.github.io/ai-f
   `non-anchor`, uncontrolled-comparison warnings, `uncorrectable ECC`, no fabricated data.
 - **FAQ + glossary** mirror likely questions; consistent keywords; no keyword stuffing (hidden block in README is reference only).
 
-## Keywords (natural)
+## Keywords (natural; includes model + engine names)
 
-Tesla V100 16GB LLM inference · NVIDIA V100 SXM2 16GB · Volta sm_70 · Qwen3.8-Flash-Next IQ3_S ·
-78GB MoE model on 16GB VRAM · Mixture-of-Experts expert cache · Strata engine · Lapilli Basalt ·
-llama.cpp sm_70 V100 · V100 16GB benchmark · LLM flight log · append-only benchmark · KV cache int8 ·
-kv-resident · DFlash2 speculative decoding · 262144 context · needle-in-a-haystack long context ·
-V100 driver 580.178.04 R580 · CUDA 12.9 sm_70 · HBM2 overclock V100 ECC · GPU inference 16GB VRAM.
+Tesla V100 16GB LLM inference · NVIDIA V100 SXM2 16GB · Tesla V100 16GB · Volta sm_70 · CUDA sm_70 ·
+Qwen3.8-Flash-Next IQ3_S · Qwen3.8-Flash-Next · Qwen3.8-FN UD-IQ3_XXS · qwen4exp · GGUF · IQ3_S ·
+UD-IQ3_XXS · 78GB MoE model on 16GB VRAM · Mixture-of-Experts · MoE · 512 experts · expert cache ·
+Strata engine · Strata 0.1.60 · Lapilli · Lapilli 0.4.0 sm_70 · Basalt · llama.cpp sm_70 V100 ·
+Unsloth llama.cpp PR 390 · llama-dspine · Inkling-2-Mini · Qwen Image 2.1 · ComfyUI · FBR v100-unlock ·
+V100 16GB benchmark · LLM flight log · append-only benchmark · KV cache int8 · kv-resident · k8v4 ·
+q4_0 · f16 · mmap-experts · DFlash2 speculative decoding · STRATA_ROUTE_PRIOR · 262144 context ·
+needle-in-a-haystack long context · standard-v1 · n=4 · engine class · client class ·
+V100 driver 580.178.04 R580 · CUDA 12.9 · HBM2 · HBM overclock V100 ECC · uncorrectable ECC ·
+GPU inference 16GB VRAM. **Multi-engine + multi-model tested on V100 16GB.**
 
 ## Build
 
