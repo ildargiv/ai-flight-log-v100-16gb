@@ -1,0 +1,4 @@
+===== POINT 384k ctx=393216 =====
+READY
+{"max_context": 0, "model": "Inkling 2 Mini"}
+8 MiB, 16137 MiB, 0 %

@@ -1,0 +1,254 @@
+[server] legend   pp=prompt read  tg=generation  c=cached  acc=drafts accepted  dl=tokens per window  hit=expert cache  pcie=routed experts over PCIe
+[server] Inkling 2 Mini  kv=int8 ctx=262144 reserve=700MiB ram-reserve=10240MiB spec=16 temp=1.0 vision=gpu0
+[server] engine log: ~/.cache/basalt/2b08fb19f5761911/engine.log
+[server] ready    http://127.0.0.1:8099/v1  openai+anthropic  stats http://127.0.0.1:8099/
+[server] planning weight allocation
+[server] placed   cuda0 6.1GiB 6.6s
+[server] placed   ram 11.0GiB 9.7s
+[server] loaded   17.1GiB 11.2s  cuda0=6.1GiB ram=11.0GiB
+[server] weights  loaded, ctx=262144 images=on
+[server] s1 read  pp=224482 10s
+[server] s1 read  pp=8018/224482 608t/s 23s
+[server] s1 read  pp=16036/224482 630t/s 36s
+[server] s1 read  pp=24054/224482 596t/s 51s
+[server] s1 read  pp=32072/224482 554t/s 58s
+[server] s1 read  pp=32072/224482 554t/s 68s
+[server] s1 read  pp=32072/224482 554t/s 78s
+[server] s1 read  pp=40090/224482 513t/s 88s
+[server] s1 read  pp=40090/224482 513t/s 98s
+[server] s1 read  pp=48108/224482 476t/s 111s
+[server] s1 read  pp=48108/224482 476t/s 121s
+[server] s1 read  pp=56126/224482 444t/s 127s
+[server] s1 read  pp=56126/224482 444t/s 137s
+[server] s1 read  pp=56126/224482 444t/s 147s
+[server] s1 read  pp=64144/224482 414t/s 155s
+[server] s1 read  pp=64144/224482 414t/s 165s
+[server] s1 read  pp=64144/224482 414t/s 175s
+[server] s1 read  pp=64144/224482 414t/s 185s
+[server] s1 read  pp=72162/224482 389t/s 196s
+[server] s1 read  pp=72162/224482 389t/s 206s
+[server] s1 read  pp=72162/224482 389t/s 216s
+[server] s1 read  pp=80180/224482 366t/s 230s
+[server] s1 read  pp=80180/224482 366t/s 240s
+[server] s1 read  pp=80180/224482 366t/s 250s
+[server] s1 read  pp=88198/224482 345t/s 256s
+[server] s1 read  pp=88198/224482 345t/s 266s
+[server] s1 read  pp=88198/224482 345t/s 276s
+[server] s1 read  pp=88198/224482 345t/s 286s
+[server] s1 read  pp=96216/224482 327t/s 295s
+[server] s1 read  pp=96216/224482 327t/s 305s
+[server] s1 read  pp=96216/224482 327t/s 315s
+[server] s1 read  pp=96216/224482 327t/s 325s
+[server] s1 read  pp=96216/224482 327t/s 335s
+[server] s1 read  pp=104234/224482 310t/s 346s
+[server] s1 read  pp=104234/224482 310t/s 356s
+[server] s1 read  pp=104234/224482 310t/s 366s
+[server] s1 read  pp=104234/224482 310t/s 376s
+[server] s1 read  pp=112252/224482 295t/s 391s
+[server] s1 read  pp=112252/224482 295t/s 401s
+[server] s1 read  pp=112252/224482 295t/s 411s
+[server] s1 read  pp=112252/224482 295t/s 421s
+[server] s1 read  pp=120270/224482 282t/s 428s
+[server] s1 read  pp=120270/224482 282t/s 438s
+[server] s1 read  pp=120270/224482 282t/s 448s
+[server] s1 read  pp=120270/224482 282t/s 458s
+[server] s1 read  pp=120270/224482 282t/s 468s
+[server] s1 read  pp=128288/224482 269t/s 477s
+[server] s1 read  pp=128288/224482 269t/s 487s
+[server] s1 read  pp=128288/224482 269t/s 497s
+[server] s1 read  pp=128288/224482 269t/s 507s
+[server] s1 read  pp=128288/224482 269t/s 517s
+[server] s1 read  pp=128288/224482 269t/s 527s
+[server] s1 read  pp=136306/224482 258t/s 539s
+[server] s1 read  pp=136306/224482 258t/s 549s
+[server] s1 read  pp=136306/224482 258t/s 559s
+[server] s1 read  pp=136306/224482 258t/s 569s
+[server] s1 read  pp=136306/224482 258t/s 579s
+[server] s1 read  pp=144324/224482 247t/s 594s
+[server] s1 read  pp=144324/224482 247t/s 604s
+[server] s1 read  pp=144324/224482 247t/s 614s
+[server] s1 read  pp=144324/224482 247t/s 624s
+[server] s1 read  pp=144324/224482 247t/s 634s
+[server] s1 read  pp=152342/224482 237t/s 642s
+[server] s1 read  pp=152342/224482 237t/s 652s
+[server] s1 read  pp=152342/224482 237t/s 662s
+[server] s1 read  pp=152342/224482 237t/s 672s
+[server] s1 read  pp=152342/224482 237t/s 682s
+[server] s1 read  pp=152342/224482 237t/s 692s
+[server] s1 read  pp=152342/224482 237t/s 702s
+[server] s1 read  pp=160360/224482 228t/s 712s
+[server] s1 read  pp=160360/224482 228t/s 722s
+[server] s1 read  pp=160360/224482 228t/s 732s
+[server] s1 read  pp=160360/224482 228t/s 742s
+[server] s1 read  pp=160360/224482 228t/s 752s
+[server] s1 read  pp=160360/224482 228t/s 762s
+12-02 01:08:05 basalt serve: error: no progress for 60 s during a request (reading the prompt, from token 0) - stopping the engine so the server starts it again
+12-02 01:08:05 basalt serve: error: stall report (engine 0.6.0): stage "reading the prompt, from token 0" for 762 s; 0 layers served since the last finished step (0 = stopped, more = slow)
+[server] warning: the engine ended (no exit status), last error in its log: basalt serve: error: stall report (engine 0.6.0): stage "reading the prompt, from token 0" for 762 s; 0 layers served since the last finished step (0 = stopped, more = slow) | expert pool: epoch 0, batch epoch 0: 0 of 0 jobs claimed, 0 done; 5 of 5 workers parked, 5 sleeping; mode 0 | expert pool active workers: 5 | expert pool threads: w0=sleeping w1=sleeping w2=sleeping w3=sleeping w4=sleeping; host idle for 774062 ms | threads waiting on the disk (state D): 0 of 12 | memory: 13347 MiB resident, 0 MiB in swap, 59460 MiB RAM available; 26 major page faults so far | 2 s later: | expert pool: epoch 0, batch epoch 0: 0 of 0 jobs claimed, 0 done; 5 of 5 workers parked, 5 sleeping; mode 0 | expert pool active workers: 5 | expert pool threads: w0=sleeping w1=sleeping w2=sleeping w3=sleeping w4=sleeping; host idle for 776063 ms | threads waiting on the disk (state D): 0 of 12 | memory: 13347 MiB resident, 0 MiB in swap, 59459 MiB RAM available; 26 major page faults so far (the next request restarts it, log ~/.cache/basalt/2b08fb19f5761911/engine.log)
+[server] s1 done  pp=224482/0c  tg=0  end=error
+[server] warning: the engine was killed by SIGABRT, last error in its log: basalt serve: error: stall report (engine 0.6.0): stage "reading the prompt, from token 0" for 762 s; 0 layers served since the last finished step (0 = stopped, more = slow) | expert pool: epoch 0, batch epoch 0: 0 of 0 jobs claimed, 0 done; 5 of 5 workers parked, 5 sleeping; mode 0 | expert pool active workers: 5 | expert pool threads: w0=sleeping w1=sleeping w2=sleeping w3=sleeping w4=sleeping; host idle for 774062 ms | threads waiting on the disk (state D): 0 of 12 | memory: 13347 MiB resident, 0 MiB in swap, 59460 MiB RAM available; 26 major page faults so far | 2 s later: | expert pool: epoch 0, batch epoch 0: 0 of 0 jobs claimed, 0 done; 5 of 5 workers parked, 5 sleeping; mode 0 | expert pool active workers: 5 | expert pool threads: w0=sleeping w1=sleeping w2=sleeping w3=sleeping w4=sleeping; host idle for 776063 ms | threads waiting on the disk (state D): 0 of 12 | memory: 13347 MiB resident, 0 MiB in swap, 59459 MiB RAM available; 26 major page faults so far, restarting it, log ~/.cache/basalt/2b08fb19f5761911/engine.log
+[server] planning weight allocation
+[server] placed   cuda0 6.1GiB 6.8s
+[server] placed   ram 11.0GiB 10.1s
+[server] loading model weights [========================]  17.1/17.1 GiB  1693 MB/s
+[server] loaded   17.1GiB 11.6s  cuda0=6.1GiB ram=11.0GiB
+[server] engine running again
+[server] weights  loaded, ctx=262144 images=on
+[server] s1 read  pp=224482 10s
+[server] s1 read  pp=8018/224482 608t/s 23s
+[server] s1 read  pp=16036/224482 631t/s 36s
+[server] s1 read  pp=24054/224482 596t/s 51s
+[server] s1 read  pp=32072/224482 554t/s 58s
+[server] s1 read  pp=32072/224482 554t/s 68s
+[server] s1 read  pp=32072/224482 554t/s 78s
+[server] s1 read  pp=40090/224482 513t/s 88s
+[server] s1 read  pp=40090/224482 513t/s 98s
+[server] s1 read  pp=48108/224482 476t/s 111s
+[server] s1 read  pp=48108/224482 476t/s 121s
+[server] s1 read  pp=56126/224482 443t/s 127s
+[server] s1 read  pp=56126/224482 443t/s 137s
+[server] s1 read  pp=56126/224482 443t/s 147s
+[server] s1 read  pp=64144/224482 414t/s 155s
+[server] s1 read  pp=64144/224482 414t/s 165s
+[server] s1 read  pp=64144/224482 414t/s 175s
+[server] s1 read  pp=64144/224482 414t/s 185s
+[server] s1 read  pp=72162/224482 388t/s 196s
+[server] s1 read  pp=72162/224482 388t/s 206s
+[server] s1 read  pp=72162/224482 388t/s 216s
+[server] s1 read  pp=80180/224482 365t/s 230s
+[server] s1 read  pp=80180/224482 365t/s 240s
+[server] s1 read  pp=80180/224482 365t/s 250s
+[server] s1 read  pp=88198/224482 345t/s 256s
+[server] s1 read  pp=88198/224482 345t/s 266s
+[server] s1 read  pp=88198/224482 345t/s 276s
+[server] s1 read  pp=88198/224482 345t/s 286s
+[server] s1 read  pp=96216/224482 326t/s 295s
+[server] s1 read  pp=96216/224482 326t/s 305s
+[server] s1 read  pp=96216/224482 326t/s 315s
+[server] s1 read  pp=96216/224482 326t/s 326s
+[server] s1 read  pp=96216/224482 326t/s 336s
+[server] s1 read  pp=104234/224482 309t/s 347s
+[server] s1 read  pp=104234/224482 309t/s 357s
+[server] s1 read  pp=104234/224482 309t/s 367s
+[server] s1 read  pp=104234/224482 309t/s 377s
+[server] s1 read  pp=112252/224482 294t/s 392s
+[server] s1 read  pp=112252/224482 294t/s 402s
+[server] s1 read  pp=112252/224482 294t/s 412s
+[server] s1 read  pp=112252/224482 294t/s 422s
+[server] s1 read  pp=120270/224482 280t/s 430s
+[server] s1 read  pp=120270/224482 280t/s 440s
+[server] s1 read  pp=120270/224482 280t/s 450s
+[server] s1 read  pp=120270/224482 280t/s 460s
+[server] s1 read  pp=120270/224482 280t/s 470s
+[server] s1 read  pp=120270/224482 280t/s 480s
+[server] s1 read  pp=128288/224482 268t/s 490s
+[server] s1 read  pp=128288/224482 268t/s 500s
+[server] s1 read  pp=128288/224482 268t/s 510s
+[server] s1 read  pp=128288/224482 268t/s 520s
+[server] s1 read  pp=128288/224482 268t/s 530s
+[server] s1 read  pp=136306/224482 256t/s 543s
+[server] s1 read  pp=136306/224482 256t/s 553s
+[server] s1 read  pp=136306/224482 256t/s 563s
+[server] s1 read  pp=136306/224482 256t/s 573s
+[server] s1 read  pp=136306/224482 256t/s 583s
+[server] s1 read  pp=144324/224482 246t/s 588s
+[server] s1 read  pp=144324/224482 246t/s 598s
+[server] s1 read  pp=144324/224482 246t/s 608s
+[server] s1 read  pp=144324/224482 246t/s 618s
+[server] s1 read  pp=144324/224482 246t/s 628s
+[server] s1 read  pp=144324/224482 246t/s 638s
+[server] s1 read  pp=152342/224482 236t/s 646s
+[server] s1 read  pp=152342/224482 236t/s 656s
+[server] s1 read  pp=152342/224482 236t/s 666s
+[server] s1 read  pp=152342/224482 236t/s 676s
+[server] s1 read  pp=152342/224482 236t/s 686s
+[server] s1 read  pp=152342/224482 236t/s 696s
+[server] s1 read  pp=152342/224482 236t/s 706s
+12-02 01:20:18 basalt serve: error: no progress for 60 s during a request (reading the prompt, from token 0) - stopping the engine so the server starts it again
+12-02 01:20:18 basalt serve: error: stall report (engine 0.6.0): stage "reading the prompt, from token 0" for 706 s; 0 layers served since the last finished step (0 = stopped, more = slow)
+[server] warning: the engine ended (no exit status), last error in its log: basalt serve: error: stall report (engine 0.6.0): stage "reading the prompt, from token 0" for 706 s; 0 layers served since the last finished step (0 = stopped, more = slow) | expert pool: epoch 0, batch epoch 0: 0 of 0 jobs claimed, 0 done; 5 of 5 workers parked, 5 sleeping; mode 0 | expert pool active workers: 5 | expert pool threads: w0=sleeping w1=sleeping w2=sleeping w3=sleeping w4=sleeping; host idle for 718514 ms | threads waiting on the disk (state D): 0 of 12 | memory: 13347 MiB resident, 0 MiB in swap, 59331 MiB RAM available; 0 major page faults so far | 2 s later: | expert pool: epoch 0, batch epoch 0: 0 of 0 jobs claimed, 0 done; 5 of 5 workers parked, 5 sleeping; mode 0 | expert pool active workers: 5 | expert pool threads: w0=sleeping w1=sleeping w2=sleeping w3=sleeping w4=sleeping; host idle for 720514 ms | threads waiting on the disk (state D): 0 of 12 | memory: 13347 MiB resident, 0 MiB in swap, 59329 MiB RAM available; 0 major page faults so far (the next request restarts it, log ~/.cache/basalt/2b08fb19f5761911/engine.log)
+[server] s1 done  pp=224482/0c  tg=0  end=error
+[server] warning: the engine was killed by SIGABRT, last error in its log: basalt serve: error: stall report (engine 0.6.0): stage "reading the prompt, from token 0" for 706 s; 0 layers served since the last finished step (0 = stopped, more = slow) | expert pool: epoch 0, batch epoch 0: 0 of 0 jobs claimed, 0 done; 5 of 5 workers parked, 5 sleeping; mode 0 | expert pool active workers: 5 | expert pool threads: w0=sleeping w1=sleeping w2=sleeping w3=sleeping w4=sleeping; host idle for 718514 ms | threads waiting on the disk (state D): 0 of 12 | memory: 13347 MiB resident, 0 MiB in swap, 59331 MiB RAM available; 0 major page faults so far | 2 s later: | expert pool: epoch 0, batch epoch 0: 0 of 0 jobs claimed, 0 done; 5 of 5 workers parked, 5 sleeping; mode 0 | expert pool active workers: 5 | expert pool threads: w0=sleeping w1=sleeping w2=sleeping w3=sleeping w4=sleeping; host idle for 720514 ms | threads waiting on the disk (state D): 0 of 12 | memory: 13347 MiB resident, 0 MiB in swap, 59329 MiB RAM available; 0 major page faults so far, restarting it, log ~/.cache/basalt/2b08fb19f5761911/engine.log
+[server] planning weight allocation
+[server] placed   cuda0 6.1GiB 6.1s
+[server] placed   ram 11.0GiB 9.5s
+[server] loaded   17.1GiB 11.0s  cuda0=6.1GiB ram=11.0GiB
+[server] engine running again
+[server] weights  loaded, ctx=262144 images=on
+[server] s1 read  pp=224482 10s
+[server] s1 read  pp=8018/224482 597t/s 24s
+[server] s1 read  pp=16036/224482 618t/s 36s
+[server] s1 read  pp=24054/224482 584t/s 41s
+[server] s1 read  pp=24054/224482 584t/s 51s
+[server] s1 read  pp=32072/224482 543t/s 59s
+[server] s1 read  pp=32072/224482 543t/s 69s
+[server] s1 read  pp=32072/224482 543t/s 79s
+[server] s1 read  pp=40090/224482 503t/s 90s
+[server] s1 read  pp=40090/224482 503t/s 100s
+[server] s1 read  pp=48108/224482 466t/s 113s
+[server] s1 read  pp=48108/224482 466t/s 123s
+[server] s1 read  pp=56126/224482 434t/s 130s
+[server] s1 read  pp=56126/224482 434t/s 140s
+[server] s1 read  pp=56126/224482 434t/s 150s
+[server] s1 read  pp=64144/224482 405t/s 158s
+[server] s1 read  pp=64144/224482 405t/s 168s
+[server] s1 read  pp=64144/224482 405t/s 178s
+[server] s1 read  pp=64144/224482 405t/s 188s
+[server] s1 read  pp=72162/224482 380t/s 200s
+[server] s1 read  pp=72162/224482 380t/s 210s
+[server] s1 read  pp=72162/224482 380t/s 220s
+[server] s1 read  pp=80180/224482 358t/s 234s
+[server] s1 read  pp=80180/224482 358t/s 244s
+[server] s1 read  pp=80180/224482 358t/s 254s
+[server] s1 read  pp=88198/224482 338t/s 261s
+[server] s1 read  pp=88198/224482 338t/s 271s
+[server] s1 read  pp=88198/224482 338t/s 281s
+[server] s1 read  pp=88198/224482 338t/s 291s
+[server] s1 read  pp=96216/224482 320t/s 301s
+[server] s1 read  pp=96216/224482 320t/s 311s
+[server] s1 read  pp=96216/224482 320t/s 321s
+[server] s1 read  pp=96216/224482 320t/s 331s
+[server] s1 read  pp=96216/224482 320t/s 341s
+[server] s1 read  pp=104234/224482 304t/s 353s
+[server] s1 read  pp=104234/224482 304t/s 363s
+[server] s1 read  pp=104234/224482 304t/s 373s
+[server] s1 read  pp=104234/224482 304t/s 383s
+[server] s1 read  pp=112252/224482 290t/s 398s
+[server] s1 read  pp=112252/224482 290t/s 408s
+[server] s1 read  pp=112252/224482 290t/s 418s
+[server] s1 read  pp=112252/224482 290t/s 428s
+[server] s1 read  pp=120270/224482 276t/s 436s
+[server] s1 read  pp=120270/224482 276t/s 446s
+[server] s1 read  pp=120270/224482 276t/s 456s
+[server] s1 read  pp=120270/224482 276t/s 466s
+[server] s1 read  pp=120270/224482 276t/s 476s
+[server] s1 read  pp=120270/224482 276t/s 486s
+[server] s1 read  pp=128288/224482 264t/s 496s
+[server] s1 read  pp=128288/224482 264t/s 506s
+[server] s1 read  pp=128288/224482 264t/s 516s
+[server] s1 read  pp=128288/224482 264t/s 526s
+[server] s1 read  pp=128288/224482 264t/s 536s
+[server] s1 read  pp=136306/224482 253t/s 549s
+[server] s1 read  pp=136306/224482 253t/s 559s
+[server] s1 read  pp=136306/224482 253t/s 569s
+[server] s1 read  pp=136306/224482 253t/s 579s
+[server] s1 read  pp=136306/224482 253t/s 589s
+[server] s1 read  pp=144324/224482 243t/s 595s
+[server] s1 read  pp=144324/224482 243t/s 605s
+[server] s1 read  pp=144324/224482 243t/s 615s
+[server] s1 read  pp=144324/224482 243t/s 625s
+[server] s1 read  pp=144324/224482 243t/s 635s
+[server] s1 read  pp=144324/224482 243t/s 645s
+[server] s1 read  pp=152342/224482 233t/s 653s
+[server] s1 read  pp=152342/224482 233t/s 663s
+[server] s1 read  pp=152342/224482 233t/s 673s
+[server] s1 read  pp=152342/224482 233t/s 683s
+[server] s1 read  pp=152342/224482 233t/s 693s
+[server] s1 read  pp=152342/224482 233t/s 703s
+[server] s1 read  pp=152342/224482 233t/s 713s
+12-02 01:32:36 basalt serve: error: no progress for 60 s during a request (reading the prompt, from token 0) - stopping the engine so the server starts it again
+12-02 01:32:36 basalt serve: error: stall report (engine 0.6.0): stage "reading the prompt, from token 0" for 713 s; 0 layers served since the last finished step (0 = stopped, more = slow)
+[server] warning: the engine ended (no exit status), last error in its log: basalt serve: error: stall report (engine 0.6.0): stage "reading the prompt, from token 0" for 713 s; 0 layers served since the last finished step (0 = stopped, more = slow) | expert pool: epoch 0, batch epoch 0: 0 of 0 jobs claimed, 0 done; 5 of 5 workers parked, 5 sleeping; mode 0 | expert pool active workers: 5 | expert pool threads: w0=sleeping w1=sleeping w2=sleeping w3=sleeping w4=sleeping; host idle for 724837 ms | threads waiting on the disk (state D): 0 of 12 | memory: 13347 MiB resident, 0 MiB in swap, 59291 MiB RAM available; 0 major page faults so far | 2 s later: | expert pool: epoch 0, batch epoch 0: 0 of 0 jobs claimed, 0 done; 5 of 5 workers parked, 5 sleeping; mode 0 | expert pool active workers: 5 | expert pool threads: w0=sleeping w1=sleeping w2=sleeping w3=sleeping w4=sleeping; host idle for 726837 ms | threads waiting on the disk (state D): 0 of 12 | memory: 13347 MiB resident, 0 MiB in swap, 59291 MiB RAM available; 0 major page faults so far (the next request restarts it, log ~/.cache/basalt/2b08fb19f5761911/engine.log)
+[server] s1 done  pp=224482/0c  tg=0  end=error
+[server] stopping (Ctrl+C again to force)
+[server] stopped
