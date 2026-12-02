@@ -61,7 +61,7 @@ Long-context recall is intact: needle test **6/6** at ~201k–207k tokens, exper
 - **Maintainer:** [ildargiv](https://github.com/ildargiv) (Ildar Gaisin) · **License:** [MIT](LICENSE)
 - **Language:** English (US). Numbers are standardized; units are explicit. Original-language fragments in raw `logs/` are preserved verbatim as evidence.
 
-**Last updated:** 2026-12-02 · **Last journal entry:** [010](journal/entries/010.md) (2026-11-29) · **Started:** 2026-11-18 · **Entries:** 10
+**Last updated:** 2026-12-02 · **Last journal entry:** [012](journal/entries/012.md) (2026-12-02) · **Started:** 2026-11-18 · **Entries:** 12 · **Last correction:** [010](journal/entries/010.md) (2026-11-29)
 
 ---
 
@@ -168,7 +168,7 @@ idle** + **number class** (`engine`/`client`); `engine` and `client` are never m
 | --- | --- | --- | --- |
 | **Strata** app 0.2.15 · control 0.1.61 · engine **0.1.60** `linux-x86_64-cuda-cuda12` (`09b603886925+cuda12.9`, `sm_60/61/70/75/80/86/89`, min 575.51) | **Qwen3.8-Flash-Next GSQ-RCO IQ3_S** (78 GB, GGUF `qwen4exp`, pack `iq3_s`, 512 MoE / 10 active, 262,144) | `--kv int8`, `--kv-resident 32768`, `--expert-cache auto`, `--max-context 262144`, DFlash2 `--spec 6 --draft-conf 0.7`, `STRATA_ROUTE_PRIOR=1.5`, engine defaults, `strata bench run standard-v1`, `standard-v1`, `--spec 4` (config), `--vision cpu`, 300 W, R580 580.178.04, CUDA 12.9 `sm_70`, PCIe 3.0 x16, ECC | 001–005 (anchor; 004 needle; 005 vs dspine) |
 | **Strata** engine **0.1.59** `linux-x86_64-cuda-cuda12` | Qwen3.8-Flash-Next IQ3_S | same anchor; cache 4,435 / 8.46 GiB; pre-update baseline; rollback | 001–003 |
-| **Lapilli** **0.4.0 `sm_70`** (Basalt fork `ildargiv/lapilli-v100`, `ca6a56b8` / `@58c05f9c`; built `CMAKE_CUDA_ARCHITECTURES=70`, `-DBASALT_MODELS=qwen4exp`) | **Qwen3.8-Flash-Next UD-IQ3_XXS `.basalt`** (`jesdga/Qwen3.8-Flash-Next-Basalt`, 87.6 GB pack); Qwen3.8-FN | `--kv int8`, `--kv k8v4` (KV-quality tradeoff, ⊥ `--kv-resident`), `--kv-resident 32768`, `--max-context 262144`, `--mmap-experts`, `--resident-experts`, `--ram-reserve-mib 10240`, `--vram-reserve-mib 700` (stable) / `256`, `--expert-cache auto`, spec `--spec 8`/`6`/`0`, `--route-prior 1.0`, `--route-tail-skip 9`, `--adapt-every 1 --adapt-swaps 96`, API `qwen3.8-flash-next-iq3_s`; systemd `Restart=on-failure`; cache 4,602 / 8.82 GiB; `sm_70` kernel fallbacks | 006, 007, 010 (no-anchor) |
+| **Lapilli** Basalt fork `ildargiv/lapilli-v100`, **0.4.0 `sm_70`** (entries 006/007/010; `ca6a56b8`/`@58c05f9c`; `CMAKE_CUDA_ARCHITECTURES=70`, `-DBASALT_MODELS=qwen4exp`) **and v0.8.0-v100.1 `sm_70`** (entries 011/012; `cf43393b`, CUDA 12.9 patches, `gcc-13`, `BASALT_CUDA_ARCH_A=70`, Python `regex`) | **Qwen3.8-Flash-Next UD-IQ3_XXS `.basalt`** (`jesdga/Qwen3.8-Flash-Next-Basalt`, 87.6 GB pack); Qwen3.8-FN | `--kv int8`, `--kv k8v4` (KV-quality tradeoff, ⊥ `--kv-resident`), `--kv-resident 32768`, `--max-context 262144`, `--mmap-experts`, `--resident-experts`, `--ram-reserve-mib 10240`, `--vram-reserve-mib 700` (stable) / `256`, `--expert-cache auto`, spec `--spec 8`/`6`/`0`, `--route-prior 1.0`, `--route-tail-skip 9`, `--adapt-every 1 --adapt-swaps 96`, API `qwen3.8-flash-next-iq3_s`; systemd `Restart=on-failure`; cache 4,602 / 8.82 GiB; `sm_70` kernel fallbacks | 006, 007, 010 (no-anchor) |
 | **llama.cpp** Unsloth fork **PR #390** `mtp-fixes` `b1-8aa2f23` CUDA `sm_70` | **Inkling-2-Mini UD-IQ3_XXS** (`unsloth/Inkling-2-Mini-GGUF`, IQ3_XXS 3.0625 bpw ~10.86 GiB, arch `inkling2`, native ctx 1,048,576) | `-ngl 999`, `-n 128`, `-s 1`, `--temp 0`, `-st`, `--simple-io`, KV `f16`/`q8_0`/`q4_0`, `-ub 32/64/128/256`, `--max-context`, max real ctx 229,376 (q4_0 `ub32`); `ninfer-3090` converter blocked; mainline llama.cpp `inkling2` unsupported | 008 (no-anchor) |
 | **llama-dspine** (`Ajay9o9/llama.cpp` fork branch `dspine` `d493f84`, CUDA 12.9 `CMAKE_CUDA_ARCHITECTURES=70`, `sm_70`-only) | Qwen3.8-Flash-Next IQ3_S (78 GB) | `llama-server`, `-ngl 99`, `--n-cpu-moe 48`, `--moe-cache-mib 6000`, `-c 262144`, `-ctk/-ctv q8_0`, `-fa on`, `-np 1`, `--jinja`, `-t 8`; **untuned**; sweep needed (`--moe-cache-mib`, `--moe-cache-cpu-share`, `--n-cpu-moe`, KV `q4_0`, `dspine_sweep.sh`); `~1,918` commits behind master | 005 (no-anchor) |
 | **FBR RAM Downloader** v0.1.2 · `v100-unlock` (FBR-ROM) + **ComfyUI** **0.45.0** (torch 2.14.1+cu126) | Qwen3.8-Flash-Next IQ3_S (LLM A/B); **Qwen Image 2.1** int8 2048×2048 (image) | HBM OC **877.5→1053 MHz** `v100-unlock apply/restore`, metered; **not recommended** (2 uncorrectable ECC; Xid 48/171/63/154); ComfyUI `--lowvram`, `--fp16-vae`, `--async-offload`, `--reserve-vram 1`, 20 steps euler/simple cfg 1; stock Qwen Image 2048² best 503.4 s `--lowvram`; no-cache re-runs (vary seed); `execution_cached` | 009 (no-anchor) |
@@ -264,6 +264,8 @@ Anchor entries (class `engine`/`client` labelled inside; full detail in each ent
 | 2026-11-23 | [008](journal/entries/008.md) | Unsloth llama.cpp PR #390 | **Inkling-2-Mini UD-IQ3_XXS** on `sm_70`; ~90/35.8 pp/tg @ c=2048 f16; max real-workload ctx **229,376** q4_0 KV `-ub 32`, n=4. |
 | 2026-11-28 | [009](journal/entries/009.md) | FBR v100-unlock v0.1.2 | **HBM overclock.** 877.5→1053 MHz: +5.5% decode but **2 uncorrectable ECC**; restored. Stock Qwen Image 2.1 2048² best 503.4 s `--lowvram`. |
 | 2026-11-29 | [010](journal/entries/010.md) | Lapilli 0.4.0 sm_70 | **Correction to 007.** Encoding/format restored, **no numbers changed**; figures re-verified against raw; append-only. |
+| 2026-12-02 | [011](journal/entries/011.md) | Lapilli v0.8.0-v100.1 sm_70 | **Inkling 2 Mini NVFP4-DQ8 quality.** 10×2 auto-check battery **20/20**, greedy seed 1, reasoning off; 17.1 GiB weights (6.1 VRAM + 11.0 RAM); short sanity check, not full quality. |
+| 2026-12-02 | [012](journal/entries/012.md) | Lapilli v0.8.0-v100.1 sm_70 | **Inkling 2 Mini ctx ladder.** 262k/384k servers load but long needle prefill **stalls** (~713–715 s, 0 layers served, no OOM/disk); 262k 3/3 HTTP 503; 384k incomplete; 512k+ not run. |
 
 Machine-readable index: [`journal/feed.jsonl`](journal/feed.jsonl). Full human index:
 [`journal/README.md`](journal/README.md).
@@ -321,7 +323,7 @@ LICENSE                MIT.
 journal/
   README.md            Human-readable index of all entries.
   feed.jsonl           Machine-readable feed: one JSON object per entry.
-  entries/NNN.md       Dated entries (append-only), 001…010.
+  entries/NNN.md       Dated entries (append-only), 001…012.
 configs/               Launch configs: Strata JSON + choices + llama-dspine A/B (original host paths retained; no secrets).
 logs/                  Raw engine log excerpts (raw). Original-language fragments preserved.
 results/               Raw run outputs (JSON), protocol + A/B + needle + HBM-OC + Inkling-2.
@@ -849,6 +851,8 @@ fragments preserved as evidence. **Append-only** — corrections are new `correc
 | [008](entries/008.md) | 2026-11-23 | Unsloth llama.cpp PR #390 sm_70 | mixed / probe + bench + engine + config, non-anchor | Inkling-2-Mini UD-IQ3_XXS on V100 16GB: 90.0/35.8 pp/tg @ c=2048 f16; max verified real-workload ctx 229,376 @ q4_0 KV `ub32` (88.6/34.2), n=4; `ninfer` converter blocked; mainline lacks `inkling2`. |
 | [009](entries/009.md) | 2026-11-28 | FBR v100-unlock v0.1.2 + ComfyUI 0.45.0 | mixed / hardware + bench + harness + config, non-anchor | HBM OC 877.5→1053 MHz: +5.52% Strata decode (n=8 pairs, client) but two uncorrectable ECC events (4×200 concurrency; Qwen Image 2.1 2048²); aggregate ECC 1→2; restored. Stock Qwen Image 2.1 2048² best 503.4 s `--lowvram`. |
 | [010](entries/010.md) | 2026-11-29 | Lapilli 0.4.0 sm_70 (`@ca6a56b8`) | correction / harness + operator, non-anchor | Correction to 007: encoding/format restored (no numbers changed); all figures re-verified against raw in fork `ildargiv/lapilli-v100` `results/v100-16gb-linux/`; reconstruction of unrecoverable original text; append-only. |
+| [011](entries/011.md) | 2026-12-02 | Lapilli v0.8.0-v100.1 sm_70 | mixed / bench + harness + env, non-anchor | Inkling 2 Mini NVFP4-DQ8 on V100 16GB: 10×2 auto-check quality battery 20/20 (greedy, seed 1, reasoning off); 17.1 GiB weights (6.1 VRAM + 11.0 RAM). Short sanity check, not full quality eval. |
+| [012](entries/012.md) | 2026-12-02 | Lapilli v0.8.0-v100.1 sm_70 | failure / bench + engine, non-anchor | Inkling 2 Mini ctx ladder 262k/384k: servers load but long needle prefill stalls (~713–715s, 0 layers served, no OOM/disk wait); 262k 3/3 HTTP 503, 384k incomplete; 512k+ not run. |
 
 **Headline:** **16 GB does not cost throughput, it costs cache.** See [`../README.md`](../README.md#headline-result).
 
@@ -1337,3 +1341,127 @@ See tables in No. 007 (F/G, Strata ref, k8v4). This entry adds **no new numeric 
 The damage is technical (encoding/markup), not measurement. No. 007 content and its raw data are intact; facts verified. Anchor not moved.
 
 Links: [No. 007](007.md), raw fork `ildargiv/lapilli-v100` `results/v100-16gb-linux/`.
+
+
+
+===== journal/entries/011.md =====
+
+## No. 011 · 2026-12-02 · engine Lapilli v0.8.0-v100.1 sm_70 (Basalt fork) · Inkling 2 Mini NVFP4-DQ8 quality battery 20/20 on V100 16GB
+
+**Conditions:** V100-SXM2-16GB (`sm_70`, 16GB HBM2), driver 580.178.04, PCIe 3.0 x16, ECC 0, 300 W power limit. Strata stopped during the run; Strata `launch-iq3_s-256k` restored after. No agent traffic.
+**Config:** Lapilli v0.8.0-v100.1 (`cf43393b` tag base) + local patches for CUDA 12.9/sm_70: `-B/opt/binutils242/bin` in `_isa_avxvnniint8_flags`, force `BASALT_CUDA_ARCH_A=70` for `window_gemm` under CUDA 12.9, `f16_round` via F16C intrinsics for GCC 11/13; built with `gcc-13/g++-13`, CUDA 12.9, sm_70. Serve flags: `--gpu 0 --kv int8 --max-context 262144 --vram-reserve-mib 700 --ram-reserve-mib 10240 --reasoning-budget-tokens 0 --answer-room 0 --reasoning-effort none --port 8099`.
+**Model:** `thinkingmachines/Inkling-2-Mini` as `jesdga/Inkling-2-Mini-Basalt@3d27b47c40f290ecfbf3ae70265bddb65c2635c1`, file `Inkling-2-Mini-NVFP4-DQ8.basalt`, 19,734,300,551 bytes.
+**Number class:** `client` (OpenAI-compatible HTTP timings/usage from `timings` and `usage`), n=2 per task, **non-anchor**.
+
+## Summary
+
+Inkling 2 Mini NVFP4-DQ8 runs on V100 16GB via Lapilli v0.8.0-v100.1 (sm_70). A short 10-task × 2-repeat auto-checkable quality battery passed **20/20** with reasoning disabled. Weights loaded as 17.1 GiB (6.1 GiB VRAM + 11.0 GiB RAM); server reported `spec=16`, `ctx=262144`. This is a sanity check, not a full quality evaluation.
+
+## Method
+
+- Harness: `tools/quality_bench.py` (flight-log, deterministic checks).
+- 10 tasks × 2 reps = 20 runs, `temperature 0`, `seed 1`, `max_tokens 256`.
+- Categories: strict JSON (3), arithmetic (1), code string (1), short retrieval/noise retrieval (2), multi-turn count (1), filtering (1), single-word instruction following (1).
+- Checks: JSON equality / normalized exact match.
+- Reasoning disabled server-side (`--reasoning-budget-tokens 0 --answer-room 0 --reasoning-effort none`).
+
+## Results
+
+| task | name | pass | rep1 | rep2 |
+|---:|---|:---:|---|---|
+| 1 | json_strict | 2/2 | `{"ok":true,"count":3}` | `{"ok":true,"count":3}` |
+| 2 | json_array_sort | 2/2 | `[-4, 1, 2, 9]` | `[-4, 1, 2, 9]` |
+| 3 | json_nested | 2/2 | `{"name":"v100","vram_gb":16,"ok":true}` | `{"name":"v100","vram_gb":16,"ok":true}` |
+| 4 | arithmetic | 2/2 | `66` | `66` |
+| 5 | code_string | 2/2 | `sum(range(100))` | `sum(range(100))` |
+| 6 | retrieval_short | 2/2 | `ORBIT-731` | `ORBIT-731` |
+| 7 | retrieval_noise | 2/2 | `DELTA-906` | `DELTA-906` |
+| 8 | multiturn_count | 2/2 | `3` | `3` |
+| 9 | filtering | 2/2 | `[3, 5]` | `[3, 5]` |
+| 10 | instruction_one_word | 2/2 | `down` | `down` |
+
+**Total: 20/20.**
+
+Observed client timings (from response `timings`, short prompts): decode 46.3–137.3 tok/s, prompt 106.9–344.8 tok/s; first request cold wall 18.886 s, warm 0.092–0.463 s.
+
+## What worked
+
+- 20/20 auto-check pass rate with reasoning disabled; no format/value mismatches in this battery.
+- Inkling 2 Mini NVFP4-DQ8 loaded and served on V100 16GB with 11.0 GiB expert/weight spill to RAM.
+
+## What failed  (class: harness / environment)
+
+- **Lapilli v0.8.0-v100.1 `window_gemm` built as sm_120a under CUDA 12.9.** First run failed with `no kernel image is available for execution on the device`.
+  - **How to recognize it:** serve/engine log contains `window gemm: ... no kernel image is available for execution on the device`.
+  - **What to do instead:** force sm_70 for `window_gemm` (`BASALT_CUDA_ARCH_A=70` patch in `target_arch.cmake`) and rebuild.
+- **Missing Python `regex` module.** Basalt serve crashed with `ModuleNotFoundError: No module named 'regex'`.
+  - **How to recognize it:** traceback in serve log from `tools/tokenizer.py`.
+  - **What to do instead:** `python3 -m pip install --user regex` in the serve Python environment.
+
+## Caveats
+
+- **Non-anchor:** different model/engine from Strata Qwen anchor; not directly comparable.
+- Battery is short and auto-checkable; it does not cover long free-form answers, multi-step agentic coding, tool use, multilingual quality, or thinking-enabled quality.
+- Reasoning was disabled for checkability; results do not characterize thinking mode.
+
+## Raw
+
+- Results: `results/quality-inkling2-mini-v100-16gb-2026-12-02.jsonl`
+- Serve log: `logs/quality-inkling2-mini-v100-16gb-2026-12-02.serve.log`
+- Harness: `tools/quality_bench.py`
+
+
+
+===== journal/entries/012.md =====
+
+## No. 012 · 2026-12-02 · engine Lapilli v0.8.0-v100.1 sm_70 (Basalt fork) · Inkling 2 Mini NVFP4-DQ8 context ladder 262k/384k: long-prefill engine stall
+
+**Conditions:** V100-SXM2-16GB (`sm_70`, 16GB HBM2), driver 580.178.04, PCIe 3.0 x16, ECC 0, 300 W power limit. Strata stopped during sweep; stray basalt processes killed and Strata `launch-iq3_s-256k` restored after manual sweep stop. No agent traffic.
+**Config:** Lapilli v0.8.0-v100.1 sm_70 (same build/patches as No. 011). Serve flags: `--gpu 0 --kv int8 --max-context {262144,393216,...} --vram-reserve-mib 700 --ram-reserve-mib 10240 --reasoning-budget-tokens 0 --answer-room 0 --reasoning-effort none --port 8099`.
+**Model:** Inkling 2 Mini NVFP4-DQ8, `jesdga/Inkling-2-Mini-Basalt@3d27b47c40f290ecfbf3ae70265bddb65c2635c1`, 19,734,300,551 bytes.
+**Bench:** `bench/inkling2-ctx-sweep-v100-16gb/needle_bench_lapilli.py` (Strata terminal 0.1.56 `needle_bench.py` patched for model auto-detect and synthetic haystack fallback), depths `10,50,90`, timeout 7200s.
+**Number class:** `client/engine`, **non-anchor**.
+
+## Summary
+
+A context ladder for Inkling 2 Mini NVFP4-DQ8 on V100 16GB was attempted at 262k/384k/512k/768k/1024k. The 262k and 384k servers loaded, but long needle prefill stalled repeatedly with `no progress for 60s`, `0 layers served`, no OOM, no disk wait, and no swap activity. The sweep was stopped after 262k/384k failures; 512k+ were not run. This blocks max-context confirmation for long prompts in this configuration.
+
+## Results
+
+| point | server ctx | weights (VRAM/RAM) | depth | prompt tokens (target) | result | note |
+|---|---:|---|---:|---:|---|---|
+| 262k | 262144 | 6.1 / 11.0 GiB (No. 011) | 10% | ~224k | HTTP 503 | stall ~713s, 0 layers served |
+| 262k | 262144 |  | 50% | ~224k | HTTP 503 | same stall |
+| 262k | 262144 |  | 90% | ~224k | HTTP 503 | same stall |
+| 384k | 393216 | 3.5 / 13.6 GiB | 10% | ~329k | stall/error | 2 confirmed stalls (~713s/715s), sweep stopped |
+| 384k | 393216 |  | 50% | ~329k | not run | sweep stopped |
+| 384k | 393216 |  | 90% | ~329k | not run | sweep stopped |
+| 512k | 524288 | — | — | — | not run | stopped after 262k/384k stalls |
+| 768k | 786432 | — | — | — | not run | stopped after 262k/384k stalls |
+| 1024k | 1048576 | — | — | — | not run | stopped after 262k/384k stalls |
+
+## What worked
+
+- 262k and 384k servers loaded successfully; 384k accepted `max_context=393216`.
+- Raw logs/meta/json captured before stop.
+
+## What failed  (class: engine)
+
+- **Long needle prefill stalls on 262k and 384k.** After ~713–715s, engine reported no progress for 60s while reading prompt from token 0; 0 layers served; server killed/restarted engine; client received HTTP 503.
+  - **How to recognize it:** serve log has `basalt serve: error: no progress for 60s during a request (reading the prompt, from token 0)... stall report ... 0 layers served since the last finished step`; `s1 done ... tg=0 end=error`; RAM available ~56–59 GiB, swap 0, major page faults 0, disk-wait threads 0.
+  - **What to do instead:** do not treat 262k/384k as confirmed for long single-prompt prefill in this config; retest with smaller/segmented prompts, different KV/prefill settings, or newer Lapilli build; report upstream with engine/serve logs.
+
+## Caveats
+
+- **Non-anchor:** different model/engine from Strata Qwen anchor.
+- Failure is specific to long needle prefill in this sweep; short/medium prompts worked on 262k (No. 011) and on a 384k smoke test up to ~26k prompt tokens (not part of this sweep artifact).
+- 512k/768k/1024k were not attempted after repeated stalls.
+- `max_context` in `/metrics` appeared as 0 in this setup; server logs show configured ctx 262144/393216.
+
+## Raw
+
+- Summary: `results/needle-inkling2-v100-16gb-ctx-sweep-2026-12-02.json`
+- 262k needle result: `bench/inkling2-ctx-sweep-v100-16gb/results/needle-262k.json`
+- 262k serve/meta logs: `bench/inkling2-ctx-sweep-v100-16gb/logs/serve-262k.log`, `bench/inkling2-ctx-sweep-v100-16gb/logs/needle-262k.meta.txt`
+- 384k serve/meta logs: `bench/inkling2-ctx-sweep-v100-16gb/logs/serve-384k.log`, `bench/inkling2-ctx-sweep-v100-16gb/logs/needle-384k.meta.txt`
+- Sweep scripts: `bench/inkling2-ctx-sweep-v100-16gb/run_inkling_ctx_sweep.sh`, `bench/inkling2-ctx-sweep-v100-16gb/needle_bench_lapilli.py`

@@ -19,7 +19,7 @@ Long-context recall is intact: needle test **6/6** at ~201k–207k tokens, exper
 - **Maintainer:** [ildargiv](https://github.com/ildargiv) (Ildar Gaisin) · **License:** [MIT](LICENSE)
 - **Language:** English (US). Numbers are standardized; units are explicit. Original-language fragments in raw `logs/` are preserved verbatim as evidence.
 
-**Last updated:** 2026-12-02 · **Last journal entry:** [010](journal/entries/010.md) (2026-11-29) · **Started:** 2026-11-18 · **Entries:** 10
+**Last updated:** 2026-12-02 · **Last journal entry:** [012](journal/entries/012.md) (2026-12-02) · **Started:** 2026-11-18 · **Entries:** 12 · **Last correction:** [010](journal/entries/010.md) (2026-11-29)
 
 ---
 
@@ -126,7 +126,7 @@ idle** + **number class** (`engine`/`client`); `engine` and `client` are never m
 | --- | --- | --- | --- |
 | **Strata** app 0.2.15 · control 0.1.61 · engine **0.1.60** `linux-x86_64-cuda-cuda12` (`09b603886925+cuda12.9`, `sm_60/61/70/75/80/86/89`, min 575.51) | **Qwen3.8-Flash-Next GSQ-RCO IQ3_S** (78 GB, GGUF `qwen4exp`, pack `iq3_s`, 512 MoE / 10 active, 262,144) | `--kv int8`, `--kv-resident 32768`, `--expert-cache auto`, `--max-context 262144`, DFlash2 `--spec 6 --draft-conf 0.7`, `STRATA_ROUTE_PRIOR=1.5`, engine defaults, `strata bench run standard-v1`, `standard-v1`, `--spec 4` (config), `--vision cpu`, 300 W, R580 580.178.04, CUDA 12.9 `sm_70`, PCIe 3.0 x16, ECC | 001–005 (anchor; 004 needle; 005 vs dspine) |
 | **Strata** engine **0.1.59** `linux-x86_64-cuda-cuda12` | Qwen3.8-Flash-Next IQ3_S | same anchor; cache 4,435 / 8.46 GiB; pre-update baseline; rollback | 001–003 |
-| **Lapilli** **0.4.0 `sm_70`** (Basalt fork `ildargiv/lapilli-v100`, `ca6a56b8` / `@58c05f9c`; built `CMAKE_CUDA_ARCHITECTURES=70`, `-DBASALT_MODELS=qwen4exp`) | **Qwen3.8-Flash-Next UD-IQ3_XXS `.basalt`** (`jesdga/Qwen3.8-Flash-Next-Basalt`, 87.6 GB pack); Qwen3.8-FN | `--kv int8`, `--kv k8v4` (KV-quality tradeoff, ⊥ `--kv-resident`), `--kv-resident 32768`, `--max-context 262144`, `--mmap-experts`, `--resident-experts`, `--ram-reserve-mib 10240`, `--vram-reserve-mib 700` (stable) / `256`, `--expert-cache auto`, spec `--spec 8`/`6`/`0`, `--route-prior 1.0`, `--route-tail-skip 9`, `--adapt-every 1 --adapt-swaps 96`, API `qwen3.8-flash-next-iq3_s`; systemd `Restart=on-failure`; cache 4,602 / 8.82 GiB; `sm_70` kernel fallbacks | 006, 007, 010 (no-anchor) |
+| **Lapilli** Basalt fork `ildargiv/lapilli-v100`, **0.4.0 `sm_70`** (entries 006/007/010; `ca6a56b8`/`@58c05f9c`; `CMAKE_CUDA_ARCHITECTURES=70`, `-DBASALT_MODELS=qwen4exp`) **and v0.8.0-v100.1 `sm_70`** (entries 011/012; `cf43393b`, CUDA 12.9 patches, `gcc-13`, `BASALT_CUDA_ARCH_A=70`, Python `regex`) | **Qwen3.8-Flash-Next UD-IQ3_XXS `.basalt`** (`jesdga/Qwen3.8-Flash-Next-Basalt`, 87.6 GB pack); Qwen3.8-FN | `--kv int8`, `--kv k8v4` (KV-quality tradeoff, ⊥ `--kv-resident`), `--kv-resident 32768`, `--max-context 262144`, `--mmap-experts`, `--resident-experts`, `--ram-reserve-mib 10240`, `--vram-reserve-mib 700` (stable) / `256`, `--expert-cache auto`, spec `--spec 8`/`6`/`0`, `--route-prior 1.0`, `--route-tail-skip 9`, `--adapt-every 1 --adapt-swaps 96`, API `qwen3.8-flash-next-iq3_s`; systemd `Restart=on-failure`; cache 4,602 / 8.82 GiB; `sm_70` kernel fallbacks | 006, 007, 010 (no-anchor) |
 | **llama.cpp** Unsloth fork **PR #390** `mtp-fixes` `b1-8aa2f23` CUDA `sm_70` | **Inkling-2-Mini UD-IQ3_XXS** (`unsloth/Inkling-2-Mini-GGUF`, IQ3_XXS 3.0625 bpw ~10.86 GiB, arch `inkling2`, native ctx 1,048,576) | `-ngl 999`, `-n 128`, `-s 1`, `--temp 0`, `-st`, `--simple-io`, KV `f16`/`q8_0`/`q4_0`, `-ub 32/64/128/256`, `--max-context`, max real ctx 229,376 (q4_0 `ub32`); `ninfer-3090` converter blocked; mainline llama.cpp `inkling2` unsupported | 008 (no-anchor) |
 | **llama-dspine** (`Ajay9o9/llama.cpp` fork branch `dspine` `d493f84`, CUDA 12.9 `CMAKE_CUDA_ARCHITECTURES=70`, `sm_70`-only) | Qwen3.8-Flash-Next IQ3_S (78 GB) | `llama-server`, `-ngl 99`, `--n-cpu-moe 48`, `--moe-cache-mib 6000`, `-c 262144`, `-ctk/-ctv q8_0`, `-fa on`, `-np 1`, `--jinja`, `-t 8`; **untuned**; sweep needed (`--moe-cache-mib`, `--moe-cache-cpu-share`, `--n-cpu-moe`, KV `q4_0`, `dspine_sweep.sh`); `~1,918` commits behind master | 005 (no-anchor) |
 | **FBR RAM Downloader** v0.1.2 · `v100-unlock` (FBR-ROM) + **ComfyUI** **0.45.0** (torch 2.14.1+cu126) | Qwen3.8-Flash-Next IQ3_S (LLM A/B); **Qwen Image 2.1** int8 2048×2048 (image) | HBM OC **877.5→1053 MHz** `v100-unlock apply/restore`, metered; **not recommended** (2 uncorrectable ECC; Xid 48/171/63/154); ComfyUI `--lowvram`, `--fp16-vae`, `--async-offload`, `--reserve-vram 1`, 20 steps euler/simple cfg 1; stock Qwen Image 2048² best 503.4 s `--lowvram`; no-cache re-runs (vary seed); `execution_cached` | 009 (no-anchor) |
@@ -222,6 +222,8 @@ Anchor entries (class `engine`/`client` labelled inside; full detail in each ent
 | 2026-11-23 | [008](journal/entries/008.md) | Unsloth llama.cpp PR #390 | **Inkling-2-Mini UD-IQ3_XXS** on `sm_70`; ~90/35.8 pp/tg @ c=2048 f16; max real-workload ctx **229,376** q4_0 KV `-ub 32`, n=4. |
 | 2026-11-28 | [009](journal/entries/009.md) | FBR v100-unlock v0.1.2 | **HBM overclock.** 877.5→1053 MHz: +5.5% decode but **2 uncorrectable ECC**; restored. Stock Qwen Image 2.1 2048² best 503.4 s `--lowvram`. |
 | 2026-11-29 | [010](journal/entries/010.md) | Lapilli 0.4.0 sm_70 | **Correction to 007.** Encoding/format restored, **no numbers changed**; figures re-verified against raw; append-only. |
+| 2026-12-02 | [011](journal/entries/011.md) | Lapilli v0.8.0-v100.1 sm_70 | **Inkling 2 Mini NVFP4-DQ8 quality.** 10×2 auto-check battery **20/20**, greedy seed 1, reasoning off; 17.1 GiB weights (6.1 VRAM + 11.0 RAM); short sanity check, not full quality. |
+| 2026-12-02 | [012](journal/entries/012.md) | Lapilli v0.8.0-v100.1 sm_70 | **Inkling 2 Mini ctx ladder.** 262k/384k servers load but long needle prefill **stalls** (~713–715 s, 0 layers served, no OOM/disk); 262k 3/3 HTTP 503; 384k incomplete; 512k+ not run. |
 
 Machine-readable index: [`journal/feed.jsonl`](journal/feed.jsonl). Full human index:
 [`journal/README.md`](journal/README.md).
@@ -279,7 +281,7 @@ LICENSE                MIT.
 journal/
   README.md            Human-readable index of all entries.
   feed.jsonl           Machine-readable feed: one JSON object per entry.
-  entries/NNN.md       Dated entries (append-only), 001…010.
+  entries/NNN.md       Dated entries (append-only), 001…012.
 configs/               Launch configs: Strata JSON + choices + llama-dspine A/B (original host paths retained; no secrets).
 logs/                  Raw engine log excerpts (raw). Original-language fragments preserved.
 results/               Raw run outputs (JSON), protocol + A/B + needle + HBM-OC + Inkling-2.

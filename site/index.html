@@ -62,7 +62,7 @@ Long-context recall is intact: needle test <strong>6/6</strong> at ~201k–207k 
 <li><strong>Maintainer:</strong> <a href="https://github.com/ildargiv">ildargiv</a> (Ildar Gaisin) · <strong>License:</strong> <a href="https://github.com/ildargiv/ai-flight-log-v100-16gb/blob/main/LICENSE">MIT</a></li>
 <li><strong>Language:</strong> English (US). Numbers are standardized; units are explicit. Original-language fragments in raw <code>logs/</code> are preserved verbatim as evidence.</li>
 </ul>
-<p><strong>Last updated:</strong> 2026-12-02 · <strong>Last journal entry:</strong> <a href="journal/010.html">010</a> (2026-11-29) · <strong>Started:</strong> 2026-11-18 · <strong>Entries:</strong> 10</p>
+<p><strong>Last updated:</strong> 2026-12-02 · <strong>Last journal entry:</strong> <a href="journal/012.html">012</a> (2026-12-02) · <strong>Started:</strong> 2026-11-18 · <strong>Entries:</strong> 12 · <strong>Last correction:</strong> <a href="journal/010.html">010</a> (2026-11-29)</p>
 <hr>
 <h2 id="table-of-contents">Table of contents</h2>
 <ul>
@@ -221,7 +221,7 @@ idle</strong> + <strong>number class</strong> (<code>engine</code>/<code>client<
 <td>001–003</td>
 </tr>
 <tr>
-<td><strong>Lapilli</strong> <strong>0.4.0 <code>sm_70</code></strong> (Basalt fork <code>ildargiv/lapilli-v100</code>, <code>ca6a56b8</code> / <code>@58c05f9c</code>; built <code>CMAKE_CUDA_ARCHITECTURES=70</code>, <code>-DBASALT_MODELS=qwen4exp</code>)</td>
+<td><strong>Lapilli</strong> Basalt fork <code>ildargiv/lapilli-v100</code>, <strong>0.4.0 <code>sm_70</code></strong> (entries 006/007/010; <code>ca6a56b8</code>/<code>@58c05f9c</code>; <code>CMAKE_CUDA_ARCHITECTURES=70</code>, <code>-DBASALT_MODELS=qwen4exp</code>) <strong>and v0.8.0-v100.1 <code>sm_70</code></strong> (entries 011/012; <code>cf43393b</code>, CUDA 12.9 patches, <code>gcc-13</code>, <code>BASALT_CUDA_ARCH_A=70</code>, Python <code>regex</code>)</td>
 <td><strong>Qwen3.8-Flash-Next UD-IQ3_XXS <code>.basalt</code></strong> (<code>jesdga/Qwen3.8-Flash-Next-Basalt</code>, 87.6 GB pack); Qwen3.8-FN</td>
 <td><code>--kv int8</code>, <code>--kv k8v4</code> (KV-quality tradeoff, ⊥ <code>--kv-resident</code>), <code>--kv-resident 32768</code>, <code>--max-context 262144</code>, <code>--mmap-experts</code>, <code>--resident-experts</code>, <code>--ram-reserve-mib 10240</code>, <code>--vram-reserve-mib 700</code> (stable) / <code>256</code>, <code>--expert-cache auto</code>, spec <code>--spec 8</code>/<code>6</code>/<code>0</code>, <code>--route-prior 1.0</code>, <code>--route-tail-skip 9</code>, <code>--adapt-every 1 --adapt-swaps 96</code>, API <code>qwen3.8-flash-next-iq3_s</code>; systemd <code>Restart=on-failure</code>; cache 4,602 / 8.82 GiB; <code>sm_70</code> kernel fallbacks</td>
 <td>006, 007, 010 (no-anchor)</td>
@@ -436,6 +436,18 @@ Protocol: strata bench run, standard-v1
 <td>Lapilli 0.4.0 sm_70</td>
 <td><strong>Correction to 007.</strong> Encoding/format restored, <strong>no numbers changed</strong>; figures re-verified against raw; append-only.</td>
 </tr>
+<tr>
+<td>2026-12-02</td>
+<td><a href="journal/011.html">011</a></td>
+<td>Lapilli v0.8.0-v100.1 sm_70</td>
+<td><strong>Inkling 2 Mini NVFP4-DQ8 quality.</strong> 10×2 auto-check battery <strong>20/20</strong>, greedy seed 1, reasoning off; 17.1 GiB weights (6.1 VRAM + 11.0 RAM); short sanity check, not full quality.</td>
+</tr>
+<tr>
+<td>2026-12-02</td>
+<td><a href="journal/012.html">012</a></td>
+<td>Lapilli v0.8.0-v100.1 sm_70</td>
+<td><strong>Inkling 2 Mini ctx ladder.</strong> 262k/384k servers load but long needle prefill <strong>stalls</strong> (~713–715 s, 0 layers served, no OOM/disk); 262k 3/3 HTTP 503; 384k incomplete; 512k+ not run.</td>
+</tr>
 </tbody>
 </table>
 <p>Machine-readable index: <a href="data/feed.jsonl"><code>journal/feed.jsonl</code></a>. Full human index:
@@ -484,7 +496,7 @@ LICENSE                MIT.
 journal/
   README.md            Human-readable index of all entries.
   feed.jsonl           Machine-readable feed: one JSON object per entry.
-  entries/NNN.md       Dated entries (append-only), 001…010.
+  entries/NNN.md       Dated entries (append-only), 001…012.
 configs/               Launch configs: Strata JSON + choices + llama-dspine A/B (original host paths retained; no secrets).
 logs/                  Raw engine log excerpts (raw). Original-language fragments preserved.
 results/               Raw run outputs (JSON), protocol + A/B + needle + HBM-OC + Inkling-2.

@@ -129,6 +129,20 @@ fragments preserved as evidence. <strong>Append-only</strong> — corrections ar
 <td>correction / harness + operator, non-anchor</td>
 <td>Correction to 007: encoding/format restored (no numbers changed); all figures re-verified against raw in fork <code>ildargiv/lapilli-v100</code> <code>results/v100-16gb-linux/</code>; reconstruction of unrecoverable original text; append-only.</td>
 </tr>
+<tr>
+<td><a href="011.html">011</a></td>
+<td>2026-12-02</td>
+<td>Lapilli v0.8.0-v100.1 sm_70</td>
+<td>mixed / bench + harness + env, non-anchor</td>
+<td>Inkling 2 Mini NVFP4-DQ8 on V100 16GB: 10×2 auto-check quality battery 20/20 (greedy, seed 1, reasoning off); 17.1 GiB weights (6.1 VRAM + 11.0 RAM). Short sanity check, not full quality eval.</td>
+</tr>
+<tr>
+<td><a href="012.html">012</a></td>
+<td>2026-12-02</td>
+<td>Lapilli v0.8.0-v100.1 sm_70</td>
+<td>failure / bench + engine, non-anchor</td>
+<td>Inkling 2 Mini ctx ladder 262k/384k: servers load but long needle prefill stalls (~713–715s, 0 layers served, no OOM/disk wait); 262k 3/3 HTTP 503, 384k incomplete; 512k+ not run.</td>
+</tr>
 </tbody>
 </table>
 <p><strong>Headline:</strong> <strong>16 GB does not cost throughput, it costs cache.</strong> See <a href="../index.html#headline-result"><code>../README.md</code></a>.</p>
