@@ -1,0 +1,9 @@
+===== POINT 262k ctx=262144 =====
+READY
+{"max_context": 0, "model": "Inkling 2 Mini"}
+2912 MiB, 13233 MiB, 26 %
+ 262k depth  10%: request failed (HTTP Error 503: Service Unavailable)
+ 262k depth  50%: request failed (HTTP Error 503: Service Unavailable)
+ 262k depth  90%: request failed (HTTP Error 503: Service Unavailable)
+0 of 0 found
+BENCH_RC=1
