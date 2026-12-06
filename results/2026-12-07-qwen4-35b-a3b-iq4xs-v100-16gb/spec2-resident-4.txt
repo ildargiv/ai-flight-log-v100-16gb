@@ -1,0 +1,22 @@
+basalt-bench: warning: NVML is unavailable: power limits and clocks are NOT recorded
+basalt-bench: starting /home/linux1/lapilli/bin/basalt (log: /tmp/basalt-bench-579160/engine.log)
+basalt-bench: engine: warning: this CPU has no AVX-512: the expert kernels run on AVX-2 (multi-token for the i-quant gate/up rows)
+basalt-bench: loading 18.8 GiB
+basalt-bench: loading 17.9 / 18.8 GiB (95%)
+basalt-bench: engine: warning: mid_chain: device not covered (80 SMs, 98304 B optin smem; need 16, 101376): the unfused kernels run
+basalt-bench: engine: warning: the device-planned MoE tail is off: an expert format the kernels do not cover
+basalt-bench: loading weights 18.8 / 18.8 GiB done (11 s)
+basalt-bench: engine ready in 14 s
+  run 1 conv    113.9 tok/s, 1092 tokens
+  run 1 struct  123.4 tok/s, 8192 tokens
+  run 1 prose   107.8 tok/s, 1200 tokens
+  run 1 pp4096 4191 tokens, 2883 t/s engine, 2851 t/s wall
+basalt-bench: warning: the power limit could not be read; pass --power-label W
+basalt-bench  build 6f0a1e6bca  power limit unknown
+
+| test      |  t/s | accept % | draft len |
+| --------- | ---: | -------: | --------: |
+| pp4096    | 2883 |        - |         - |
+| tg conv   |  114 |     78.6 |      1.07 |
+| tg struct |  123 |    100.0 |      1.00 |
+| tg prose  |  108 |     72.4 |      0.90 |

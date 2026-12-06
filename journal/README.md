@@ -24,4 +24,6 @@ fragments preserved as evidence. **Append-only** — corrections are new `correc
 | [012](entries/012.md) | 2026-12-02 | Lapilli v0.8.0-v100.1 sm_70 | failure / bench + engine, non-anchor | Inkling 2 Mini ctx ladder 262k/384k: servers load but long needle prefill stalls (~713–715s, 0 layers served, no OOM/disk wait); 262k 3/3 HTTP 503, 384k incomplete; 512k+ not run. |
 | [013](entries/013.md) | 2026-11-23 | 0.1.60-cuda12 (Control 0.1.61) | mixed / bench + config + hardware + harness, non-anchor | Ported from the 32 GB log No. 019: 16 GB SXM2 in the anchor host; 78 GB IQ3_S at 262,144 serves; expert cache 4,447 slots / 8.48 GiB (32 GB: 15,289 / 24.4 GiB), hit 62–79%; prefill 624/670 (4k), 1274 (17k), decode 53.0/66.2/64.4; `under-traffic`. |
 
+| [014](entries/014.md) | 2026-12-07 | Lapilli 0.6.0 sm_70 + Qwen4 patches | mixed / bench + engine + harness, non-anchor | Qwen4-35B-A3B UD-IQ4_XS on V100 16GB: decode 78/81/82 spec 0 → 107/123/111 MTP spec 2 (accept 74/100/77%), struct 148 spec 3, prefill 2274–2879 @4k; MTP chain fixed (draft geometry, router, blob offsets); 16K prefill IMA, workaround `--prefill 4096`. |
+
 **Headline:** **16 GB does not cost throughput, it costs cache.** See [`../README.md`](../README.md#headline-result).

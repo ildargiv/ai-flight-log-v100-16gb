@@ -1,0 +1,5 @@
+basalt-bench: warning: NVML is unavailable: power limits and clocks are NOT recorded
+basalt-bench: starting /home/linux1/lapilli/bin/basalt (log: /tmp/basalt-bench-576404/engine.log)
+basalt-bench: engine: --model: cannot open /home/linux1/basalt-qwen4-v100/models/Qwen4-35B-A3B-UD-IQ4_XS.basalt
+basalt-bench: error: the engine exited before READY
+  basalt: error: --model: cannot open /home/linux1/basalt-qwen4-v100/models/Qwen4-35B-A3B-UD-IQ4_XS.basalt (engine log: /tmp/basalt-bench-576404/engine.log)

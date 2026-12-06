@@ -1,0 +1,25 @@
+===== 00:59 spec0-base run 1
+===== 00:59 spec0-base run 2
+===== 00:59 spec0-base run 3
+===== 00:59 spec0-base run 4
+===== 00:59 spec2-mtp run 1
+===== 01:00 spec2-mtp run 2
+===== 01:02 spec2-mtp run 3
+===== 01:04 spec2-mtp run 4
+===== 01:05 spec2-resident run 1
+===== 01:07 spec2-resident run 2
+===== 01:09 spec2-resident run 3
+===== 01:11 spec2-resident run 4
+FLIGHTLOG_DONE
+===== 01:13 spec0-mtppack run 1
+===== 01:15 spec0-mtppack run 2
+===== 01:17 spec0-mtppack run 3
+===== 01:20 spec0-mtppack run 4
+QUEUE2_DONE
+===== 01:22 spec3 run 1
+===== 01:24 spec3 run 2
+===== 01:25 win16k run 1
+===== 01:27 win16k run 2
+===== 01:29 win64k run 1
+===== 01:31 win64k run 2
+QUEUE3_DONE

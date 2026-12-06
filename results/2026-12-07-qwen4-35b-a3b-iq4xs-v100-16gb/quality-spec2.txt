@@ -1,0 +1,9 @@
+--- Name a color. Answer in one word.
+content: Blue
+tps: 64.2
+--- What is 17*23? Answer with the number.
+content: 391
+tps: 73.4
+--- РќР°Р·РѕРІРё СЃС‚РѕР»РёС†Сѓ Р“РµСЂРјР°РЅРёРё РѕРґРЅРёРј СЃР»РѕРІРѕРј.
+content: !!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!
+tps: 103.7
