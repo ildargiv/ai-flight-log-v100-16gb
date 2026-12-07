@@ -1,0 +1,12 @@
+== spec 0
+  run 1 pp4096 4191 tokens, 1660 t/s engine, 1649 t/s wall
+  run 2 pp4096 4191 tokens, 1859 t/s engine, 1832 t/s wall
+| pp4096 | 1760 ± 141 |        - |         - |
+== spec 2
+  run 1 pp4096 4191 tokens, 1658 t/s engine, 1645 t/s wall
+  run 2 pp4096 4191 tokens, 1847 t/s engine, 1821 t/s wall
+| pp4096 | 1753 ± 134 |        - |         - |
+== spec 3
+  run 1 pp4096 4191 tokens, 1643 t/s engine, 1628 t/s wall
+  run 2 pp4096 4191 tokens, 1822 t/s engine, 1793 t/s wall
+| pp4096 | 1732 ± 127 |        - |         - |

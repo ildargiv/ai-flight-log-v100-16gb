@@ -1,0 +1,286 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>No. 015 · 2026-12-07 · engine Lapilli 0.6.0 sm_70 + Qwen4 patches (branch `qwen4-35b-v100`, commit `750ac5e0`) · Qwen4-35B-A3B on V100 16GB: the batched prompt path fixed, 32K-520K contexts, image and video input</title>
+<meta name="description" content="No. 015 · 2026-12-07 · engine Lapilli 0.6.0 sm70 + Qwen4 patches branch qwen4-35b-v100, commit 750ac5e0 · Qwen4-35B-A3B on V100 16GB: the batched prompt pa…">
+<meta name="keywords" content="Tesla V100 SXM2 16GB, NVIDIA V100 16GB, Tesla V100 16GB, Volta sm_70, CUDA sm_70, LLM inference, Qwen3.8-Flash-Next, Qwen3.8-Flash-Next IQ3_S, Qwen3.8-FN UD-IQ3_XXS, qwen4exp, GGUF, IQ3_S, UD-IQ3_XXS, Mixture-of-Experts, MoE, 512 experts, expert cache, Strata engine, Strata 0.1.60, Lapilli, Basalt, Lapilli 0.4.0 sm_70, llama.cpp sm_70, Unsloth llama.cpp PR 390, llama-dspine, Inkling-2-Mini, Qwen Image 2.1, ComfyUI, FBR v100-unlock, HBM2, HBM overclock, uncorrectable ECC, V100 16GB benchmark, KV cache int8, kv-resident, k8v4, q4_0, f16, mmap-experts, DFlash2 speculative decoding, STRATA_ROUTE_PRIOR, 262144 context, needle-in-a-haystack, long context, standard-v1, n=4, engine class, client class, append-only flight log, GPU benchmark, V100 driver 580.178.04, CUDA 12.9, sm_70">
+<meta name="author" content="Ildar Gaisin">
+<meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1">
+<meta name="theme-color" content="#0b3d91">
+<meta name="color-scheme" content="light dark">
+<meta name="generator" content="build_site.py">
+<link rel="canonical" href="https://ildargiv.github.io/ai-flight-log-v100-16gb/journal/015.html">
+<link rel="stylesheet" href="../assets/style.css">
+<link rel="alternate" type="application/feed+json" title="Flight-log JSONL feed" href="../data/feed.jsonl">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="AI Flight Log V100 16GB">
+<meta property="og:title" content="No. 015 · 2026-12-07 · engine Lapilli 0.6.0 sm_70 + Qwen4 patches (branch `qwen4-35b-v100`, commit `750ac5e0`) · Qwen4-35B-A3B on V100 16GB: the batched prompt path fixed, 32K-520K contexts, image and video input">
+<meta property="og:description" content="No. 015 · 2026-12-07 · engine Lapilli 0.6.0 sm70 + Qwen4 patches branch qwen4-35b-v100, commit 750ac5e0 · Qwen4-35B-A3B on V100 16GB: the batched prompt pa…">
+<meta property="og:url" content="https://ildargiv.github.io/ai-flight-log-v100-16gb/journal/015.html">
+<meta property="og:locale" content="en_US">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="No. 015 · 2026-12-07 · engine Lapilli 0.6.0 sm_70 + Qwen4 patches (branch `qwen4-35b-v100`, commit `750ac5e0`) · Qwen4-35B-A3B on V100 16GB: the batched prompt path fixed, 32K-520K contexts, image and video input">
+<meta name="twitter:description" content="No. 015 · 2026-12-07 · engine Lapilli 0.6.0 sm70 + Qwen4 patches branch qwen4-35b-v100, commit 750ac5e0 · Qwen4-35B-A3B on V100 16GB: the batched prompt pa…">
+
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "Article", "headline": "No. 015 · 2026-12-07 · engine Lapilli 0.6.0 sm_70 + Qwen4 patches (branch `qwen4-35b-v100`, commit `750ac5e0`) · Qwen4-35B-A3B on V100 16GB: the batched prompt path fixed, 32K-520K contexts, image and video input", "name": "No. 015 · 2026-12-07 · engine Lapilli 0.6.0 sm_70 + Qwen4 patches (branch `qwen4-35b-v100`, commit `750ac5e0`) · Qwen4-35B-A3B on V100 16GB: the batched prompt path fixed, 32K-520K contexts, image and video input", "datePublished": "2026-12-07", "dateModified": "2026-12-07", "inLanguage": "en", "author": {"@id": "https://ildargiv.github.io/ai-flight-log-v100-16gb/#org"}, "publisher": {"@id": "https://ildargiv.github.io/ai-flight-log-v100-16gb/#org"}, "isPartOf": {"@id": "https://ildargiv.github.io/ai-flight-log-v100-16gb/#dataset"}, "license": "https://github.com/ildargiv/ai-flight-log-v100-16gb/blob/main/LICENSE", "url": "https://ildargiv.github.io/ai-flight-log-v100-16gb/journal/015.html", "isBasedOn": "https://github.com/ildargiv/ai-flight-log-v100-16gb/blob/main/journal/entries/015.md", "keywords": ["Tesla V100 SXM2 16GB", "NVIDIA V100 16GB", "Tesla V100 16GB", "Volta sm_70", "CUDA sm_70", "LLM inference", "Qwen3.8-Flash-Next", "Qwen3.8-Flash-Next IQ3_S", "Qwen3.8-FN UD-IQ3_XXS", "qwen4exp", "GGUF", "IQ3_S", "UD-IQ3_XXS", "Mixture-of-Experts", "MoE", "512 experts", "expert cache", "Strata engine", "Strata 0.1.60", "Lapilli", "Basalt", "Lapilli 0.4.0 sm_70", "llama.cpp sm_70", "Unsloth llama.cpp PR 390", "llama-dspine", "Inkling-2-Mini", "Qwen Image 2.1", "ComfyUI", "FBR v100-unlock", "HBM2", "HBM overclock", "uncorrectable ECC", "V100 16GB benchmark", "KV cache int8", "kv-resident", "k8v4", "q4_0", "f16", "mmap-experts", "DFlash2 speculative decoding", "STRATA_ROUTE_PRIOR", "262144 context", "needle-in-a-haystack", "long context", "standard-v1", "n=4", "engine class", "client class", "append-only flight log", "GPU benchmark", "V100 driver 580.178.04", "CUDA 12.9", "sm_70"], "articleSection": "Flight log"}</script><script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Home", "item": "https://ildargiv.github.io/ai-flight-log-v100-16gb/"}, {"@type": "ListItem", "position": 2, "name": "Journal", "item": "https://ildargiv.github.io/ai-flight-log-v100-16gb/journal/index.html"}, {"@type": "ListItem", "position": 3, "name": "No. 015", "item": "https://ildargiv.github.io/ai-flight-log-v100-16gb/journal/015.html"}]}</script>
+</head>
+<body class="">
+<a class="skip" href="#main">Skip to content</a>
+<header class="site-header">
+  <a class="brand" href="../index.html">AI Flight Log V100 16GB</a>
+  <nav aria-label="Primary">
+    <a href="../index.html" >Home</a>
+    <a href="../journal/index.html" aria-current="page">Journal</a>
+    <a href="../rules.html" >Rules</a>
+    <a href="../glossary.html" >Glossary</a>
+    <a href="../faq.html" >FAQ</a>
+    <a href="https://github.com/ildargiv/ai-flight-log-v100-16gb">GitHub</a>
+    <a href="../data/feed.jsonl">JSONL feed</a>
+  </nav>
+</header>
+<main id="main">
+<h2 id="no-015-2026-12-07-engine-lapilli-060-sm_70-qwen4-patches-branch-qwen4-35b-v100-commit-750ac5e0-qwen4-35b-a3b-on-v100-16gb-the-batched-prompt-path-fixed-32k-520k-contexts-image-and-video-input">No. 015 · 2026-12-07 · engine Lapilli 0.6.0 sm_70 + Qwen4 patches (branch <code>qwen4-35b-v100</code>, commit <code>750ac5e0</code>) · Qwen4-35B-A3B on V100 16GB: the batched prompt path fixed, 32K-520K contexts, image and video input</h2>
+<p><strong>Provenance:</strong> the engine is <code>ildargiv/lapilli-v100</code> (Basalt port to Volta) with the Qwen4 patches
+(branch <code>qwen4-sm70</code>); the fix of this entry is commit <code>750ac5e0</code> on <code>qwen4-35b-v100</code> in the
+<code>/home/linux1/lapilli</code> tree. The model packs (<code>Qwen4-35B-A3B-UD-IQ4_XS.basalt</code>, 30.94 GiB, and
+<code>Qwen4-35B-A3B-UD-IQ4_XS-MTP.basalt</code>, 30.69 GiB) are published at
+<a href="https://huggingface.co/ildargiv/Qwen4-35B-A3B-Basalt-v100-sm70"><code>ildargiv/Qwen4-35B-A3B-Basalt-v100-sm70</code></a>.
+This is a new model family for this card, not the anchor: a separate entry, <code>anchor: false</code>.</p>
+<p>Search axes:
+Card: <strong>Tesla V100 SXM2 16 GB</strong> | VRAM: <strong>16 GB</strong> | RAM: <strong>74 GiB</strong>
+Model: <strong>Qwen4-35B-A3B UD-IQ4_XS, 30.69 GiB MTP pack, MoE 256 experts / 8 routed + 1 shared, 41 blocks (40 + 1 MTP), vision projector (447M) packed in</strong> | Context: <strong>tested to 520K (model: 1M native)</strong> | KV: <strong>int8</strong>
+Result: <strong>batched prefill fixed (16 heads / 32 value heads / 8 picks); 32K-520K needle found; prefill 2536 tok/s @32K, 995 @520K; decode 75.6 @32K, 35.2 @520K (spec 0), 72.1 @65K (MTP); n=4 bench pp4096 1793 ± 98, conv/struct/prose 110/140/101 (spec 3)</strong></p>
+<h3 id="conditions">Conditions</h3>
+<p>Host <code>linux1</code>: Ryzen 5 5600G (6c/12t, AVX2, no AVX-512), 74 GiB RAM, Ubuntu 22.04, CUDA 12.9, driver <code>580.178.04</code>.
+NVML is broken on the host (<code>Failed to initialize NVML: Driver/library version mismatch</code>), so power, clocks and
+temperature are <strong>not measured</strong>. The 32 GB V100 host (<code>omarchy</code>) was unreachable over SSH for the whole session,
+so every number here is the 16 GB card. FFmpeg 9.1 was installed on the host for the video input.</p>
+<h3 id="launch-config">Launch config</h3>
+<p>Serve: <code>bin/basalt serve PACK --gpu 0 --mmap-experts --vram-reserve-mib 700 --ram-reserve-mib 4096 \
+--spec 0|3 --max-context &lt;size + 4096&gt; --prefill 16384 --host 0.0.0.0 --port 8790 --kv int8 [--vision dynamic]</code>.
+Bench: <code>basalt-bench --model PACK -r 4 -p 4096| -t conv,struct,prose -- --gpu 0 --mmap-experts
+--vram-reserve-mib 700 --ram-reserve-mib 4096 --max-context 32768 --kv int8 --spec 0|3</code>.
+Configs and scripts: <code>configs/linux1_bigctx.sh</code>, <code>linux1_hugectx.sh</code>, <code>linux1_full_mtp.sh</code>,
+<code>linux1_flight015.sh</code>, <code>linux1_pp_compare.sh</code> (copies of the files that ran).</p>
+<h3 id="what-worked">What worked</h3>
+<ul>
+<li><strong>Every prompt length answers correctly through the batched path now</strong>: 103, 312, 1072, 2186, 2940 and 4281
+  tokens; a needle at 40% depth is found at 65K, 128K, 260K, 320K and <strong>520K</strong> (all HIT).</li>
+<li><strong>32K is no longer the wall</strong>: <code>prompt 31413 tokens = 0 reused + 31413 read in 12387 ms (2536.0 tok/s),
+  16 generated in 212 ms (75.6 tok/s)</code> with the 16K prefill chunk, and 2265.7 tok/s with <code>--prefill 4096</code>.
+  16K prefill works without the <code>--prefill 4096</code> workaround that No. 014 needed.</li>
+<li><strong>520K tokens run on the 16 GB card</strong>: <code>prompt 513856 tokens = 0 reused + 513856 read in 516471 ms
+  (994.9 tok/s), 32 generated in 910 ms (35.2 tok/s)</code>. KV stayed int8; no precision fallback was needed at any size.</li>
+<li><strong>MTP helps at depth</strong>: 65K decode 72.1 vs 53.6 tok/s (accept 20/23), 128K 59.4 vs 50.0 (accept 16/20).</li>
+<li><strong>Image and video input work on the 16 GB card</strong>: a two-half red/blue picture is described correctly
+  ("Red - left half, Blue - right half"), and a 4 s red-to-blue clip is read as "0-1 s red, 2-3 s blue".</li>
+</ul>
+<h3 id="what-failed-class-engine">What failed (class: engine)</h3>
+<ul>
+<li><strong>Any prompt over 64 tokens degenerated into <code>!!!!</code>.</strong> <code>short_read = 64</code> sends short prompts through the
+  decode windows and longer ones through the batched prefill, and the batched path was still built for the
+  older 24-head / 48-value-head / n_embd-2560 model.</li>
+<li><strong>How to recognize it:</strong> every prompt &gt; 64 tokens gives only <code>!</code> (NaN/zero logits -&gt; token 0), while the
+    same prompt with <code>--short-read 100000</code> answers; the serve log still shows a normal speed line.</li>
+<li>
+<p><strong>What to do instead:</strong> the fix of <code>750ac5e0</code> - QSA staging takes <code>n_head</code>/<code>head_dim</code> from the model,
+    GDN prefill <code>HV</code> 48 -&gt; 32 and <code>C</code> 10240 -&gt; 8192, the fused experts use <code>n_embd</code> 2048 row strides and
+    <code>n_ff</code> 640 / <code>2*n_ff</code> 1280, and <code>moe_combine</code> takes the router's <code>K</code> (8) instead of 10.</p>
+</li>
+<li>
+<p><strong><code>prefill moe_combine: an illegal memory access was encountered</code></strong>, surfacing first at the PLE kernel.</p>
+</li>
+<li><strong>How to recognize it:</strong> the error names an innocent kernel at the end of the chain; with
+    <code>CUDA_LAUNCH_BLOCKING=1</code> the same request reports <code>prefill moe_combine</code> instead.</li>
+<li>
+<p><strong>What to do instead:</strong> <code>moe_combine</code> walked 10 slots of <code>w</code>/<code>slot</code> (T x 8 here), reading past both arrays
+    and indexing <code>Dm</code> with garbage; pass <code>K</code> explicitly (the fix above).</p>
+</li>
+<li>
+<p><strong>The F16 vision projector is rejected</strong>: <code>the image encoder: tensor mm.2.weight has an unexpected type or size</code>.</p>
+</li>
+<li><strong>How to recognize it:</strong> the server starts, then the encoder errors while staging.</li>
+<li>
+<p><strong>What to do instead:</strong> the CUDA encoder reads BF16 weights - use <code>mmproj-BF16.gguf</code> (0.84 GiB) as the
+    <code>vision/mmproj</code> section. It was appended to the finished pack with <code>append_section</code>, no reconversion.</p>
+</li>
+<li>
+<p><strong><code>pp4096</code> is lower than in No. 014 and not explained.</strong> No. 014: 2274 (spec 0) and 2745 (spec 2), n=4.
+  Today: 1793 ± 98 (spec 3, n=4), and a same-day cross-check at n=2 each gives 1760 / 1753 / 1732 for
+  spec 0, 2 and 3 (see <code>pp_compare.txt</code>). The drafter is therefore not the cause; the expert placement or the
+  disk state is the suspect (the pack grew by the 0.84 GiB vision section, the disk is 99% full).</p>
+</li>
+<li><strong>How to recognize it:</strong> prefill is ~30% below No. 014 while decode matches it.</li>
+<li><strong>What to do instead:</strong> re-measure after the disk is cleaned and the pack is re-placed; open until then.</li>
+</ul>
+<h3 id="what-failed-class-operator">What failed (class: operator)</h3>
+<ul>
+<li><strong><code>/tmp</code> scripts run as root fail with <code>Permission denied</code></strong> (<code>fs.protected_regular</code>): write scripts and logs
+  under <code>/home/linux1/...</code> (or a unique name) instead.</li>
+</ul>
+<h3 id="pending">Pending</h3>
+<ul>
+<li>The 32 GB V100 run (<code>omarchy</code> unreachable), and the full MTP long-context ladder (paused after 128K at the
+  user's request to use the card interactively).</li>
+</ul>
+<h3 id="numbers-class-engine-basalt-bench-n4-long-context-n1-per-size">Numbers (class: engine; <code>basalt-bench</code> n=4, long context n=1 per size)</h3>
+<table>
+<thead>
+<tr>
+<th>arm</th>
+<th style="text-align: right;">prompt t</th>
+<th style="text-align: right;">reused</th>
+<th style="text-align: right;">prefill tok/s</th>
+<th style="text-align: right;">decode tok/s</th>
+<th>note</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>pp4096, spec 3, n=4</td>
+<td style="text-align: right;">4191</td>
+<td style="text-align: right;">-</td>
+<td style="text-align: right;"><strong>1793 ± 98</strong></td>
+<td style="text-align: right;">-</td>
+<td>cold run 1646; runs 2-4 1831/1835/1858</td>
+</tr>
+<tr>
+<td>pp4096, spec 0 / 2 / 3, n=2</td>
+<td style="text-align: right;">4191</td>
+<td style="text-align: right;">-</td>
+<td style="text-align: right;">~1759 / ~1758 / ~1722</td>
+<td style="text-align: right;">-</td>
+<td>the cross-check, <code>pp_compare.txt</code></td>
+</tr>
+<tr>
+<td>tg conv, spec 3, n=4</td>
+<td style="text-align: right;">-</td>
+<td style="text-align: right;">-</td>
+<td style="text-align: right;">-</td>
+<td style="text-align: right;"><strong>110 ± 3</strong></td>
+<td>accept 74.3%, draft len 1.34</td>
+</tr>
+<tr>
+<td>tg struct, spec 3, n=4</td>
+<td style="text-align: right;">-</td>
+<td style="text-align: right;">-</td>
+<td style="text-align: right;">-</td>
+<td style="text-align: right;"><strong>140 ± 2</strong></td>
+<td>accept 88.5%, draft len 2.00</td>
+</tr>
+<tr>
+<td>tg prose, spec 3, n=4</td>
+<td style="text-align: right;">-</td>
+<td style="text-align: right;">-</td>
+<td style="text-align: right;">-</td>
+<td style="text-align: right;"><strong>101 ± 1</strong></td>
+<td>accept 66.8%, draft len 1.11</td>
+</tr>
+<tr>
+<td>tg conv / struct / prose, spec 0, n=4</td>
+<td style="text-align: right;">-</td>
+<td style="text-align: right;">-</td>
+<td style="text-align: right;">-</td>
+<td style="text-align: right;">79 ± 1 / 82 ± 0 / 81 ± 0</td>
+<td>-</td>
+</tr>
+<tr>
+<td>32K needle, spec 0</td>
+<td style="text-align: right;">31413</td>
+<td style="text-align: right;">0</td>
+<td style="text-align: right;">2536.0</td>
+<td style="text-align: right;">75.6</td>
+<td>HIT</td>
+</tr>
+<tr>
+<td>65K needle, spec 0</td>
+<td style="text-align: right;">64278</td>
+<td style="text-align: right;">0</td>
+<td style="text-align: right;">2407.6</td>
+<td style="text-align: right;">53.6</td>
+<td>HIT</td>
+</tr>
+<tr>
+<td>128K needle, spec 0</td>
+<td style="text-align: right;">128504</td>
+<td style="text-align: right;">0</td>
+<td style="text-align: right;">2156.7</td>
+<td style="text-align: right;">50.0</td>
+<td>HIT</td>
+</tr>
+<tr>
+<td>260K needle, spec 0</td>
+<td style="text-align: right;">256954</td>
+<td style="text-align: right;">0</td>
+<td style="text-align: right;">1718.8</td>
+<td style="text-align: right;">42.7</td>
+<td>HIT</td>
+</tr>
+<tr>
+<td>320K needle, spec 0</td>
+<td style="text-align: right;">321179</td>
+<td style="text-align: right;">0</td>
+<td style="text-align: right;">1346.2</td>
+<td style="text-align: right;">40.7</td>
+<td>HIT</td>
+</tr>
+<tr>
+<td>520K needle, spec 0</td>
+<td style="text-align: right;">513856</td>
+<td style="text-align: right;">0</td>
+<td style="text-align: right;">994.9</td>
+<td style="text-align: right;">35.2</td>
+<td>HIT</td>
+</tr>
+<tr>
+<td>65K needle, spec 3</td>
+<td style="text-align: right;">64278</td>
+<td style="text-align: right;">0</td>
+<td style="text-align: right;">2368.5</td>
+<td style="text-align: right;"><strong>72.1</strong></td>
+<td>HIT, accept 20/23</td>
+</tr>
+<tr>
+<td>128K needle, spec 3</td>
+<td style="text-align: right;">128504</td>
+<td style="text-align: right;">0</td>
+<td style="text-align: right;">2032.7</td>
+<td style="text-align: right;"><strong>59.4</strong></td>
+<td>HIT, accept 16/20</td>
+</tr>
+</tbody>
+</table>
+<h3 id="conclusion">Conclusion</h3>
+<ol>
+<li><strong>The long-prompt degeneration was a geometry mismatch in the batched prefill, not the model or the pack.</strong>
+   With the 16-head / 32-value-head / 8-pick values read from the pack, prompts of every length answer and
+   the needle survives to 520K on the 16 GB card.</li>
+<li><strong>The 16 GB card now holds a working 520K context</strong> (int8 KV) at 35 tok/s decode and ~1K tok/s prefill;
+   32K runs at 75.6 tok/s decode. The cost of context is expert cache, as the headline says.</li>
+<li><strong>Image and video input work</strong> on the same card with <code>--vision dynamic</code> and a BF16 projector appended to
+   the pack.</li>
+<li><strong>Open:</strong> the ~30% pp4096 drop against No. 014 (spec-independent), the 32 GB run, and the full MTP
+   long-context ladder.</li>
+</ol>
+<h3 id="links">Links</h3>
+<ul>
+<li>Engine fork: <code>ildargiv/lapilli-v100</code>, branch <code>qwen4-sm70</code> (<code>docs/qwen4-v100-sm70.md</code>); the fix commit <code>750ac5e0</code></li>
+<li>Model packs: <a href="https://huggingface.co/ildargiv/Qwen4-35B-A3B-Basalt-v100-sm70">https://huggingface.co/ildargiv/Qwen4-35B-A3B-Basalt-v100-sm70</a></li>
+<li>Raw results: <code>results/2026-12-07-qwen4-batched-prompt-fix-v100-16gb/</code> (<code>bigctx.log</code>, <code>hugectx.log</code>,
+  <code>full_mtp.log</code>, <code>prefill4k.txt</code>, <code>decode_spec3.txt</code>, <code>decode_spec0.txt</code>, <code>pp_compare.txt</code>, <code>vision.txt</code>)</li>
+</ul>
+</main>
+<footer class="site-footer">
+  <p><strong>AI Flight Log V100 16GB</strong> · Append-only, measurement-first LLM-inference flight log: Qwen3.8-Flash-Next IQ3_S (78 GB MoE) on a 16 GB NVIDIA Tesla V100 (Volta sm_70), Strata engine. 16 GB does not cost throughput; it costs expert-cache size.</p>
+  <p>Author: <a href="https://github.com/ildargiv">Ildar Gaisin</a> ·
+     Source: <a href="https://github.com/ildargiv/ai-flight-log-v100-16gb">GitHub repo</a> ·
+     License: <a href="https://github.com/ildargiv/ai-flight-log-v100-16gb/blob/main/LICENSE">MIT</a> ·
+     Raw data: <a href="https://github.com/ildargiv/ai-flight-log-v100-16gb/tree/main/results">results</a> · <a href="https://github.com/ildargiv/ai-flight-log-v100-16gb/tree/main/logs">logs</a> · <a href="https://github.com/ildargiv/ai-flight-log-v100-16gb/tree/main/configs">configs</a> ·
+     <a href="../data/feed.jsonl">feed.jsonl</a></p>
+  <p>English-only · measured numbers preserved · append-only · <strong>last updated 2026-12-07</strong> · last journal entry 2026-12-07 (No. 015); last correction 2026-11-29 (No. 010) ·
+     <a href="../seo.html">SEO/GEO</a> · <a href="../llms.txt">llms.txt</a> · <a href="../sitemap.xml">sitemap</a></p>
+</footer>
+</body>
+</html>

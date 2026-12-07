@@ -1,0 +1,244 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>No. 014 · 2026-12-07 · engine Lapilli 0.6.0 sm_70 + Qwen4 patches (build `6f0a1e6bca`) · Qwen4-35B-A3B (UD-IQ4_XS) runs on a V100 16GB: 78-82 tok/s decode, 107-148 with the MTP drafter</title>
+<meta name="description" content="No. 014 · 2026-12-07 · engine Lapilli 0.6.0 sm70 + Qwen4 patches build 6f0a1e6bca · Qwen4-35B-A3B UD-IQ4XS runs on a V100 16GB: 78-82 tok/s decode, 107-148…">
+<meta name="keywords" content="Tesla V100 SXM2 16GB, NVIDIA V100 16GB, Tesla V100 16GB, Volta sm_70, CUDA sm_70, LLM inference, Qwen3.8-Flash-Next, Qwen3.8-Flash-Next IQ3_S, Qwen3.8-FN UD-IQ3_XXS, qwen4exp, GGUF, IQ3_S, UD-IQ3_XXS, Mixture-of-Experts, MoE, 512 experts, expert cache, Strata engine, Strata 0.1.60, Lapilli, Basalt, Lapilli 0.4.0 sm_70, llama.cpp sm_70, Unsloth llama.cpp PR 390, llama-dspine, Inkling-2-Mini, Qwen Image 2.1, ComfyUI, FBR v100-unlock, HBM2, HBM overclock, uncorrectable ECC, V100 16GB benchmark, KV cache int8, kv-resident, k8v4, q4_0, f16, mmap-experts, DFlash2 speculative decoding, STRATA_ROUTE_PRIOR, 262144 context, needle-in-a-haystack, long context, standard-v1, n=4, engine class, client class, append-only flight log, GPU benchmark, V100 driver 580.178.04, CUDA 12.9, sm_70">
+<meta name="author" content="Ildar Gaisin">
+<meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1">
+<meta name="theme-color" content="#0b3d91">
+<meta name="color-scheme" content="light dark">
+<meta name="generator" content="build_site.py">
+<link rel="canonical" href="https://ildargiv.github.io/ai-flight-log-v100-16gb/journal/014.html">
+<link rel="stylesheet" href="../assets/style.css">
+<link rel="alternate" type="application/feed+json" title="Flight-log JSONL feed" href="../data/feed.jsonl">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="AI Flight Log V100 16GB">
+<meta property="og:title" content="No. 014 · 2026-12-07 · engine Lapilli 0.6.0 sm_70 + Qwen4 patches (build `6f0a1e6bca`) · Qwen4-35B-A3B (UD-IQ4_XS) runs on a V100 16GB: 78-82 tok/s decode, 107-148 with the MTP drafter">
+<meta property="og:description" content="No. 014 · 2026-12-07 · engine Lapilli 0.6.0 sm70 + Qwen4 patches build 6f0a1e6bca · Qwen4-35B-A3B UD-IQ4XS runs on a V100 16GB: 78-82 tok/s decode, 107-148…">
+<meta property="og:url" content="https://ildargiv.github.io/ai-flight-log-v100-16gb/journal/014.html">
+<meta property="og:locale" content="en_US">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="No. 014 · 2026-12-07 · engine Lapilli 0.6.0 sm_70 + Qwen4 patches (build `6f0a1e6bca`) · Qwen4-35B-A3B (UD-IQ4_XS) runs on a V100 16GB: 78-82 tok/s decode, 107-148 with the MTP drafter">
+<meta name="twitter:description" content="No. 014 · 2026-12-07 · engine Lapilli 0.6.0 sm70 + Qwen4 patches build 6f0a1e6bca · Qwen4-35B-A3B UD-IQ4XS runs on a V100 16GB: 78-82 tok/s decode, 107-148…">
+
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "Article", "headline": "No. 014 · 2026-12-07 · engine Lapilli 0.6.0 sm_70 + Qwen4 patches (build `6f0a1e6bca`) · Qwen4-35B-A3B (UD-IQ4_XS) runs on a V100 16GB: 78-82 tok/s decode, 107-148 with the MTP drafter", "name": "No. 014 · 2026-12-07 · engine Lapilli 0.6.0 sm_70 + Qwen4 patches (build `6f0a1e6bca`) · Qwen4-35B-A3B (UD-IQ4_XS) runs on a V100 16GB: 78-82 tok/s decode, 107-148 with the MTP drafter", "datePublished": "2026-12-07", "dateModified": "2026-12-07", "inLanguage": "en", "author": {"@id": "https://ildargiv.github.io/ai-flight-log-v100-16gb/#org"}, "publisher": {"@id": "https://ildargiv.github.io/ai-flight-log-v100-16gb/#org"}, "isPartOf": {"@id": "https://ildargiv.github.io/ai-flight-log-v100-16gb/#dataset"}, "license": "https://github.com/ildargiv/ai-flight-log-v100-16gb/blob/main/LICENSE", "url": "https://ildargiv.github.io/ai-flight-log-v100-16gb/journal/014.html", "isBasedOn": "https://github.com/ildargiv/ai-flight-log-v100-16gb/blob/main/journal/entries/014.md", "keywords": ["Tesla V100 SXM2 16GB", "NVIDIA V100 16GB", "Tesla V100 16GB", "Volta sm_70", "CUDA sm_70", "LLM inference", "Qwen3.8-Flash-Next", "Qwen3.8-Flash-Next IQ3_S", "Qwen3.8-FN UD-IQ3_XXS", "qwen4exp", "GGUF", "IQ3_S", "UD-IQ3_XXS", "Mixture-of-Experts", "MoE", "512 experts", "expert cache", "Strata engine", "Strata 0.1.60", "Lapilli", "Basalt", "Lapilli 0.4.0 sm_70", "llama.cpp sm_70", "Unsloth llama.cpp PR 390", "llama-dspine", "Inkling-2-Mini", "Qwen Image 2.1", "ComfyUI", "FBR v100-unlock", "HBM2", "HBM overclock", "uncorrectable ECC", "V100 16GB benchmark", "KV cache int8", "kv-resident", "k8v4", "q4_0", "f16", "mmap-experts", "DFlash2 speculative decoding", "STRATA_ROUTE_PRIOR", "262144 context", "needle-in-a-haystack", "long context", "standard-v1", "n=4", "engine class", "client class", "append-only flight log", "GPU benchmark", "V100 driver 580.178.04", "CUDA 12.9", "sm_70"], "articleSection": "Flight log"}</script><script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Home", "item": "https://ildargiv.github.io/ai-flight-log-v100-16gb/"}, {"@type": "ListItem", "position": 2, "name": "Journal", "item": "https://ildargiv.github.io/ai-flight-log-v100-16gb/journal/index.html"}, {"@type": "ListItem", "position": 3, "name": "No. 014", "item": "https://ildargiv.github.io/ai-flight-log-v100-16gb/journal/014.html"}]}</script>
+</head>
+<body class="">
+<a class="skip" href="#main">Skip to content</a>
+<header class="site-header">
+  <a class="brand" href="../index.html">AI Flight Log V100 16GB</a>
+  <nav aria-label="Primary">
+    <a href="../index.html" >Home</a>
+    <a href="../journal/index.html" aria-current="page">Journal</a>
+    <a href="../rules.html" >Rules</a>
+    <a href="../glossary.html" >Glossary</a>
+    <a href="../faq.html" >FAQ</a>
+    <a href="https://github.com/ildargiv/ai-flight-log-v100-16gb">GitHub</a>
+    <a href="../data/feed.jsonl">JSONL feed</a>
+  </nav>
+</header>
+<main id="main">
+<h2 id="no-014-2026-12-07-engine-lapilli-060-sm_70-qwen4-patches-build-6f0a1e6bca-qwen4-35b-a3b-ud-iq4_xs-runs-on-a-v100-16gb-78-82-toks-decode-107-148-with-the-mtp-drafter">No. 014 · 2026-12-07 · engine Lapilli 0.6.0 sm_70 + Qwen4 patches (build <code>6f0a1e6bca</code>) · Qwen4-35B-A3B (UD-IQ4_XS) runs on a V100 16GB: 78-82 tok/s decode, 107-148 with the MTP drafter</h2>
+<p><strong>Provenance:</strong> the engine is <code>ildargiv/lapilli-v100</code> (Basalt port to Volta) with the Qwen4 geometry patches,
+branch <a href="https://github.com/ildargiv/lapilli-v100/tree/qwen4-sm70"><code>qwen4-sm70</code></a>. The model pack
+(<code>Qwen4-35B-A3B-UD-IQ4_XS.basalt</code>, 30.94 GiB) is published at
+<a href="https://huggingface.co/ildargiv/Qwen4-35B-A3B-Basalt-v100-sm70"><code>ildargiv/Qwen4-35B-A3B-Basalt-v100-sm70</code></a>.
+This is a new model family for this card, not the anchor: a separate entry, <code>anchor: false</code>.</p>
+<p>Search axes:
+Card: <strong>Tesla V100 SXM2 16 GB</strong> | VRAM: <strong>16 GB</strong> | RAM: <strong>74 GiB</strong>
+Model: <strong>Qwen4-35B-A3B UD-IQ4_XS, 30.94 GiB, MoE 256 experts / 8 active, 41 blocks (40 + 1 MTP)</strong> | Context: <strong>8192-8306 (bench default)</strong> | KV: <strong>int8</strong>
+Result: <strong>decode 78/81/82 (spec 0), 107/123/111 (MTP spec 2), 148 struct at spec 3; prefill 2274-2879 tok/s at 4k</strong></p>
+<h3 id="conditions">Conditions</h3>
+<p>Host <code>linux1</code>: Ryzen 5 5600G (6c/12t, AVX2, no AVX-512), 74 GiB RAM, Ubuntu 22.04, CUDA 12.9, driver <code>580.178.04</code>
+(NVML was broken during the session - <code>Failed to initialize NVML: Driver/library version mismatch</code> - so power,
+clocks and temperature are <strong>not measured</strong> in this entry). The Strata server that normally holds the GPU was
+stopped before the runs (<code>strata runtime stop --profile launch-iq3_s-256k</code>).</p>
+<h3 id="launch-config">Launch config</h3>
+<p>Per run: <code>basalt-bench --model PACK -p 4096 -t conv,struct,prose --gpu 0 -- --kv int8 --mmap-experts
+--vram-reserve-mib 700 --ram-reserve-mib 4096 --spec &lt;N&gt;</code>, plus the variants <code>--resident-experts</code>,
+<code>--mtp-window 16384 / 65536</code>. The base pack line was planned to be <code>--spec 0</code> on the non-MTP pack, but that pack
+was removed from the disk to make room (class: operator); the baseline was re-run on the MTP pack with <code>--spec 0</code>.</p>
+<h3 id="what-worked">What worked</h3>
+<ul>
+<li><strong>A 35B MoE (30.9 GiB) runs on a 16 GB V100.</strong> Load ~9 s, 14.8 GiB of weights in the expert cache,
+  2,394 expert blobs (3.8 GiB) on SSD, hit rate 98.7% during decode.</li>
+<li><strong>Answers are correct</strong> (chat, spec 0 and spec 2): "Blue" for a color, "391" for 17*23, "Берлин" for the
+  capital of Germany - the last one only with byte-exact UTF-8 input (see What failed, harness).</li>
+<li><strong>The MTP drafter works and is a large win:</strong> conv 78 -&gt; 107-110 tok/s (accept 74-77%),
+  struct 81 -&gt; 122-123 (accept 100%), prose 82 -&gt; 106-111 (accept 70-77%).</li>
+<li><strong><code>spec 3</code> is the JSON/code sweet spot:</strong> struct 148 tok/s (draft length 2.0, accept 100%).</li>
+<li><strong><code>--resident-experts</code></strong> adds ~+5%: prefill 2879 tok/s, conv 113.</li>
+<li><strong>The drafter window barely matters</strong> at these prompt sizes: 16k window (conv 106, accept 79.9%),
+  64k window (conv 108) against the 32k default (conv 107).</li>
+</ul>
+<h3 id="what-failed-class-engine">What failed (class: engine)</h3>
+<ul>
+<li><strong>Qwen4 support needed a chain of geometry fixes in the sm_70 engine</strong> before the model would start. Each one
+  failed with a clear one-line error:</li>
+<li><code>native experts: expert geometry is not whole blocks</code> - the expert layout was parsed with the
+    Flash-Next defaults (2560/640) instead of the pack's metadata (2048/512). <strong>Fix:</strong> read the geometry
+    from <code>gguf_kv</code> before parsing.</li>
+<li><code>blk.0.hc_attn_down_inject.weight: the model file holds the tensor only in its GGUF form</code> - Qwen4 fuses
+    hyper-connection down+inject into one tensor. <strong>Fix (converter, not engine):</strong> split rows into
+    <code>hc_*_down</code> (first <code>low_rank</code>) and <code>hc_*_inject</code> (the remaining <code>hc</code>).</li>
+<li><code>per_layer_token_embd.weight has an unexpected shape</code> - PLE head width is 128, not Flash-Next's 160.</li>
+<li><code>prefill: geometry differs from the artifact's</code> / <code>verify: geometry differs</code> - the kernels' shape
+    constants (<code>H</code>, <code>FF</code>, <code>NE</code>, <code>K</code>, <code>LR</code>, <code>G</code>) still held Flash-Next's values.</li>
+<li><strong>How to recognize it:</strong> the engine refuses at start with one of these lines; each names the subsystem.</li>
+<li>
+<p><strong>What to do instead:</strong> the patchset is in the fork's branch <code>qwen4-sm70</code>; build notes in its
+    <code>docs/qwen4-v100-sm70.md</code>.</p>
+</li>
+<li>
+<p><strong>MTP: first load failed, then accept was 0% on text.</strong> Two independent bugs:</p>
+</li>
+<li><code>mtp: fc_embedding.weight is missing (q8_0)</code> - the MTP section came from the GGUF nextn block (llama.cpp names).
+    <strong>Fix:</strong> convert the drafter from the HF MTP tensors (<code>mtp_fetch.py</code> -&gt; <code>--mtp-source</code>).</li>
+<li><code>mtp: ... missing or shorter than the draft layer's experts (need 452984832 = 512 x 884736, have 226492416)</code> -
+    the draft geometry was a hardcoded Flash-Next default. <strong>Fix:</strong> fill it from the model's metadata.</li>
+<li><strong>NaN draft probabilities</strong> (<code>draft.log</code>: <code>W 2 0 0 0.001 19.914 1.952 nan 0.0000</code>). Two causes, both
+    independent: (a) <code>s2_expert_grouped.cu</code> still had <code>FF = 640</code> for the expert blob offsets; (b) the MTP router
+    called the 512-expert/10-pick kernel unconditionally, producing expert ids 256..511 and reading past the
+    256-expert buffer. <strong>Fix:</strong> <code>FF = 512</code> and the generic top-k for 256/8.</li>
+<li><strong>How to recognize it:</strong> spec 2 is slower than spec 0 on conv/prose while struct is fine; the draft log's
+    probability column is <code>nan</code>; accept 0%.</li>
+<li>
+<p><strong>What to do instead:</strong> apply the three patches (branch above); after them conv accept is 74-77%.</p>
+</li>
+<li>
+<p><strong>16K prompt prefill crashes:</strong> <code>prefill: the PLE rows' upload failed (A, c0=0 T=5632): an illegal memory
+  access was encountered</code>. compute-sanitizer reports <strong>0 memory errors</strong> on the part it reaches; the crash is
+  timing/size dependent and not yet root-caused.</p>
+</li>
+<li><strong>How to recognize it:</strong> 8K prompt is fine, 16K fails right after the decode fixture.</li>
+<li>
+<p><strong>What to do instead:</strong> <code>--prefill 4096</code> - it works and is even faster (3212 tok/s at 16K).</p>
+</li>
+<li>
+<p><strong>32K prompt does not fit the 16 GB card</strong> (engine exits during the request).</p>
+</li>
+</ul>
+<h3 id="what-failed-class-harness">What failed (class: harness)</h3>
+<ul>
+<li><strong>Russian prompts returned <code>!!!!!</code> twice</strong> before being fixed: the script with the Cyrillic prompt was sent
+  through PowerShell <code>Get-Content</code> (ANSI decode), so the model received mojibake, not Russian. With byte-exact
+  UTF-8 delivery the same prompt answers correctly. <strong>How to recognize it:</strong> only non-ASCII prompts fail and the
+  echoed prompt looks double-encoded. <strong>What to do instead:</strong> deliver scripts as raw bytes
+  (<code>[IO.File]::ReadAllBytes</code> -&gt; base64), never via <code>Get-Content -Raw</code>.</li>
+</ul>
+<h3 id="numbers-engine-timings-basalt-bench-n-as-noted">Numbers (engine timings, <code>basalt-bench</code>; n as noted)</h3>
+<table>
+<thead>
+<tr>
+<th>arm</th>
+<th style="text-align: right;">pp4096 tok/s</th>
+<th style="text-align: right;">conv tok/s</th>
+<th style="text-align: right;">struct tok/s</th>
+<th style="text-align: right;">prose tok/s</th>
+<th>accept % (c/s/p)</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>spec 0, MTP pack (n=4)</td>
+<td style="text-align: right;">2274</td>
+<td style="text-align: right;">67</td>
+<td style="text-align: right;">81</td>
+<td style="text-align: right;">79</td>
+<td>-</td>
+</tr>
+<tr>
+<td>spec 0, base pack, early run before the profile was installed (n=1)</td>
+<td style="text-align: right;">2652</td>
+<td style="text-align: right;">78</td>
+<td style="text-align: right;">81</td>
+<td style="text-align: right;">82</td>
+<td>-</td>
+</tr>
+<tr>
+<td>spec 2 MTP (n=4)</td>
+<td style="text-align: right;">2745</td>
+<td style="text-align: right;">107</td>
+<td style="text-align: right;">123</td>
+<td style="text-align: right;">111</td>
+<td>74.4 / 100 / 77.1</td>
+</tr>
+<tr>
+<td>spec 2 + resident-experts (n=4)</td>
+<td style="text-align: right;">2879</td>
+<td style="text-align: right;">113</td>
+<td style="text-align: right;">123</td>
+<td style="text-align: right;">109</td>
+<td>76.4 / 100 / 72.3</td>
+</tr>
+<tr>
+<td>spec 3 (n=2)</td>
+<td style="text-align: right;">2640</td>
+<td style="text-align: right;">108</td>
+<td style="text-align: right;"><strong>148</strong></td>
+<td style="text-align: right;">103</td>
+<td>74.6 / 100 / 67.5</td>
+</tr>
+<tr>
+<td>spec 2, mtp-window 16k (n=2)</td>
+<td style="text-align: right;">2668</td>
+<td style="text-align: right;">106</td>
+<td style="text-align: right;">123</td>
+<td style="text-align: right;">105</td>
+<td>79.9 / 100 / 69.9</td>
+</tr>
+<tr>
+<td>spec 2, mtp-window 64k (n=2)</td>
+<td style="text-align: right;">2700</td>
+<td style="text-align: right;">108</td>
+<td style="text-align: right;">122</td>
+<td style="text-align: right;">108</td>
+<td>77.9 / 100 / 73.0</td>
+</tr>
+<tr>
+<td>spec 4 (n=1)</td>
+<td style="text-align: right;">2747</td>
+<td style="text-align: right;">107</td>
+<td style="text-align: right;">-</td>
+<td style="text-align: right;">-</td>
+<td>71.7 / - / -</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Odd number, flagged:</strong> the spec 0 decode on the MTP pack (67 tok/s) is 11 tok/s below the early spec 0 run on
+the base pack (78). Both packs carry the same trunk weights; the difference is most likely the expert placement
+(the profile file was installed between the two runs) and is larger than the 3 tok/s noise band of RULES #5.
+Not explained yet.</p>
+<h3 id="conclusion">Conclusion</h3>
+<ol>
+<li><strong>Qwen4-35B-A3B works on a single 16 GB V100</strong> with the sm_70 port: 78-82 tok/s decode at spec 0, and
+   the MTP drafter raises it to 107-123 tok/s (148 on structured output at spec 3). Prefill at 4k is
+   2274-2879 tok/s.</li>
+<li><strong>The MTP gain depends on the workload</strong>: +38% conv, +52% struct, +30-35% prose. <code>spec 3</code> over-drafts on prose
+   but is the best choice for JSON.</li>
+<li><strong>Open:</strong> the 16K-prefill illegal access (workaround <code>--prefill 4096</code>), the spec 0 placement difference, and
+   the 32 GB card run (not yet done - the 32 GB host was offline during the session).</li>
+</ol>
+<h3 id="links">Links</h3>
+<ul>
+<li>Engine fork: <code>ildargiv/lapilli-v100</code>, branch <code>qwen4-sm70</code> (patchset + <code>docs/qwen4-v100-sm70.md</code>)</li>
+<li>Model pack: <a href="https://huggingface.co/ildargiv/Qwen4-35B-A3B-Basalt-v100-sm70">https://huggingface.co/ildargiv/Qwen4-35B-A3B-Basalt-v100-sm70</a></li>
+<li>Raw results: <code>results/2026-12-07-qwen4-35b-a3b-iq4xs-v100-16gb/</code> (<code>spec2-mtp-*</code>, <code>spec2-resident-*</code>,
+  <code>spec3-*</code>, <code>win16k-*</code>, <code>win64k-*</code>, <code>spec0-mtppack-*</code>, <code>quality-spec2.txt</code>, <code>queue.log</code>)</li>
+</ul>
+</main>
+<footer class="site-footer">
+  <p><strong>AI Flight Log V100 16GB</strong> · Append-only, measurement-first LLM-inference flight log: Qwen3.8-Flash-Next IQ3_S (78 GB MoE) on a 16 GB NVIDIA Tesla V100 (Volta sm_70), Strata engine. 16 GB does not cost throughput; it costs expert-cache size.</p>
+  <p>Author: <a href="https://github.com/ildargiv">Ildar Gaisin</a> ·
+     Source: <a href="https://github.com/ildargiv/ai-flight-log-v100-16gb">GitHub repo</a> ·
+     License: <a href="https://github.com/ildargiv/ai-flight-log-v100-16gb/blob/main/LICENSE">MIT</a> ·
+     Raw data: <a href="https://github.com/ildargiv/ai-flight-log-v100-16gb/tree/main/results">results</a> · <a href="https://github.com/ildargiv/ai-flight-log-v100-16gb/tree/main/logs">logs</a> · <a href="https://github.com/ildargiv/ai-flight-log-v100-16gb/tree/main/configs">configs</a> ·
+     <a href="../data/feed.jsonl">feed.jsonl</a></p>
+  <p>English-only · measured numbers preserved · append-only · <strong>last updated 2026-12-07</strong> · last journal entry 2026-12-07 (No. 015); last correction 2026-11-29 (No. 010) ·
+     <a href="../seo.html">SEO/GEO</a> · <a href="../llms.txt">llms.txt</a> · <a href="../sitemap.xml">sitemap</a></p>
+</footer>
+</body>
+</html>

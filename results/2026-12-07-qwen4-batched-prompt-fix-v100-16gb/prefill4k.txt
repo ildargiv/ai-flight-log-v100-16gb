@@ -1,0 +1,16 @@
+== prefill 4096, n=4, spec 3
+basalt-bench: warning: NVML is unavailable: power limits and clocks are NOT recorded
+basalt-bench: starting /home/linux1/lapilli/bin/basalt (log: /tmp/basalt-bench-664453/engine.log)
+basalt-bench: loading 14.3 GiB
+basalt-bench: loading weights 14.3 / 14.3 GiB done (8 s)
+basalt-bench: engine ready in 9 s
+  run 1 pp4096 4191 tokens, 1646 t/s engine, 1631 t/s wall
+  run 2 pp4096 4191 tokens, 1831 t/s engine, 1803 t/s wall
+  run 3 pp4096 4191 tokens, 1835 t/s engine, 1809 t/s wall
+  run 4 pp4096 4191 tokens, 1858 t/s engine, 1837 t/s wall
+basalt-bench: warning: the power limit could not be read; pass --power-label W
+basalt-bench  build 6f0a1e6bca  power limit unknown
+
+| test   |       t/s | accept % | draft len |
+| ------ | --------: | -------: | --------: |
+| pp4096 | 1793 ± 98 |        - |         - |

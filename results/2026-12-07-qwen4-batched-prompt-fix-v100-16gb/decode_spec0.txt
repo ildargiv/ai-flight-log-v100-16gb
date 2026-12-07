@@ -1,0 +1,26 @@
+== decode fixtures, n=4, spec 0
+basalt-bench: warning: NVML is unavailable: power limits and clocks are NOT recorded
+basalt-bench: starting /home/linux1/lapilli/bin/basalt (log: /tmp/basalt-bench-665311/engine.log)
+basalt-bench: loading 14.4 GiB
+basalt-bench: loading weights 14.4 / 14.4 GiB done (8 s)
+basalt-bench: engine ready in 9 s
+  run 1 conv    77.7 tok/s, 1029 tokens
+  run 1 struct  81.9 tok/s, 7230 tokens
+  run 1 prose   80.9 tok/s, 1200 tokens
+  run 2 conv    79.9 tok/s, 1200 tokens
+  run 2 struct  82.1 tok/s, 7230 tokens
+  run 2 prose   81.0 tok/s, 1200 tokens
+  run 3 conv    80.2 tok/s, 1200 tokens
+  run 3 struct  82.1 tok/s, 7230 tokens
+  run 3 prose   81.3 tok/s, 1200 tokens
+  run 4 conv    79.7 tok/s, 1137 tokens
+  run 4 struct  82.1 tok/s, 7230 tokens
+  run 4 prose   81.1 tok/s, 1200 tokens
+basalt-bench: warning: the power limit could not be read; pass --power-label W
+basalt-bench  build 6f0a1e6bca  power limit unknown
+
+| test      |    t/s | accept % | draft len |
+| --------- | -----: | -------: | --------: |
+| tg conv   | 79 ± 1 |        - |         - |
+| tg struct | 82 ± 0 |        - |         - |
+| tg prose  | 81 ± 0 |        - |         - |

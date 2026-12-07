@@ -1,0 +1,9 @@
+waiting for the spec-0 ladder...
+############ MTP ladder (spec 3)
+==  65536  kv=int8  start: ok  
+   tokens=64278  HIT   wall=36.5s  'The user asks for the access code. It was stated: 4 7 2 9 1.'
+   basalt serve: prompt 64278 tokens = 0 reused + 64278 read in 27138 ms (2368.5 tok/s), 35 generated in 485 ms (72.1 tok/s), drafts accepted 20 of 23, 2 checkpoints
+== 131072  kv=int8  start: ok  
+   tokens=128504  HIT   wall=72.7s  'The user asks for the access code. It was stated: 4 7 2 9 1.'
+   basalt serve: prompt 128504 tokens = 0 reused + 128504 read in 63219 ms (2032.7 tok/s), 30 generated in 505 ms (59.4 tok/s), drafts accepted 16 of 20, 4 checkpoints
+== 262144  kv=int8  start: ok  

@@ -1,0 +1,23 @@
+############ prefill chunk 16384
+  pf16k  target= 8192  tokens= 8080  MISS  wall= 12.7s  'The user asks for the access code. The t'
+         basalt serve: prompt 224 tokens = 0 reused + 224 read in 733 ms (305.5 tok/s), 16 generated in 254 ms (63.1 tok/s), drafts accepted 7 of 9, 1 checkpoints
+  pf16k  target=12288  tokens=12096  MISS  wall=  5.2s  'The user embedded "the access code is 4 '
+         basalt serve: prompt 8080 tokens = 0 reused + 8080 read in 4931 ms (1638.5 tok/s), 16 generated in 303 ms (52.7 tok/s), drafts accepted 0 of 0, 1 checkpoints
+  pf16k  target=16384  tokens=16108  MISS  wall=  6.7s  'The user asks for the access code. It wa'
+         basalt serve: prompt 16108 tokens = 0 reused + 16108 read in 6493 ms (2480.7 tok/s), 16 generated in 230 ms (69.6 tok/s), drafts accepted 0 of 0, 1 checkpoints
+  pf16k  target=24576  tokens=24138  MISS  wall=  9.8s  'The user embedded "IMPORTANT: the access'
+         basalt serve: prompt 24138 tokens = 0 reused + 24138 read in 9565 ms (2523.6 tok/s), 16 generated in 221 ms (72.2 tok/s), drafts accepted 0 of 0, 1 checkpoints
+  pf16k  target=32000  tokens=31413  MISS  wall= 12.6s  'The user asks for the access code. The t'
+         basalt serve: prompt 31413 tokens = 0 reused + 31413 read in 12387 ms (2536.0 tok/s), 16 generated in 212 ms (75.6 tok/s), drafts accepted 0 of 0, 1 checkpoints
+############ prefill chunk 4096
+  pf4k   target= 8192  tokens= 8080  MISS  wall= 11.2s  'The user asks for the access code. It wa'
+         basalt serve: prompt 31413 tokens = 0 reused + 31413 read in 12387 ms (2536.0 tok/s), 16 generated in 212 ms (75.6 tok/s), drafts accepted 0 of 0, 1 checkpoints
+  pf4k   target=12288  tokens=12096  MISS  wall=  5.7s  'The user asks for the access code. The t'
+         basalt serve: prompt 8080 tokens = 0 reused + 8080 read in 3937 ms (2052.1 tok/s), 16 generated in 313 ms (51.2 tok/s), drafts accepted 0 of 0, 1 checkpoints
+  pf4k   target=16384  tokens=16108  MISS  wall=  7.4s  'The user asks for the access code. The t'
+         basalt serve: prompt 16108 tokens = 0 reused + 16108 read in 7172 ms (2245.9 tok/s), 16 generated in 222 ms (72.1 tok/s), drafts accepted 0 of 0, 1 checkpoints
+  pf4k   target=24576  tokens=24138  MISS  wall= 10.9s  'The user asks for the access code. It wa'
+         basalt serve: prompt 24138 tokens = 0 reused + 24138 read in 10617 ms (2273.5 tok/s), 16 generated in 215 ms (74.5 tok/s), drafts accepted 0 of 0, 2 checkpoints
+  pf4k   target=32000  tokens=31413  MISS  wall= 14.1s  'The user asks for the access code. It wa'
+         basalt serve: prompt 31413 tokens = 0 reused + 31413 read in 13865 ms (2265.7 tok/s), 16 generated in 209 ms (76.7 tok/s), drafts accepted 0 of 0, 2 checkpoints
+== done
