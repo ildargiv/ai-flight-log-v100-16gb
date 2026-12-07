@@ -153,7 +153,8 @@ fragments preserved as evidence. <strong>Append-only</strong> — corrections ar
 </tbody>
 </table>
 <p>| <a href="014.html">014</a> | 2026-12-07 | Lapilli 0.6.0 sm_70 + Qwen4 patches | mixed / bench + engine + harness, non-anchor | Qwen4-35B-A3B UD-IQ4_XS on V100 16GB: decode 78/81/82 spec 0 → 107/123/111 MTP spec 2 (accept 74/100/77%), struct 148 spec 3, prefill 2274–2879 @4k; MTP chain fixed (draft geometry, router, blob offsets); 16K prefill IMA, workaround <code>--prefill 4096</code>. |
-| <a href="015.html">015</a> | 2026-12-07 | Lapilli 0.6.0 sm_70 + Qwen4 patches (<code>750ac5e0</code>) | mixed / bench + engine + harness, non-anchor | Qwen4-35B-A3B on V100 16GB: the batched prompt path fixed (16 heads / 32 value heads / 8 picks); needle found at 65K-520K; prefill 2536 tok/s @32K and 995 @520K, decode 75.6 -&gt; 35.2 (spec 0), MTP 72.1 @65K / 59.4 @128K; image + video input; n=4 pp4096 1793 ± 98, conv/struct/prose 110/140/101 (spec 3) - pp4096 below No. 014, unexplained. |</p>
+| <a href="015.html">015</a> | 2026-12-07 | Lapilli 0.6.0 sm_70 + Qwen4 patches (<code>750ac5e0</code>) | mixed / bench + engine + harness, non-anchor | Qwen4-35B-A3B on V100 16GB: the batched prompt path fixed (16 heads / 32 value heads / 8 picks); needle found at 65K-520K; prefill 2536 tok/s @32K and 995 @520K, decode 75.6 -&gt; 35.2 (spec 0), MTP 72.1 @65K / 59.4 @128K; image + video input; n=4 pp4096 1793 ± 98, conv/struct/prose 110/140/101 (spec 3) - pp4096 below No. 014, unexplained. |
+| <a href="016.html">016</a> | 2026-12-07 | Lapilli 0.6.0 sm_70 + Qwen4 patches | mixed / bench + engine + operator + harness, non-anchor | Qwen4-35B-A3B on V100 16GB: the official MTP layer updated in place (31 tensors, same sizes, SHA-checked swap): 65K needle accept 20/23 -&gt; 24/24, decode 72.1 -&gt; 78.5 tok/s; n=4 conv/struct/prose spec 4 118/175/106, spec 5 112/179/102 (accept 67-99%) vs old-MTP spec 3 110/140/101; spec 5 is the default now. |</p>
 <p><strong>Headline:</strong> <strong>16 GB does not cost throughput, it costs cache.</strong> See <a href="../index.html#headline-result"><code>../README.md</code></a>.</p>
 </main>
 <footer class="site-footer">
@@ -163,7 +164,7 @@ fragments preserved as evidence. <strong>Append-only</strong> — corrections ar
      License: <a href="https://github.com/ildargiv/ai-flight-log-v100-16gb/blob/main/LICENSE">MIT</a> ·
      Raw data: <a href="https://github.com/ildargiv/ai-flight-log-v100-16gb/tree/main/results">results</a> · <a href="https://github.com/ildargiv/ai-flight-log-v100-16gb/tree/main/logs">logs</a> · <a href="https://github.com/ildargiv/ai-flight-log-v100-16gb/tree/main/configs">configs</a> ·
      <a href="../data/feed.jsonl">feed.jsonl</a></p>
-  <p>English-only · measured numbers preserved · append-only · <strong>last updated 2026-12-07</strong> · last journal entry 2026-12-07 (No. 015); last correction 2026-11-29 (No. 010) ·
+  <p>English-only · measured numbers preserved · append-only · <strong>last updated 2026-12-07</strong> · last journal entry 2026-12-07 (No. 016); last correction 2026-11-29 (No. 010) ·
      <a href="../seo.html">SEO/GEO</a> · <a href="../llms.txt">llms.txt</a> · <a href="../sitemap.xml">sitemap</a></p>
 </footer>
 </body>

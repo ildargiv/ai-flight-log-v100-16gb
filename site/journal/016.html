@@ -1,0 +1,175 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>No. 016 · 2026-12-07 · engine Lapilli 0.6.0 sm_70 + Qwen4 patches (qwen4-35b-v100) · Qwen4-35B-A3B on V100 16GB: the MTP layer updated in place and spec 5 as the best draft window</title>
+<meta name="description" content="No. 016 · 2026-12-07 · engine Lapilli 0.6.0 sm70 + Qwen4 patches qwen4-35b-v100 · Qwen4-35B-A3B on V100 16GB: the MTP layer updated in place and spec 5 as …">
+<meta name="keywords" content="Tesla V100 SXM2 16GB, NVIDIA V100 16GB, Tesla V100 16GB, Volta sm_70, CUDA sm_70, LLM inference, Qwen3.8-Flash-Next, Qwen3.8-Flash-Next IQ3_S, Qwen3.8-FN UD-IQ3_XXS, qwen4exp, GGUF, IQ3_S, UD-IQ3_XXS, Mixture-of-Experts, MoE, 512 experts, expert cache, Strata engine, Strata 0.1.60, Lapilli, Basalt, Lapilli 0.4.0 sm_70, llama.cpp sm_70, Unsloth llama.cpp PR 390, llama-dspine, Inkling-2-Mini, Qwen Image 2.1, ComfyUI, FBR v100-unlock, HBM2, HBM overclock, uncorrectable ECC, V100 16GB benchmark, KV cache int8, kv-resident, k8v4, q4_0, f16, mmap-experts, DFlash2 speculative decoding, STRATA_ROUTE_PRIOR, 262144 context, needle-in-a-haystack, long context, standard-v1, n=4, engine class, client class, append-only flight log, GPU benchmark, V100 driver 580.178.04, CUDA 12.9, sm_70">
+<meta name="author" content="Ildar Gaisin">
+<meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1">
+<meta name="theme-color" content="#0b3d91">
+<meta name="color-scheme" content="light dark">
+<meta name="generator" content="build_site.py">
+<link rel="canonical" href="https://ildargiv.github.io/ai-flight-log-v100-16gb/journal/016.html">
+<link rel="stylesheet" href="../assets/style.css">
+<link rel="alternate" type="application/feed+json" title="Flight-log JSONL feed" href="../data/feed.jsonl">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="AI Flight Log V100 16GB">
+<meta property="og:title" content="No. 016 · 2026-12-07 · engine Lapilli 0.6.0 sm_70 + Qwen4 patches (qwen4-35b-v100) · Qwen4-35B-A3B on V100 16GB: the MTP layer updated in place and spec 5 as the best draft window">
+<meta property="og:description" content="No. 016 · 2026-12-07 · engine Lapilli 0.6.0 sm70 + Qwen4 patches qwen4-35b-v100 · Qwen4-35B-A3B on V100 16GB: the MTP layer updated in place and spec 5 as …">
+<meta property="og:url" content="https://ildargiv.github.io/ai-flight-log-v100-16gb/journal/016.html">
+<meta property="og:locale" content="en_US">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="No. 016 · 2026-12-07 · engine Lapilli 0.6.0 sm_70 + Qwen4 patches (qwen4-35b-v100) · Qwen4-35B-A3B on V100 16GB: the MTP layer updated in place and spec 5 as the best draft window">
+<meta name="twitter:description" content="No. 016 · 2026-12-07 · engine Lapilli 0.6.0 sm70 + Qwen4 patches qwen4-35b-v100 · Qwen4-35B-A3B on V100 16GB: the MTP layer updated in place and spec 5 as …">
+
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "Article", "headline": "No. 016 · 2026-12-07 · engine Lapilli 0.6.0 sm_70 + Qwen4 patches (qwen4-35b-v100) · Qwen4-35B-A3B on V100 16GB: the MTP layer updated in place and spec 5 as the best draft window", "name": "No. 016 · 2026-12-07 · engine Lapilli 0.6.0 sm_70 + Qwen4 patches (qwen4-35b-v100) · Qwen4-35B-A3B on V100 16GB: the MTP layer updated in place and spec 5 as the best draft window", "datePublished": "2026-12-07", "dateModified": "2026-12-07", "inLanguage": "en", "author": {"@id": "https://ildargiv.github.io/ai-flight-log-v100-16gb/#org"}, "publisher": {"@id": "https://ildargiv.github.io/ai-flight-log-v100-16gb/#org"}, "isPartOf": {"@id": "https://ildargiv.github.io/ai-flight-log-v100-16gb/#dataset"}, "license": "https://github.com/ildargiv/ai-flight-log-v100-16gb/blob/main/LICENSE", "url": "https://ildargiv.github.io/ai-flight-log-v100-16gb/journal/016.html", "isBasedOn": "https://github.com/ildargiv/ai-flight-log-v100-16gb/blob/main/journal/entries/016.md", "keywords": ["Tesla V100 SXM2 16GB", "NVIDIA V100 16GB", "Tesla V100 16GB", "Volta sm_70", "CUDA sm_70", "LLM inference", "Qwen3.8-Flash-Next", "Qwen3.8-Flash-Next IQ3_S", "Qwen3.8-FN UD-IQ3_XXS", "qwen4exp", "GGUF", "IQ3_S", "UD-IQ3_XXS", "Mixture-of-Experts", "MoE", "512 experts", "expert cache", "Strata engine", "Strata 0.1.60", "Lapilli", "Basalt", "Lapilli 0.4.0 sm_70", "llama.cpp sm_70", "Unsloth llama.cpp PR 390", "llama-dspine", "Inkling-2-Mini", "Qwen Image 2.1", "ComfyUI", "FBR v100-unlock", "HBM2", "HBM overclock", "uncorrectable ECC", "V100 16GB benchmark", "KV cache int8", "kv-resident", "k8v4", "q4_0", "f16", "mmap-experts", "DFlash2 speculative decoding", "STRATA_ROUTE_PRIOR", "262144 context", "needle-in-a-haystack", "long context", "standard-v1", "n=4", "engine class", "client class", "append-only flight log", "GPU benchmark", "V100 driver 580.178.04", "CUDA 12.9", "sm_70"], "articleSection": "Flight log"}</script><script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Home", "item": "https://ildargiv.github.io/ai-flight-log-v100-16gb/"}, {"@type": "ListItem", "position": 2, "name": "Journal", "item": "https://ildargiv.github.io/ai-flight-log-v100-16gb/journal/index.html"}, {"@type": "ListItem", "position": 3, "name": "No. 016", "item": "https://ildargiv.github.io/ai-flight-log-v100-16gb/journal/016.html"}]}</script>
+</head>
+<body class="">
+<a class="skip" href="#main">Skip to content</a>
+<header class="site-header">
+  <a class="brand" href="../index.html">AI Flight Log V100 16GB</a>
+  <nav aria-label="Primary">
+    <a href="../index.html" >Home</a>
+    <a href="../journal/index.html" aria-current="page">Journal</a>
+    <a href="../rules.html" >Rules</a>
+    <a href="../glossary.html" >Glossary</a>
+    <a href="../faq.html" >FAQ</a>
+    <a href="https://github.com/ildargiv/ai-flight-log-v100-16gb">GitHub</a>
+    <a href="../data/feed.jsonl">JSONL feed</a>
+  </nav>
+</header>
+<main id="main">
+<h2 id="no-016-2026-12-07-engine-lapilli-060-sm_70-qwen4-patches-qwen4-35b-v100-qwen4-35b-a3b-on-v100-16gb-the-mtp-layer-updated-in-place-and-spec-5-as-the-best-draft-window">No. 016 · 2026-12-07 · engine Lapilli 0.6.0 sm_70 + Qwen4 patches (qwen4-35b-v100) · Qwen4-35B-A3B on V100 16GB: the MTP layer updated in place and spec 5 as the best draft window</h2>
+<p><strong>Provenance:</strong> the engine is <code>ildargiv/lapilli-v100</code> (Basalt port to Volta) with the Qwen4 patches. The MTP
+layer came from the official <code>Qwen/Qwen4-35B-A3B</code> checkpoint; the update replaced all 31 <code>mtp.*</code> tensors
+(same shapes and total size). The packs are at
+<a href="https://huggingface.co/ildargiv/Qwen4-35B-A3B-Basalt-v100-sm70"><code>ildargiv/Qwen4-35B-A3B-Basalt-v100-sm70</code></a>.
+Non-anchor entry, <code>anchor: false</code>.</p>
+<p>Search axes:
+Card: <strong>Tesla V100 SXM2 16 GB</strong> | VRAM: <strong>16 GB</strong> | RAM: <strong>74 GiB</strong>
+Model: <strong>Qwen4-35B-A3B UD-IQ4_XS MTP pack</strong> | Context: <strong>327680</strong> | KV: <strong>int8</strong>
+Result: <strong>updated MTP: 65K needle accept 20/23 -&gt; 24/24, decode 72.1 -&gt; 78.5 tok/s; spec 4/5 n=4 conv/struct/prose 118/175/106 and 112/179/102 (old-MTP spec 3: 110/140/101)</strong></p>
+<h3 id="conditions">Conditions</h3>
+<p>Host <code>linux1</code>: Ryzen 5 5600G (AVX2), 74 GiB RAM, Ubuntu 22.04, CUDA 12.9, driver <code>580.178.04</code>; NVML is
+broken on the host, so power, clocks and temperature are <strong>not measured</strong>.</p>
+<h3 id="launch-config">Launch config</h3>
+<p>Serve: <code>bin/basalt serve PACK --gpu 0 --mmap-experts --vram-reserve-mib 700 --ram-reserve-mib 4096
+--spec 3|5 --max-context 69632|327680 --prefill 16384 --kv int8 [--vision dynamic]</code>.
+Bench: <code>basalt-bench --model PACK -r 4 -t conv,struct,prose -- --gpu 0 --mmap-experts --vram-reserve-mib 700
+--ram-reserve-mib 4096 --max-context 32768 --kv int8 --spec 4|5</code>.
+Script: <code>configs/linux1_flight016.sh</code>.</p>
+<h3 id="what-worked">What worked</h3>
+<ul>
+<li><strong>The MTP update was swapped into the pack in place.</strong> All 31 tensors changed, the total size did not, and
+  the rebuilt <code>mtp/dense</code> (69,106,688 B), <code>mtp/dense.index</code> (1,831 B) and <code>mtp/experts</code> (226,492,416 B) are
+  exactly as long as the old ones. The bytes were overwritten at their offsets, the section table's SHA-256
+  and <code>meta.mtp.source_sha256</code> updated, and the old bytes + header kept in <code>/home/linux1/mtp-backup/</code>.
+  Every section verifies afterwards.</li>
+<li><strong>More drafts accepted:</strong> at 65K the needle prompt went from 20 of 23 accepted to <strong>24 of 24</strong>, decode
+  <strong>72.1 -&gt; 77.0 / 78.5 tok/s</strong> (two runs), prefill unchanged (2418 / 2413 vs 2368 tok/s).</li>
+<li><strong>A larger spec window pays off now:</strong> n=4 conv/struct/prose is <strong>118 ± 4 / 175 ± 0 / 106 ± 3</strong> at spec 4
+  and <strong>112 ± 4 / 179 ± 6 / 102 ± 3</strong> at spec 5 (accept 70.9 / 99.6 / 61.7 and 67.3 / 99.1 / 60.2), against
+  No. 015's spec 3 row with the old MTP (110 ± 3 / 140 ± 2 / 101 ± 1): struct gains ~30%, prose is flat,
+  conv is within noise.</li>
+<li>An earlier run of the same sweep (no raw file kept, so not a conclusion) gave spec 4 115/175/107 and
+  spec 5 117/186/104 - the same picture.</li>
+</ul>
+<h3 id="what-failed-class-operator">What failed (class: operator)</h3>
+<ul>
+<li><strong>The first spec 4/5 bench runs died at start-up.</strong></li>
+<li><strong>How to recognize it:</strong> <code>basalt hc8: error: no VRAM for an 8-bit copy (2228224 bytes)</code> then
+    <code>basalt-bench: error: the engine exited before READY</code>, because the interactive server was still holding
+    the 16 GB card.</li>
+<li><strong>What to do instead:</strong> stop the serving instance before a bench run (<code>pkill -f 'serve.server'</code>,
+    <code>pkill -f 'bin/basalt --serve'</code>), and restart it afterwards.</li>
+</ul>
+<h3 id="what-failed-class-harness">What failed (class: harness)</h3>
+<ul>
+<li><strong>The engine log path follows the launch config's hash</strong> (<code>…/basalt/f845a24abcc80fc7/engine.log</code> before,
+  <code>…/e6166749a0355a61/engine.log</code> after a restart). The first 65K measurement was read from the stale path
+  and looked missing.</li>
+<li><strong>How to recognize it:</strong> <code>grep 'engine log'</code> in the server output names the current file.</li>
+<li><strong>What to do instead:</strong> read the path the running server prints, not a remembered one.</li>
+</ul>
+<h3 id="numbers-class-engine-basalt-bench-n4-needle-n-as-noted">Numbers (class: engine; <code>basalt-bench</code> n=4, needle n as noted)</h3>
+<table>
+<thead>
+<tr>
+<th>arm</th>
+<th style="text-align: right;">prompt t</th>
+<th style="text-align: right;">reused</th>
+<th style="text-align: right;">prefill tok/s</th>
+<th style="text-align: right;">decode tok/s</th>
+<th>note</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>65K needle, spec 3, old MTP, n=1</td>
+<td style="text-align: right;">64278</td>
+<td style="text-align: right;">0</td>
+<td style="text-align: right;">2368.5</td>
+<td style="text-align: right;">72.1</td>
+<td>accept 20/23 (No. 015)</td>
+</tr>
+<tr>
+<td>65K needle, spec 3, updated MTP, n=2</td>
+<td style="text-align: right;">64278</td>
+<td style="text-align: right;">0</td>
+<td style="text-align: right;">2418.1 / 2412.7</td>
+<td style="text-align: right;"><strong>77.0 / 78.5</strong></td>
+<td>accept 24/24</td>
+</tr>
+<tr>
+<td>bench conv/struct/prose, spec 3, old MTP, n=4</td>
+<td style="text-align: right;">-</td>
+<td style="text-align: right;">-</td>
+<td style="text-align: right;">-</td>
+<td style="text-align: right;">110 ± 3 / 140 ± 2 / 101 ± 1</td>
+<td>No. 015</td>
+</tr>
+<tr>
+<td>bench conv/struct/prose, spec 4, updated MTP, n=4</td>
+<td style="text-align: right;">-</td>
+<td style="text-align: right;">-</td>
+<td style="text-align: right;">-</td>
+<td style="text-align: right;"><strong>118 ± 4 / 175 ± 0 / 106 ± 3</strong></td>
+<td>accept 70.9 / 99.6 / 61.7</td>
+</tr>
+<tr>
+<td>bench conv/struct/prose, spec 5, updated MTP, n=4</td>
+<td style="text-align: right;">-</td>
+<td style="text-align: right;">-</td>
+<td style="text-align: right;">-</td>
+<td style="text-align: right;"><strong>112 ± 4 / 179 ± 6 / 102 ± 3</strong></td>
+<td>accept 67.3 / 99.1 / 60.2</td>
+</tr>
+</tbody>
+</table>
+<h3 id="conclusion">Conclusion</h3>
+<ol>
+<li><strong>The MTP update is real and cheap to apply:</strong> the official checkpoint's draft layer changed without a shape change, so a verified in-place section swap is enough; the acceptance on the 65K needle prompt went from 87% to 100%.</li>
+<li><strong>A longer draft window is now worth it:</strong> spec 4/5 gain ~30% on structured output over spec 3 with the old MTP; spec 5 is the serving default on this card now (prose is flat, conv within noise).</li>
+<li><strong>Open:</strong> a strict spec 3 vs spec 5 A/B on the updated MTP (the spec 3 fixture row was measured before the update), and the 32 GB card.</li>
+</ol>
+<h3 id="links">Links</h3>
+<ul>
+<li>Model packs: <a href="https://huggingface.co/ildargiv/Qwen4-35B-A3B-Basalt-v100-sm70">https://huggingface.co/ildargiv/Qwen4-35B-A3B-Basalt-v100-sm70</a></li>
+<li>Raw results: <code>results/2026-12-07-qwen4-mtp-update-v100-16gb/</code> (<code>spec4.txt</code>, <code>spec5.txt</code>, <code>mtp65k.txt</code>)</li>
+<li>Config: <code>configs/linux1_flight016.sh</code></li>
+</ul>
+</main>
+<footer class="site-footer">
+  <p><strong>AI Flight Log V100 16GB</strong> · Append-only, measurement-first LLM-inference flight log: Qwen3.8-Flash-Next IQ3_S (78 GB MoE) on a 16 GB NVIDIA Tesla V100 (Volta sm_70), Strata engine. 16 GB does not cost throughput; it costs expert-cache size.</p>
+  <p>Author: <a href="https://github.com/ildargiv">Ildar Gaisin</a> ·
+     Source: <a href="https://github.com/ildargiv/ai-flight-log-v100-16gb">GitHub repo</a> ·
+     License: <a href="https://github.com/ildargiv/ai-flight-log-v100-16gb/blob/main/LICENSE">MIT</a> ·
+     Raw data: <a href="https://github.com/ildargiv/ai-flight-log-v100-16gb/tree/main/results">results</a> · <a href="https://github.com/ildargiv/ai-flight-log-v100-16gb/tree/main/logs">logs</a> · <a href="https://github.com/ildargiv/ai-flight-log-v100-16gb/tree/main/configs">configs</a> ·
+     <a href="../data/feed.jsonl">feed.jsonl</a></p>
+  <p>English-only · measured numbers preserved · append-only · <strong>last updated 2026-12-07</strong> · last journal entry 2026-12-07 (No. 016); last correction 2026-11-29 (No. 010) ·
+     <a href="../seo.html">SEO/GEO</a> · <a href="../llms.txt">llms.txt</a> · <a href="../sitemap.xml">sitemap</a></p>
+</footer>
+</body>
+</html>

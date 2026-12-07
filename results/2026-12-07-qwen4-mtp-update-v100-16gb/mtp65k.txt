@@ -1,0 +1,2 @@
+basalt serve: prompt 64278 tokens = 0 reused + 64278 read in 26582 ms (2418.1 tok/s), 35 generated in 455 ms (77.0 tok/s), drafts accepted 24 of 24, 2 checkpoints
+basalt serve: prompt 64278 tokens = 0 reused + 64278 read in 26642 ms (2412.7 tok/s), 35 generated in 446 ms (78.5 tok/s), drafts accepted 24 of 24, 2 checkpoints

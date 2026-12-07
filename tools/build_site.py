@@ -173,7 +173,7 @@ def layout(base, *, title, description, canonical_path, body, jsonld_blocks, key
      License: <a href="{LICENSE_URL}">MIT</a> ·
      Raw data: <a href="{REPO_URL}/tree/main/results">results</a> · <a href="{REPO_URL}/tree/main/logs">logs</a> · <a href="{REPO_URL}/tree/main/configs">configs</a> ·
      <a href="{_rel_to_root(canonical_path)}data/feed.jsonl">feed.jsonl</a></p>
-  <p>English-only · measured numbers preserved · append-only · <strong>last updated {TODAY}</strong> · last journal entry 2026-12-07 (No. 015); last correction 2026-11-29 (No. 010) ·
+  <p>English-only · measured numbers preserved · append-only · <strong>last updated {TODAY}</strong> · last journal entry 2026-12-07 (No. 016); last correction 2026-11-29 (No. 010) ·
      <a href="{_rel_to_root(canonical_path)}seo.html">SEO/GEO</a> · <a href="{_rel_to_root(canonical_path)}llms.txt">llms.txt</a> · <a href="{_rel_to_root(canonical_path)}sitemap.xml">sitemap</a></p>
 </footer>
 </body>
